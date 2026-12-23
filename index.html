@@ -610,8 +610,83 @@
   .omp-tag-gray { background: #f5f5f5; color: #999; }
   .omp-link { color: var(--omp-header); cursor: pointer; margin-right: 8px; white-space: nowrap; }
   .omp-link:hover { text-decoration: underline; }
-  #omp-list .omp-table th, #omp-list .omp-table td { padding: 12px 10px; }
-  #omp-list .omp-table .omp-tag { white-space: nowrap; }
+  /* OMP 机构签约管理：按线上「统一门户系统」真实页面 1:1 高保真复刻（omp2-* 仅用于 #omp-list，不影响其他 OMP 屏） */
+  .omp2-shell { width: 1200px; height: 800px; background: #f0f2f5; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.12); overflow: hidden; display: flex; flex-direction: column; text-align: left; }
+  .omp2-topbar { height: 44px; background: #0c5aa8; display: flex; align-items: center; padding: 0 14px 0 16px; color: #fff; gap: 14px; flex: none; }
+  .omp2-brand { display: flex; align-items: center; gap: 8px; flex: none; }
+  .omp2-brand-name { font-size: 16px; font-weight: 600; letter-spacing: 1px; }
+  .omp2-net { font-size: 11px; padding: 1px 6px; border: 1px solid rgba(255,255,255,.5); border-radius: 2px; background: rgba(255,255,255,.14); color: rgba(255,255,255,.92); }
+  .omp2-nav { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; overflow: hidden; }
+  .omp2-burger { font-size: 16px; padding: 0 8px 0 2px; cursor: pointer; opacity: .95; }
+  .omp2-nav-item { display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; height: 44px; font-size: 13px; color: rgba(255,255,255,.88); cursor: pointer; position: relative; white-space: nowrap; }
+  .omp2-nav-item svg { width: 13px; height: 13px; opacity: .95; }
+  .omp2-nav-item.active { color: #fff; font-weight: 600; }
+  .omp2-nav-item.active::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 0; height: 3px; background: #fff; border-radius: 2px 2px 0 0; }
+  .omp2-top-right { display: flex; align-items: center; gap: 10px; flex: none; }
+  .omp2-role-switch { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.45); border-radius: 14px; padding: 2px 4px; }
+  .omp2-role-label { font-size: 11px; color: rgba(255,255,255,.8); padding: 0 2px 0 4px; }
+  #omp-list .omp2-role-switch .omp-role-btn { padding: 1px 10px; border-radius: 12px; font-size: 11px; background: transparent; color: rgba(255,255,255,.85); }
+  #omp-list .omp2-role-switch .omp-role-btn.active { background: #fff; color: #0c5aa8; }
+  .omp2-avatar { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.25); border: 1px solid rgba(255,255,255,.6); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+  .omp2-user { font-size: 13px; color: #fff; }
+  .omp2-sync { font-size: 14px; opacity: .9; cursor: pointer; }
+  .omp2-tabs { height: 36px; background: #f7f8fa; border-bottom: 1px solid #e8e8e8; display: flex; align-items: flex-end; padding: 0 12px; gap: 4px; flex: none; }
+  .omp2-tab { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 18px; font-size: 13px; color: #666; background: #fdfdfd; border: 1px solid #e8e8e8; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; }
+  .omp2-tab.active { background: #fff; color: #1677ff; font-weight: 500; }
+  .omp2-tab-x { font-style: normal; color: #999; font-size: 13px; cursor: pointer; }
+  .omp2-tab-x:hover { color: #1677ff; }
+  .omp2-body { display: flex; flex: 1; min-height: 0; }
+  .omp2-side { width: 172px; background: #fff; border-right: 1px solid #f0f0f0; padding: 10px 0 16px; overflow-y: auto; flex: none; }
+  .omp2-side-label { font-size: 12px; color: #9ca3af; padding: 6px 18px 10px; }
+  .omp2-side-group { font-size: 13.5px; font-weight: 600; color: #1f2329; padding: 8px 18px 8px; }
+  .omp2-side-item { position: relative; padding: 10px 18px 10px 28px; font-size: 13px; color: #4e5969; cursor: pointer; white-space: nowrap; }
+  .omp2-side-item:hover { color: #1677ff; }
+  .omp2-side-item.active { background: #e8f3ff; color: #1677ff; font-weight: 600; }
+  .omp2-side-item.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #1677ff; }
+  .omp2-main { flex: 1; min-width: 0; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .omp2-card { background: #fff; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.03); padding: 14px 16px 16px; }
+  .omp2-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .omp2-card-title { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: #1f2329; }
+  .omp2-card-title svg { width: 15px; height: 15px; color: #4e5969; }
+  .omp2-fold { cursor: pointer; color: #86909c; font-size: 13px; }
+  .omp2-fgrid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px 16px; }
+  .omp2-fi { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; color: #4e5969; }
+  .omp2-fi > label { flex: none; color: #4e5969; white-space: nowrap; }
+  .omp2-in, .omp2-sel { flex: 1; min-width: 0; height: 30px; padding: 0 9px; border: 1px solid #dcdfe6; border-radius: 4px; font-size: 12.5px; color: #1f2329; background: #fff; outline: none; box-sizing: border-box; }
+  .omp2-in::placeholder { color: #bfc4cd; }
+  .omp2-in:focus, .omp2-sel:focus { border-color: #1677ff; }
+  .omp2-sel { appearance: none; -webkit-appearance: none; padding-right: 24px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 10px 6px; }
+  .omp2-date { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; }
+  .omp2-date input { flex: 1; min-width: 0; border: none; outline: none; padding: 0; font-size: 12.5px; color: #1f2329; background: transparent; text-align: center; }
+  .omp2-date-sep { color: #86909c; flex: none; }
+  .omp2-cal { display: inline-flex; color: #86909c; flex: none; }
+  .omp2-cal svg { width: 14px; height: 14px; }
+  .omp2-btnrow { display: flex; align-items: center; margin-top: 14px; }
+  .omp2-btnrow-l { display: flex; gap: 12px; }
+  .omp2-btnrow-r { margin-left: auto; display: flex; gap: 12px; }
+  .omp2-btn { height: 30px; padding: 0 16px; border-radius: 4px; font-size: 13px; cursor: pointer; border: 1px solid #dcdfe6; background: #fff; color: #1f2329; }
+  .omp2-btn-blue { background: #1677ff; border-color: #1677ff; color: #fff; }
+  .omp2-btn-blue:hover { background: #3c8dff; }
+  .omp2-btn-reset { color: #1677ff; border-color: #1677ff; background: #fff; }
+  .omp2-btn-query { background: #00b56d; border-color: #00b56d; color: #fff; }
+  .omp2-tip { font-size: 12px; color: #86909c; background: #f7f8fa; border: 1px solid #eef0f3; border-radius: 4px; padding: 6px 10px; margin-bottom: 12px; line-height: 1.7; }
+  .omp2-table { width: 100%; border-collapse: collapse; font-size: 12.5px; color: #1f2329; }
+  .omp2-table th, .omp2-table td { border-bottom: 1px solid #f0f1f3; padding: 9px 8px; text-align: left; color: #1f2329; }
+  .omp2-table th { background: #fafafa; font-weight: 600; white-space: nowrap; padding: 11px 8px; }
+  .omp2-table tbody tr:hover { background: #fafafa; }
+  .omp2-table tr.omp2-hl, .omp2-table tr.omp2-hl:hover { background: #e8f4ff; }
+  .omp2-table td.omp2-td-wrap { white-space: normal; word-break: break-all; min-width: 120px; max-width: 150px; }
+  .omp2-table td:nth-child(2), .omp2-table td:nth-child(3) { white-space: nowrap; }
+  #omp-list .omp2-a { color: #1677ff; cursor: pointer; white-space: nowrap; }
+  #omp-list .omp2-a:hover { text-decoration: underline; }
+  .omp2-sep { color: #dcdfe6; margin: 0 5px; }
+  .omp2-pager { display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding-top: 14px; font-size: 12.5px; color: #1f2329; }
+  .omp2-pg, .omp2-pg-btn { min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; cursor: pointer; color: #1f2329; padding: 0 6px; }
+  .omp2-pg.active { background: #1677ff; border-color: #1677ff; color: #fff; }
+  .omp2-pg-ell { min-width: 22px; text-align: center; color: #86909c; letter-spacing: 1px; }
+  .omp2-pagesize { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; cursor: pointer; margin-left: 6px; }
+  .omp2-pagesize i { font-style: normal; color: #86909c; font-size: 10px; }
+  .omp2-jump input { width: 44px; height: 28px; border: 1px solid #dcdfe6; border-radius: 4px; margin: 0 4px; padding: 0 6px; font-size: 12.5px; outline: none; text-align: center; }
   #ompListBody td:last-child { white-space: nowrap; }
 
   /* Modal */
@@ -1866,6 +1941,29 @@
   #csp-home .csp-tool-item.active .csp-tool-ico { background: #fff; color: #2f8bf5; box-shadow: 0 2px 6px rgba(21,74,166,.22); }
   #csp-home .csp-tool-handle { position: absolute; left: 3px; top: 50%; transform: translateY(-50%); color: #fff; font-size: 12px; opacity: .9; pointer-events: none; line-height: 1; }
 
+  /* OMP 机构签约管理：筛选区导出按钮 + 营销活动规则配置弹窗 */
+  .omp-filter-actions { display: flex; align-items: center; gap: 8px; }
+  .omp-btn-ghost { color: #1677ff; border-color: #1677ff; background: #fff; }
+  .omp-btn-ghost:hover { background: #e6f4ff; }
+  .omp-rule-subhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .omp-rule-subhead-left { display: flex; align-items: center; gap: 10px; }
+  .omp-rule-title { font-weight: 500; font-size: 14px; }
+  .omp-rule-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: #e6f7ff; color: #1890ff; font-size: 11px; font-weight: 400; }
+  .omp-rule-summary { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--text-secondary); background: #fafafa; border: 1px solid var(--border); border-radius: 4px; padding: 10px 14px; margin-bottom: 12px; }
+  .omp-rule-summary b { color: var(--text); font-weight: 500; }
+  .omp-rule-table-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--border); border-radius: 4px; }
+  .omp-rule-table-wrap .omp-table th { position: sticky; top: 0; z-index: 1; }
+  .omp-rule-table-wrap .omp-table td { vertical-align: top; line-height: 1.6; }
+  .omp-rule-upload { border: 1px dashed #91d5ff; background: #f0f9ff; border-radius: 6px; padding: 28px 16px; text-align: center; cursor: pointer; }
+  .omp-rule-upload:hover { background: #e6f4ff; }
+  .omp-rule-upload-title { font-size: 14px; color: #1677ff; margin-bottom: 6px; }
+  .omp-rule-upload-sub { font-size: 12px; color: var(--text-muted); }
+  .omp-rule-result { margin-top: 14px; border: 1px solid var(--border); border-radius: 4px; }
+  .omp-rule-result-row { display: flex; font-size: 13px; padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  .omp-rule-result-row:last-child { border-bottom: none; }
+  .omp-rule-result-row label { width: 110px; flex: none; color: var(--text-muted); }
+  .omp-rule-ok { color: #389e0d; }
+
 </style>
 </head>
 <body data-page-node-id="JZyDR7bkGbTYMOjoOyDnB7">
@@ -1876,7 +1974,6 @@
     <div data-page-node-id="IsUnlczyRwt5sZEUAAHIbb" class="nav-group">
       <div data-page-node-id="NwZe029kXOgjuzB2WccGBX" class="nav-group-title"><!--pnid:bDFGJgQAjF2U8pSuTFvuTz-->掌中宝 APP</div>
       <div data-page-node-id="aa8dj2iJlfTejAfvZzje78" class="nav-item active" data-screen="app-org-detail"><span data-page-node-id="gQxxWruz1oMT4muuBSE3xA" class="icon"><!--pnid:UK2oWbwlWzehRjQCBokmiK-->📱</span><!--pnid:3yzmD7t9TC7zmBrsduPPgi-->机构详情页·操作面板</div>
-      <div data-page-node-id="IdwPk5Z4iOew3w449AlTQA" class="nav-item" data-screen="app-yc-standard-new"><span data-page-node-id="MH6De5k8koVrSt1WevkGm7" class="icon"><!--pnid:flvM1SUuAmalUpDBWw5yCP-->📝</span><!--pnid:SJEUlXe3W59icMc8MbwtcE-->运营中心·标准版（未签归档）</div>
       <div data-page-node-id="TnjEYbC429c538TXAOK5GH" class="nav-item" data-screen="app-yc-standard-signed"><span data-page-node-id="CV4giwKhzh0IWJXwlYcjvz" class="icon"><!--pnid:4BHrtefGwfGEzft0Vzpad9-->📝</span><!--pnid:D0nkyAc2I6Q5NKLwy84GDn-->运营中心·标准版（已签归档）</div>
       <div data-page-node-id="RUxC7jELhRn0tCzJBZEGrD" class="nav-item" data-screen="app-yc-vip"><span data-page-node-id="I7cVsZwjFm9UuAlnfkoGsx" class="icon"><!--pnid:4xTH23uRd20hr3RcgrQumT-->📝</span><!--pnid:5oNYKHGYYL3WwfXFAz9bXX-->运营中心·尊享版</div>
       <div data-page-node-id="pqCLVzxkz6vAtt2ns1Uq2B" class="nav-item" data-screen="app-bubugao"><span data-page-node-id="uIXgaiyXtdtZfWl3sQuTJb" class="icon"><!--pnid:sfsh8gBx0CvFycED6oSt4o-->📝</span><!--pnid:GmWy9sPzj7iykvwg8M9fax-->商业步步高活动</div>
@@ -1886,13 +1983,10 @@
     <div data-page-node-id="q3dOQqPTr8S5cDKOg17DI7" class="nav-group">
       <div data-page-node-id="rNfG73s3Ntd3Zes6Bvu1d6" class="nav-group-title"><!--pnid:L2nScuQ3IPT8RKeEFOjN0O-->OMP 后台</div>
       <div data-page-node-id="7bz9GvLXyxo0Xnn7hpmG4I" class="nav-item" data-screen="omp-list"><span data-page-node-id="gYvgCGCp8gFpr4BevR3fzZ" class="icon"><!--pnid:PNe8IagOZHpcV6B1pBDykC-->🖥️</span><!--pnid:0l9gU4hiV1vZGYMqxz2hSS-->机构签约管理列表</div>
-      <div data-page-node-id="MqSPSa4HAbKlne3wkckFI7" class="nav-item" data-screen="omp-bubugao-audit"><span data-page-node-id="xeYxHBBbosFXTd5f6Z041M" class="icon"><!--pnid:FNdbgkAQQXvg1fCnHKllmm-->🖥️</span><!--pnid:GPQG67YcXUzTcMsnPHNfAi-->步步高运营审核</div>
     </div>
     <div data-page-node-id="j84DL6rV2RjhMnJsdveYsC" class="nav-group">
       <div data-page-node-id="3qrXFHaDADLVdA6NSfSsFc" class="nav-group-title"><!--pnid:vVYviyNHQ6rcTk2EcSpW14-->CSP 端</div>
       <div data-page-node-id="wH9FW60iOMeEa8SPbq01d4" class="nav-item" data-screen="csp-home"><span data-page-node-id="owylE9A9JFbGnSDR8B2FkQ" class="icon"><!--pnid:XW0bvJzx5umTiRxnpwwfi1-->🏛️</span><!--pnid:p5Eg0T7jMNAfS2fANMbtIg-->CSP 首页（机构管理平台）</div>
-      <div data-page-node-id="X7tEpUB4ZJAvIRAOpyJcl5" class="nav-item" data-screen="csp-detail-vip-pay"><span data-page-node-id="bKDFtHrdXlm6betmLT1DTx" class="icon"><!--pnid:P6EA9vO6W0DH296XO3v6kJ-->📄</span><!--pnid:e4J87DZqMLgBbQlqx2u1Sb-->详情·尊享版·待付款</div>
-      <div data-page-node-id="W6pJqjET0UniMeyWRZN4F7" class="nav-item" data-screen="csp-detail-vip-confirm"><span data-page-node-id="DunvDt5AFZEHgA0q7I4V0I" class="icon"><!--pnid:zSRhesTrjAemMHrEsm5WNa-->📄</span><!--pnid:1YnrHrItEiDKg9k5EqNfBq-->详情·尊享版·待确认付款结果</div>
       <div data-page-node-id="1lAPtVWCBD28IZvOfJWmnJ" class="nav-item" data-screen="csp-detail-vip-done"><span data-page-node-id="X4E9Ec6HD8hwyC7IfW69gV" class="icon"><!--pnid:RKY5drFqElW5ygr6GIdF5z-->📄</span><!--pnid:YJ62yiUou8trehI32n4LtR-->详情·尊享版·已完成</div>
       <div data-page-node-id="UrbZAsDfmE9CZjga0MCYZX" class="nav-item" data-screen="csp-detail-std-done"><span data-page-node-id="ogi7tThlBjjUuu09PfQSeZ" class="icon"><!--pnid:pGQXMzN6zkr2TPT2S7IiCj-->📄</span><!--pnid:IpbBQGG0Kkzwn282bQsnth-->详情·标准版·已完成</div>
       <div data-page-node-id="l15o579eaHe1xeF579vlFe" class="nav-item" data-screen="csp-detail-bgstd-done"><span data-page-node-id="gNDnGlI9EPgqUbqINf7L1a" class="icon"><!--pnid:5tS03OsJqLlnAO5hQshawE-->📄</span><!--pnid:IVopUwkp0WrSxAGzgcZwfA-->详情·步步高·标准·已完成</div>
@@ -1915,18 +2009,6 @@
           请在新打开的页面中完成签约，并确认签约结果。
         </div>
         <div data-page-node-id="mpnBrFpFqTrtnDBXKH6N4c" class="csp-modal-foot"><button data-page-node-id="LaNvlDtdunfFctYBlDUEXp" class="csp-btn" onclick="closeCspSign()"><!--pnid:nAHfsX8UgTvIpxiTMJnA5d-->关闭</button><button data-page-node-id="lphEMdYxwehMOmcWe9cRbk" class="csp-btn csp-btn-primary" onclick="confirmCspSign()"><!--pnid:8v3lrL0KQOnl0M0ZzoaOhX-->已完成签约</button></div>
-      </div>
-    </div>
-
-    <!--pnid:bTaUzQW9sltUtuLgrjeOSP--><!-- OMP：收款确认·二次确认弹窗（点「确认收款」后叠加） -->
-    <div data-page-node-id="zaWzZCePzyfNNHpaT5HdBj" class="csp-modal-mask" id="ompPayConfirm2Modal" style="display:none; z-index:230">
-      <div data-page-node-id="tE4zDWXEPzxSXgfe30gmbE" class="csp-modal" style="width:380px">
-        <div data-page-node-id="ExFkw2aISCnxsfrkWs59zg" class="csp-modal-head"><span data-page-node-id="JJEh36aubuFPrAcy5ITETE"><!--pnid:xj9d3KEthnQAYXTno0C5Mr-->二次确认</span><span data-page-node-id="IneJFPEGPESPzzR7GWcsX8" class="csp-modal-close" onclick="closeOmpPayConfirm2()"><!--pnid:MYsvhVrcp2miWYdn0f95wv-->×</span></div>
-        <div data-page-node-id="VviAGmu931opkWLaEOKZS1" class="csp-modal-body" style="font-size:13px; line-height:1.9"><!--pnid:3ErJL15BGAyD8pD4hSLi8G-->
-          确认已收到该笔款项？<br data-page-node-id="b76FoA2JoWAy5zWPE1VqvZ">
-          <span data-page-node-id="HU6ks1pUP98zJDbUxhvilF" style="color:var(--text-muted); font-size:12px"><!--pnid:EGJ3nwNkh2oNEckN4LFCUK-->确认后将标记工单为「已完成」，并纳入每月考核报表。</span>
-        </div>
-        <div data-page-node-id="CYRbODa7IZI36RnEJckFVc" class="csp-modal-foot"><button data-page-node-id="W307H0Avpwh69tcW14FkCq" class="csp-btn" onclick="closeOmpPayConfirm2()"><!--pnid:xT2a8hrYrtAYSIC370pImj-->取消</button><button data-page-node-id="YpNKNtHe5wbywnJYF6Py7G" class="csp-btn csp-btn-primary" onclick="confirmOmpPay()"><!--pnid:177UtpF58SLtDXc5Hsfr2o-->确认收款</button></div>
       </div>
     </div>
 
@@ -1990,7 +2072,7 @@
           </div>
         </div>
       </div>
-      <div data-page-node-id="1FY60cenodI7C8C3ahXlWq" class="screen-title-note"><!--pnid:fLjMeCwfTydKIoqfA6KNXq-->机构详情页·入口统一为「参与营销活动」·点击即校验：接口失败 / 机构状态非正常 / 已签营销协议 / 在途工单逐项拦截·校验通过后按 BD 所属部门路由</div>
+      <div data-page-node-id="1FY60cenodI7C8C3ahXlWq" class="screen-title-note"><!--pnid:fLjMeCwfTydKIoqfA6KNXq-->机构详情页·入口统一为「参与营销活动」·点击依次校验 5 项：接口失败 / 机构状态非正常 / 非归档机构 / 已签营销协议 / 在途工单，步步高另校验政策校验模板（无活动权限），校验通过后按 BD 所属部门路由</div>
       <div data-page-node-id="TNpo9OZx0JoHhAbVdkMv5t" style="margin:8px auto 0; width:375px; display:flex; gap:8px">
         <div data-page-node-id="uLHEC2nbbenI9sKdV8kBIC" id="deptYyBtn" style="flex:1; text-align:center; padding:5px 0; border-radius:6px; font-size:12px; background:var(--primary); color:#fff; cursor:pointer"><!--pnid:iHeGKN5flNjAwpqzGZTC84-->演示：运营中心部门 BD</div>
         <div data-page-node-id="MuvW99G6JpNILQNkru8i8k" id="deptSyBtn" style="flex:1; text-align:center; padding:5px 0; border-radius:6px; font-size:12px; background:#fff; color:var(--text-secondary); border:1px solid #e5e6eb; cursor:pointer"><!--pnid:DUIZZm44DD9b7X3Z08IcT7-->演示：商业部门 BD</div>
@@ -2003,117 +2085,10 @@
         <div id="demoAbnormalBtn" style="flex:1; text-align:center; padding:5px 0; border-radius:6px; font-size:12px; background:#fff; color:var(--text-secondary); border:1px solid #e5e6eb; cursor:pointer">模拟：机构状态异常（关）</div>
         <div id="demoApiFailBtn" style="flex:1; text-align:center; padding:5px 0; border-radius:6px; font-size:12px; background:#fff; color:var(--text-secondary); border:1px solid #e5e6eb; cursor:pointer">模拟：校验接口失败（关）</div>
       </div>
-    </div>
-
-    <!--pnid:yvXJ94OBbuIcela1PkbTtt--><!-- 掌中宝：运营中心标准版（未签归档） -->
-    <div data-page-node-id="e0nN71BmmBKkVJvHNdbCQz" class="screen" id="app-yc-standard-new">
-      <div data-page-node-id="SBOK8uiSNXpZHJrY4QHcvs" class="phone-frame">
-        <div data-page-node-id="qaYVMMDg6DTd1HhS9js47c" class="phone-screen">
-          <div data-page-node-id="xDYfsfaR23FgIjY1bu42Di" class="app-header">
-            <div data-page-node-id="EGJQLilhC6egkbjMz6SQvc" class="back"><!--pnid:RYr7YYpjrA13C4bdWzdU1R-->‹</div>
-            <div data-page-node-id="UqIvoIHYVqZ3LZvcyDIGFf" class="title"><!--pnid:frrNS7bhdoSdI7rgBIejJg-->参与运营中心活动</div>
-            <div data-page-node-id="bT8S22r0dhE0rGfLBfgIUE" class="right"></div>
-          </div>
-          <div data-page-node-id="4IlusQtmXCSD5CBX4Omxs1" class="info-tip"><!--pnid:PyMPWU74qRrScbnHuRO8Vt-->该机构当前费率模式为「标准模式」，参与标准版活动需同时签署归档补充协议。</div>
-          <div data-page-node-id="aqCVLTJgEI2LmwAHJPLjF6" class="app-section">
-            <div data-page-node-id="7QEzg31pbAuBFudDEKyfk1" class="app-section-title"><!--pnid:aC7877UK0IfiT2m9cUq9PD-->基础信息</div>
-            <div data-page-node-id="JUzxjwrvT5BloFHTpX3IwA" class="form-row">
-              <div data-page-node-id="ENZ2rD3gvx2A8Byru4X5VK" class="form-label required"><!--pnid:Rrig1MWzgr4GZg1MttbWUn-->活动类型</div>
-              <div data-page-node-id="TA8qPThth4E96QJDS9RjuS" class="form-value">
-                <div data-page-node-id="TmU4Pq1q86zmvoZg1hYUU3" class="radio-group">
-                  <label data-page-node-id="HgWeal1nC2Tn4KBAGUNnkp" class="radio-item"><input data-page-node-id="DOuR6vycbPdeAsLAZ7UyE8" checked name="type" type="radio"><!--pnid:Ymj7IWdxnpYdS8naRTgiyd--> 标准版</label>
-                  <label data-page-node-id="zmE0VgCpAkzqEkYA7qCYUr" class="radio-item"><input data-page-node-id="SkMpgp9ia00reMW37sEJUy" name="type" type="radio"><!--pnid:CUpCeEpBA1fR2apmrD2xRb--> 尊享版</label>
-                </div>
-              </div>
-            </div>
-            <div data-page-node-id="1Jb0hxoz2CxfTQXMyzo3MZ" class="form-row">
-              <div data-page-node-id="KkoDyExye1WxwedOv4s3d6" class="form-label"><!--pnid:TrVzrcTpaMndsMGDbpJ4rq-->政策版本</div>
-              <div data-page-node-id="X8PfJmASxxfDDM89iiwzuX" class="form-value"><!--pnid:7v033Uc3XtyL6q52INGd5V-->2026 年运营中心</div>
-            </div>
-            <div data-page-node-id="gspa9tL4L16LHUxaH5GEEo" class="form-row">
-              <div data-page-node-id="JHLoMJBQzQysTZClJEy5sB" class="form-label"><!--pnid:3RzIrcGrDkYxqIY0xBVDxU-->机构编号</div>
-              <div data-page-node-id="LkVFccmC9qu2PIwA5oTkEH" class="form-value"><!--pnid:kCnHnPmhzB1wnmqmidIRCm-->82355990</div>
-            </div>
-            <div data-page-node-id="w6B0GeVIVtY0FijFGKfQtD" class="form-row">
-              <div data-page-node-id="ypkcZu1K4wJCQpH4AF6EEB" class="form-label"><!--pnid:TR9F119Z2zmJoXpzwPOoRT-->机构名称</div>
-              <div data-page-node-id="CNyGhZToZYiFB9C24I5SFI" class="form-value"><!--pnid:zIUXZxVsVwIjpVXZ7kqX6B-->北京天阙科技有限公司</div>
-            </div>
-            <div data-page-node-id="Ym0pvOGctyDXHvoQk8x4yp" class="form-row">
-              <div data-page-node-id="vDM5Eke1j0rHgWsX7eewA2" class="form-label"><!--pnid:SE8l0BwEd9Rs5t0PDvJTJ6-->签约主体</div>
-              <div data-page-node-id="cvtvFZgCFSjqEsmwxVVvev" class="form-value"><!--pnid:iEszOEaWkvZqakiPqhfoMM-->随行付</div>
-            </div>
-            <div data-page-node-id="7mufTe0FvdhILEo2JUBoIv" class="form-row">
-              <div data-page-node-id="5uG35QhOZRiDGxeNu411dj" class="form-label"><!--pnid:itbAKKYMct1NTicpws0Ikx-->归档协议状态</div>
-              <div data-page-node-id="2pFnQv8lsxeXRN5di6q2ed" class="form-value status-text"><!--pnid:5i9eipve0gBaf4J1ZQAz1M-->未签（标准模式）</div>
-            </div>
-            <div data-page-node-id="dmXEpYuVfnhENGxfSzUFuy" class="form-row" style="align-items:flex-start">
-              <div data-page-node-id="FgBpCaQdcg0yHbYwwFSdPO" class="form-label required"><!--pnid:WyIJAB0XbYgV62wFrfOH0u-->活动开始日期</div>
-              <div data-page-node-id="iiJbAOVgB23MSCf3U5dNPy" class="form-value">
-                <div data-page-node-id="Sj6KIALxx2vZHTn5LUk3UR" class="date-field" data-act-date onclick="openActDatePicker(this)">
-                  <span data-page-node-id="SymnP41jv1lEpnv4fqeUIO" class="date-field-text"><!--pnid:uh6b6fu5v2tK9rqgkf4Kie-->请选择活动开始日期</span>
-                  <span data-page-node-id="m1CkapeAMAdVqNFglxfkTF" class="combo-arrow"><!--pnid:Z2uWysPgZyvugKTXSnOiXq-->›</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div data-page-node-id="vjvTl18duJaKYJoOOiHiAq" class="app-section">
-            <div data-page-node-id="d6lnqsjER6b9RuJWdrGG0o" class="app-section-title"><!--pnid:VgkFm5eP3bVvEbzVPAbKKE-->选择归档档位</div>
-            <div data-page-node-id="HhoXWd0uuYyBanpmnaFwna" class="gear-option selected">
-              <input data-page-node-id="DLzjVWHlVbSSZxGBtsvgFF" checked name="gear" type="radio">
-              <div data-page-node-id="Gf0BX1t5PGA4fAkSWXp8Yu">
-                <div data-page-node-id="3oe6jmKmyl2lcjOioENjzm" class="gear-name"><!--pnid:vfEk4scHQCVqlODt2j0XCu-->A 档</div>
-              </div>
-            </div>
-            <div data-page-node-id="MKofCqsrS8gqnIIL9X7l1b" class="gear-option">
-              <input data-page-node-id="zOpHcypGtaSPClPiVznF0E" name="gear" type="radio">
-              <div data-page-node-id="xzaJT93LzzYOxZ5WVQQ0dF">
-                <div data-page-node-id="ysc9vropxKa8c8GJmByTku" class="gear-name"><!--pnid:WrtcDS1jFFYLf7UTsgbziz-->B 档</div>
-              </div>
-            </div>
-            <div data-page-node-id="faAO9E9owyf81aSjDDtsbJ" class="gear-option">
-              <input data-page-node-id="IaFGweFNvgdiX4AGK4vNnd" name="gear" type="radio">
-              <div data-page-node-id="QMe7rpFMdLOdJuFjDltlRW">
-                <div data-page-node-id="yMsnd9c7afaTEUlpC1CWq9" class="gear-name"><!--pnid:sLzs0ExHXNRXtA0GlwAzpz-->C 档</div>
-              </div>
-            </div>
-            <div data-page-node-id="wrBqbKnqLWF6NT733rInAP" class="gear-option">
-              <input data-page-node-id="32HAER3Ykvmd1NXKBjwC0N" name="gear" type="radio">
-              <div data-page-node-id="GDz98K54dy4SO06xwnJFBy">
-                <div data-page-node-id="i6aGdsBMFl4K7Odmtd4QD6" class="gear-name"><!--pnid:NTieP12ndGadlOwBJE1fkE-->D 档</div>
-              </div>
-            </div>
-          </div>
-          <div data-page-node-id="ASV3IK06qUPCheq6cyhhMd" class="app-section">
-            <div data-page-node-id="7ZldIPiGrN3yqCUP21Xum9" class="app-section-title"><!--pnid:AICkMD3vBzuq8UtEdbtijX-->采购金额校验</div>
-            <div data-page-node-id="dCADFPp3QSFQEDzuwIJrpZ" class="form-row">
-              <div data-page-node-id="HKFxqm3tQTCXOlBvcKgFmy" class="form-label"><!--pnid:C0zSSRGv4dfKjoFKCFaXnn-->当前档位首采金额</div>
-              <div data-page-node-id="BRFJF2O7sSeVbUAJf5Ono7" class="form-value"><!--pnid:J1gJwhODWJyZMWNX40dVTb-->≥ 15,000 元（A 档）</div>
-            </div>
-            <div data-page-node-id="h0AyLayDsHnjAWhV6DYEPG" class="form-row">
-              <div data-page-node-id="f6bIGml0bAgO6OIfFLThCs" class="form-label"><!--pnid:qlKwUoaRFdhJfMSTkNEz0i-->已发货采购金额</div>
-              <div data-page-node-id="G0hvtkA5hGnaehhZVRRrGY" class="form-value status-text"><!--pnid:PdJ5MwhKUvOu988sS2fkzk-->12,800 元</div>
-            </div>
-            <div data-page-node-id="e9T0vDsyq9qMSrcNEQrPvx" class="form-row">
-              <div data-page-node-id="5mTy3gTAtEVRihXmtbTXgH" class="form-label"><!--pnid:W5EtZ21eaQu7MIKJ1s4SKP-->校验结果</div>
-              <div data-page-node-id="zqFN3YufWUDpKJGhqi4mPO" class="form-value status-text"><!--pnid:uRc2O7CFmqrrJhu1Ewrsq8-->未达标</div>
-            </div>
-            <div data-page-node-id="JG9axBA97eExAJl7njVrXe" class="form-row" style="align-items:flex-start">
-              <div data-page-node-id="vgdBTyDYOWb50HWRUqmjim" class="form-label required"><!--pnid:euMBtE1ApzVPmuPPV1QXuK-->特批邮件附件</div>
-              <div data-page-node-id="cHtiKbMdPAQSrJB8sayz9R" class="form-value" style="display:flex; justify-content:flex-end">
-                <div data-page-node-id="HnUNEcI3iEi95qKhzKQNQC" class="upload-box"><div data-page-node-id="jcimEzvWYKJrCKYXNbank7" class="icon"><!--pnid:gwtOifQdhwE8qExTgEnFDZ-->+</div><!--pnid:OC6pAuNg4hXSeHWp7pfA25-->上传图片</div>
-                <div data-page-node-id="wQd3VytD9F538RhHQ1aGKP" style="font-size:11px; color:#999; line-height:1.4; margin-top:6px; text-align:right"><!--pnid:K0yJQ8OK9ImbVQ8Mt5RVtn-->单个图片不超过5M，最多上传1张</div>
-              </div>
-            </div>
-          </div>
-          <div data-page-node-id="d52JLa4tkXp5Lz9hrotF0C" class="info-tip error-tip"><!--pnid:y9Qa28ef760yEelk0v9YG8-->当前机构已发货设备采购金额不足，需上传特批邮件后重新发起并上传附件。</div>
-          <div data-page-node-id="6vf5BI0MSa8byppEEbaGJ5" style="height:80px"></div>
-          <div data-page-node-id="L1mCCAFwKBB2NbVdeOg09B" class="btn-group">
-            <button data-page-node-id="5BEpebBZRn6Hdmvs82vR0e" class="btn"><!--pnid:iNqQjNKSpeVZIJn4w66j7a-->返回</button>
-            <button data-page-node-id="vCcxg6wMmDtByzPvmrAPOD" class="btn btn-primary"><!--pnid:sPhdbLEHpIDZs7iwAj08Jn-->提交</button>
-          </div>
-        </div>
+      <div style="margin:6px auto 0; width:375px; display:flex; gap:8px">
+        <div id="demoNotArchiveBtn" style="flex:1; text-align:center; padding:5px 0; border-radius:6px; font-size:12px; background:#fff; color:var(--text-secondary); border:1px solid #e5e6eb; cursor:pointer">模拟：机构非归档机构（关）</div>
+        <div id="demoNotInPolicyTplBtn" style="flex:1; text-align:center; padding:5px 0; border-radius:6px; font-size:12px; background:#fff; color:var(--text-secondary); border:1px solid #e5e6eb; cursor:pointer">模拟：步步高不在政策校验模板（关）</div>
       </div>
-      <div data-page-node-id="NwcZqjzWIjqwnwMthCmyGv" class="screen-title-note"><!--pnid:b1vvMZErRSlIriQJogvWrN-->运营中心·标准版（未签归档）·档位仅展示名称·首采金额校验·不达标拦截提交</div>
     </div>
 
     <!--pnid:HEfF47Gov7S4eX4l421IlF--><!-- 掌中宝：运营中心标准版（已签归档） -->
@@ -2245,15 +2220,15 @@
             <div data-page-node-id="xavXMA96YZG8CML6j3DcqV" class="gear-option selected">
               <input data-page-node-id="DecEEP1UaqspBjsqUyV2If" checked name="vipgear" type="radio">
               <div data-page-node-id="pATaJPGwGPjIcDgquzzEHA">
-                <div data-page-node-id="21Lh21fsuZsgozfXOAJnwb" class="gear-name"><!--pnid:AB4pe12zRw1cS4x1VdFXHi-->五千万档</div>
+                <div data-page-node-id="21Lh21fsuZsgozfXOAJnwb" class="gear-name"><!--pnid:AB4pe12zRw1cS4x1VdFXHi-->五千万档（需缴保证金）</div>
                 <div data-page-node-id="IeIbXVCpKZP6s3QU1oXICn" class="gear-desc"><!--pnid:TS5iiNXII0UJ7L7MtWlP46-->保证金 50,000 元</div>
               </div>
             </div>
             <div data-page-node-id="P3UVOhqicwOAiaMGu9yzxl" class="gear-option">
               <input data-page-node-id="7ZtbBSGJXqYAj1YYsB3f7H" name="vipgear" type="radio">
               <div data-page-node-id="bcn06n98G6aoZDObmdQy9g">
-                <div data-page-node-id="RLygEWxFYhdiWkXHNgeDC0" class="gear-name"><!--pnid:oVPTfDkAKM4aNpWpHcmKTM-->一亿档</div>
-                <div data-page-node-id="oHVrdn78YEx716tiV9anVb" class="gear-desc"><!--pnid:dCZnDWofwh0La4jllHn0Q8-->保证金 100,000 元</div>
+                <div data-page-node-id="RLygEWxFYhdiWkXHNgeDC0" class="gear-name"><!--pnid:oVPTfDkAKM4aNpWpHcmKTM-->不缴保证金档</div>
+                <div data-page-node-id="oHVrdn78YEx716tiV9anVb" class="gear-desc"><!--pnid:dCZnDWofwh0La4jllHn0Q8-->无需缴纳保证金</div>
               </div>
             </div>
           </div>
@@ -2280,11 +2255,11 @@
             <div data-page-node-id="SoDyuXFsxpSvcPb09vKeKS" class="app-section-title"><!--pnid:9JJdwGtbbcrHrCGvDiJNCJ-->基础信息</div>
             <div data-page-node-id="hVvF8hlvYpFKHkphuK52Nu" class="form-row">
               <div data-page-node-id="DbsUaWeqM8bowhtAl2t94H" class="form-label"><!--pnid:TnSlIVOqnAVtYO0I1IS4pv-->机构编号</div>
-              <div data-page-node-id="MfDyt9duHhiJCijgMV6Bvn" class="form-value"><!--pnid:NGFMfKFCifqX2UbEmnC7XD-->82355990</div>
+              <div data-page-node-id="MfDyt9duHhiJCijgMV6Bvn" class="form-value"><!--pnid:NGFMfKFCifqX2UbEmnC7XD-->30896144</div>
             </div>
             <div data-page-node-id="PNFFsTSlraiIBQ7TQTxSN3" class="form-row">
               <div data-page-node-id="WM0NqPH8h6127yeRAEfubI" class="form-label"><!--pnid:A3fC5xp2jkSSHaUnfZDmKc-->机构名称</div>
-              <div data-page-node-id="VNxL0H7ou5krZbsVV2esDE" class="form-value"><!--pnid:rQGiWBo57sqVygKHPp5fBv-->北京天阙科技有限公司</div>
+              <div data-page-node-id="VNxL0H7ou5krZbsVV2esDE" class="form-value"><!--pnid:rQGiWBo57sqVygKHPp5fBv-->广东通莞科技股份有限公司</div>
             </div>
             <div data-page-node-id="BNLNY4TAHc4pUkFafMPcO9" class="form-row">
               <div data-page-node-id="C5sX8ejxjVCeOX9LE6BK7Z" class="form-label"><!--pnid:IOb75hGIT2HDJNPFfTcrDF-->签约主体</div>
@@ -2300,29 +2275,49 @@
               </div>
             </div>
           </div>
-          <div data-page-node-id="HMnnHGNzkfPHvglrjvY6dM" class="app-section" id="comboSection">
-            <div data-page-node-id="O5oCw4GHiCuQcBVSbTmTtv" class="app-section-title"><!--pnid:pKdHU2NC80cTCCFeIrjKwA-->政策组合</div>
-            <div data-page-node-id="tVuqIIvQXHElYEEurbrjCa" class="form-row" style="align-items:flex-start">
-              <div data-page-node-id="qdGy0PleJhCeKzBEfT1Wlf" class="form-label required"><!--pnid:NE91CTBLtSG36ikkfkLWAU-->选择组合</div>
-              <div data-page-node-id="3Xm6UFPiKGEdeNbAShb6o5" class="form-value">
-                <div data-page-node-id="NHPA83Mvfw3trUUZU2VyHL" class="combo-selector" onclick="openComboPicker()">
-                  <div data-page-node-id="zrQb6X4YvXlkje0gMJOZpI" class="combo-selected" id="comboSelectedText"><!--pnid:NREHrG81lk9xYM53oxiXVP-->请选择活动组合</div>
-                  <div data-page-node-id="9vpYw6vtgrF1GVslxM4AqW" class="combo-arrow"><!--pnid:34XhCEKxqm4KnhHO5bEMew-->›</div>
+          <div class="app-section" id="demoPolicySection">
+            <div class="app-section-title">演示 · 可选政策</div>
+            <div class="param-note" style="margin:0 0 10px">8 项政策共 15 个参数字段（按 4.3.1 步步高政策参数字段映射表）；点选后在下方活动政策区展示该政策的参数卡片，默认值取自政策校验模版，模版空位参考同类政策卡片数值补充，置灰只读；第一个选择的排在最上面，再次点击可取消。</div>
+            <div class="demo-pick-grid" id="policyPickerGrid"></div>
+          </div>
+          <div class="app-section" id="policySection">
+            <div class="app-section-title">活动政策</div>
+            <div class="param-note" style="margin:0 0 10px">政策参数即活动政策本身：默认展示政策校验模版中该机构的政策与参数（取值自校验模版，模版空位参考同类政策卡片数值补充），置灰只读、不可修改；机构不在模版中则无活动权限。</div>
+            <div id="paramArea">
+              <div class="param-card">
+                <div class="param-head">
+                  <div class="param-card-title" style="margin:0;padding:0;border:0;">新增达标商户奖励</div>
+                  <span class="param-badge t1">拉新奖励</span>
+                </div>
+                <div class="param-desc">拓展的新商户达标后，每成功一户奖励一次，按户数计。</div>
+                <div class="param-field-row">
+                  <div class="param-field-label">每户奖励金额（元/户）</div>
+                  <div class="param-input">
+                    <input type="text" readonly disabled value="100" style="background:#f2f3f5; color:#86909c; -webkit-text-fill-color:#86909c; cursor:not-allowed;">
+                  </div>
+                </div>
+              </div>
+              <div class="param-card">
+                <div class="param-head">
+                  <div class="param-card-title" style="margin:0;padding:0;border:0;">笔数增量奖励</div>
+                  <span class="param-badge t2">增长奖励</span>
+                </div>
+                <div class="param-desc">当月日均笔数比历史最高月份「多出来的部分」，按笔奖励。</div>
+                <div class="param-field-row">
+                  <div class="param-field-label">增量达标门槛（笔）</div>
+                  <div class="param-input">
+                    <input type="text" readonly disabled value="3000" style="background:#f2f3f5; color:#86909c; -webkit-text-fill-color:#86909c; cursor:not-allowed;">
+                  </div>
+                </div>
+                <div class="param-field-row">
+                  <div class="param-field-label">每笔奖励金额（元/笔）</div>
+                  <div class="param-input">
+                    <input type="text" readonly disabled value="1" style="background:#f2f3f5; color:#86909c; -webkit-text-fill-color:#86909c; cursor:not-allowed;">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="app-section" id="demoPolicySection">
-            <div class="app-section-title">演示 · 可选政策</div>
-            <div class="param-note" style="margin:0 0 10px">点选政策卡片，按顺序拼接成下方填写卡片；第一个选择的排在最上面，再次点击可取消。</div>
-            <div class="demo-pick-grid" id="policyPickerGrid"></div>
-          </div>
-          <div data-page-node-id="MPlMDkXgmg68tOKJYWfbj2" class="app-section" id="paramSection">
-            <div data-page-node-id="McRy4ivBT2rVpiHovndSYB" class="app-section-title"><!--pnid:5WJUfQxt1fAAfi3UzRLpjP-->政策参数</div>
-            <div data-page-node-id="5WNxkCi92rCwdFqIFNQhSF" class="param-note" style="margin:0 0 10px"><!--pnid:5p7DfDMaGg58t6wMNq4g3S-->按上方选择顺序拼接，先选的排在最上面。</div>
-            <div data-page-node-id="FG6q9ArB9D1mMBAbXreEGn" id="paramArea">
-              <div data-page-node-id="kMGjW6ic7ssctftlHLCsfg" class="param-empty"><!--pnid:dqiKwrqhrQWR7Hat9RPPXi-->请先在上方点选政策卡片</div>
-            </div>
+            <div class="param-note" style="margin:0 0 4px">政策组合：新增达标商户奖励+笔数增量奖励（取值自政策校验模版，门槛模版空位参考同类政策补充·置灰只读）。</div>
           </div>
           <div data-page-node-id="sXLHXMHbCpO5Lm6raLDOJu" class="app-section">
             <div data-page-node-id="iErC7rNCw2rDJWGOSm1QZK" class="app-section-title"><!--pnid:DPr5aAhEdbk3Sdu3EnbwvL-->备注</div>
@@ -2337,68 +2332,9 @@
             <button data-page-node-id="PJt5iGgHQzOSGZ9t6vLXdC" class="btn btn-primary"><!--pnid:mjwLfKgY4bgueSt44czy5T-->提交</button>
           </div>
 
-          <!--pnid:6Wtfk0f7yHYCnvqY5sZsFE--><!-- 组合选择底部弹窗 -->
-          <div data-page-node-id="IyaIKUKugL8b6q0xEGlpEL" class="combo-picker" id="comboPicker" style="display:none">
-            <div data-page-node-id="hqinW9pdzn79iz9JWZnHS8" class="combo-picker-mask" onclick="closeComboPicker()"></div>
-            <div data-page-node-id="wzv5cEwt08IX88LjgilqJV" class="combo-picker-panel">
-              <div data-page-node-id="1BLHXME4FaV55Dv5Qurf9S" class="combo-picker-header">
-                <div data-page-node-id="MfYBk3v1PJtd0mqEU28SmA" class="combo-picker-title"><!--pnid:KDummzTCMUnDQqzM9XeC4Z-->选择政策组合</div>
-                <div data-page-node-id="iYmH2QzQpRMvdws48Bd7AH" class="combo-picker-close" onclick="closeComboPicker()"><!--pnid:Jgp8yuHYWpxsR4BvhEbaTA-->关闭</div>
-              </div>
-              <div data-page-node-id="Rkj0h48HgHxkLRK7CJNcwF" class="combo-picker-body">
-                <div class="combo-option" data-index="0" onclick="selectCombo(0)">
-                  <div class="combo-option-check">◯</div>
-                  <div class="combo-option-info">
-                    <div class="combo-option-title">新增达标商户奖励+笔数增量奖励</div>
-                    <div class="combo-option-tags">
-                      <span class="combo-option-tag">新增达标商户奖励</span>
-                      <span class="combo-option-tag">笔数增量奖励</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="combo-option" data-index="1" onclick="selectCombo(1)">
-                  <div class="combo-option-check">◯</div>
-                  <div class="combo-option-info">
-                    <div class="combo-option-title">交易额独家奖励政策Ⅲ（增量返利）</div>
-                    <div class="combo-option-tags">
-                      <span class="combo-option-tag">交易额独家奖励政策Ⅲ（增量返利）</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="combo-option" data-index="2" onclick="selectCombo(2)">
-                  <div class="combo-option-check">◯</div>
-                  <div class="combo-option-info">
-                    <div class="combo-option-title">笔数独家奖励政策Ⅱ（存量返利）+笔数独家奖励政策Ⅲ（增量返利）</div>
-                    <div class="combo-option-tags">
-                      <span class="combo-option-tag">笔数独家奖励政策Ⅱ（存量返利）</span>
-                      <span class="combo-option-tag">笔数独家奖励政策Ⅲ（增量返利）</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="combo-option" data-index="3" onclick="selectCombo(3)">
-                  <div class="combo-option-check">◯</div>
-                  <div class="combo-option-info">
-                    <div class="combo-option-title">笔数增量奖励</div>
-                    <div class="combo-option-tags">
-                      <span class="combo-option-tag">笔数增量奖励</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="combo-option" data-index="4" onclick="selectCombo(4)">
-                  <div class="combo-option-check">◯</div>
-                  <div class="combo-option-info">
-                    <div class="combo-option-title">新增达标商户奖励</div>
-                    <div class="combo-option-tags">
-                      <span class="combo-option-tag">新增达标商户奖励</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
-      <div data-page-node-id="MmgbpLnf6wcAELJ2H0X1YP" class="screen-title-note"><!--pnid:D2XQ9ly6tJFi091mTEyDpS-->商业步步高活动·发起工单·选组合填参数·提交后负责人审核转 OMP 运营审核</div>
+      <div data-page-node-id="MmgbpLnf6wcAELJ2H0X1YP" class="screen-title-note"><!--pnid:D2XQ9ly6tJFi091mTEyDpS-->商业步步高活动·按政策校验模板只读展示·提交后负责人审核</div>
     </div>
 
     <!--pnid:VBHZ0yPJ5GFHavPj4jPmLz--><!-- 掌中宝：工单管理列表 -->
@@ -2436,7 +2372,7 @@
           <div data-page-node-id="QuGvpTDJRt6uanvQty1poi" id="orderListBody"></div>
         </div>
       </div>
-      <div data-page-node-id="KnRDrk1yIANQ69xO01G7NO" class="screen-title-note"><!--pnid:3LRDVtG67WlYerJRwBET99-->工单管理列表·Tab 按角色视角归类（待审核=轮到我操作 / 进行中=等他人 / 已完成=终态）</div>
+      <div data-page-node-id="KnRDrk1yIANQ69xO01G7NO" class="screen-title-note"><!--pnid:3LRDVtG67WlYerJRwBET99-->工单管理列表·Tab 按角色视角归类（BD 视角：待审核=待负责人审核、已驳回待处理 / 进行中=待签约；负责人视角：待审核=待负责人审核 / 进行中=已驳回待处理、待签约；已完成=已完成、已关闭）</div>
     </div>
 
     <!--pnid:akjiIRycOo5cOSeLsAXYo3--><!-- 掌中宝：工单详情 -->
@@ -2466,93 +2402,106 @@
           </div>
         </div>
       </div>
-      <div data-page-node-id="SmbPabbaCWhuGdYtgb7CPd" class="screen-title-note"><!--pnid:UmGO9YnmoBtfk2OOchbq5b-->工单详情·按角色×状态动态渲染·步骤条·信息区·操作</div>
+      <div data-page-node-id="SmbPabbaCWhuGdYtgb7CPd" class="screen-title-note"><!--pnid:UmGO9YnmoBtfk2OOchbq5b-->工单详情·按角色×状态动态渲染·步骤条·信息区·底部操作（负责人：驳回/通过；BD：重新编辑提交）</div>
     </div>
 
     <!--pnid:NECReAzDkJTQIyJ2Vi7AoB--><!-- OMP：机构签约管理列表 -->
-    <!-- OMP：机构签约管理列表（运营 / 财务共用同一列表，按角色权限 + 工单状态区分操作；尊享版收款确认在列表操作列完成） -->
+    <!-- OMP：机构签约管理列表（BD 提交后即展示工单，全状态可见；仅保留详情 + 关闭非终态工单） -->
     <div class="screen" id="omp-list">
-      <div class="omp-frame">
-        <div class="omp-topbar">
-          <div class="omp-topbar-left">
-            <span>☰</span>
-            <span>统一门户系统</span>
-          </div>
-          <div class="omp-topbar-right">
-            <div class="omp-role-switch">
-              <span>演示角色</span>
-              <span class="omp-role-btn active" data-omp-role="ops" onclick="setOmpRole('ops')">运营</span>
-              <span class="omp-role-btn" data-omp-role="fin" onclick="setOmpRole('fin')">财务</span>
-            </div>
-            <span id="ompUserLabel">当前用户：P102623（运营）</span>
+      <div class="omp2-shell" style="width:1080px;height:613px;background:#fff;border-radius:0;box-shadow:none">
+        <div class="omp2-topbar" style="height:32px;background:#0383cd;gap:0;padding:0 14px 0 18px">
+          <div class="omp2-brand"><span class="omp2-brand-name" style="font-size:13px;font-weight:600;letter-spacing:.5px">统一门户系统</span><span class="omp2-net" style="border:0;background:transparent;padding:0;margin-left:5px;font-size:11px;color:#fff">当前内网</span></div>
+          <nav class="omp2-nav">
+            <span class="omp2-burger" style="font-size:14px;padding:0 6px 0 12px;line-height:1;letter-spacing:-1px;opacity:1">≡</span>
+            <span class="omp2-nav-item active" style="padding:0 8px;height:32px;font-size:12px;gap:4px;color:#fff;font-weight:400"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.2"/><path d="M10.2 5.8 8.8 8.8 5.8 10.2 7.2 7.2Z" fill="currentColor" stroke="none"/></svg>机构管理</span>
+            <span class="omp2-nav-item" style="padding:0 8px;height:32px;font-size:12px;gap:4px"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.2"/><path d="M5.8 5.2 8 8.2M10.2 5.2 8 8.2M8 8.2V11.2M6.3 8.8H9.7M6.3 10H9.7"/></svg>资金管理</span>
+            <span class="omp2-nav-item" style="padding:0 8px;height:32px;font-size:12px;gap:4px"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.2"/><path d="M5.4 6.7H10.4M8.8 5.2 10.5 6.7M10.6 9.3H5.6M7.2 10.8 5.5 9.3"/></svg>交易管理</span>
+            <span class="omp2-nav-item" style="padding:0 8px;height:32px;font-size:12px;gap:4px"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5.6" r="2.4"/><path d="M3.4 13c.5-2.4 2.3-3.6 4.6-3.6s4.1 1.2 4.6 3.6"/></svg>用户管理</span>
+            <span class="omp2-nav-item" style="padding:0 8px;height:32px;font-size:12px;gap:4px"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="2.3"/><path d="M8 2.4V4.2M8 11.8V13.6M2.4 8H4.2M11.8 8H13.6M4.1 4.1 5.4 5.4M10.6 10.6 11.9 11.9M11.9 4.1 10.6 5.4M5.4 10.6 4.1 11.9"/></svg>机具管理</span>
+            <span class="omp2-nav-item" style="padding:0 8px;height:32px;font-size:12px;gap:4px"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2V11"/><circle cx="8" cy="5" r=".8" fill="currentColor" stroke="none"/></svg>产品管理</span>
+            <span class="omp2-nav-item" style="padding:0 8px;height:32px;font-size:12px;gap:4px"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.4 6h9.2M10.8 4.2 12.6 6M12.6 10H3.4M5.2 11.8 3.4 10"/></svg>分润管理</span>
+            <span class="omp2-nav-item" style="padding:0 8px;height:32px;font-size:12px;gap:4px"><svg style="width:9px;height:9px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3.6 2.8H9l3.4 3.4v7H3.6Z"/><path d="M9 2.8v3.4h3.4"/></svg>档案系统</span>
+          </nav>
+          <div class="omp2-top-right" style="gap:8px">
+            <span class="omp2-avatar" style="width:13px;height:13px;font-size:9px;font-weight:400;background:#50c1e9;border:0">P</span>
+            <span class="omp2-user" id="ompUserLabel" style="font-size:11px;font-weight:400">P500009</span>
+            <span class="omp2-sync" style="font-size:11px">⟳</span>
           </div>
         </div>
-        <div class="omp-body">
-          <div class="omp-sidebar">
-            <div class="omp-menu-title">机构管理</div>
-            <div class="omp-menu-item">合作机构管理</div>
-            <div class="omp-menu-item">机构账号管理</div>
-            <div class="omp-menu-item">销售渠道管理</div>
-            <div class="omp-menu-item">业务人员管理</div>
-            <div class="omp-menu-item active">机构签约管理</div>
-            <div class="omp-menu-item">渠道号申请管理</div>
-            <div class="omp-menu-item">机构换签管理</div>
-          </div>
-          <div class="omp-content">
-            <div class="omp-breadcrumb">机构管理 / 机构签约管理</div>
-            <div class="omp-filter">
-              <div class="omp-filter-item"><label>申请时间</label><input type="text" value="2025-08-20  ~  2026-08-20"></div>
-              <div class="omp-filter-item"><label>注册名称</label><input placeholder="请输入注册名称" type="text"></div>
-              <div class="omp-filter-item"><label>业务经理</label><select><option>请选择</option></select></div>
-              <div class="omp-filter-item"><label>申请状态</label><select><option>请选择</option><option>待签约</option><option>待运营审核</option><option>待付款</option><option>待确认付款结果</option><option>已驳回待处理</option><option>已完成</option><option>已关闭</option></select></div>
-              <div class="omp-filter-item"><label>申请类型</label><select><option>全部</option><option>参与运营中心活动</option><option>参与商业步步高活动</option></select></div>
-              <div style="margin-left:auto">
-                <button class="omp-btn">重置</button>
-                <button class="omp-btn omp-btn-primary">查询</button>
+        <div class="omp2-tabs" style="height:23px;background:#fff;border-bottom:0;padding:0 0 0 130px;gap:3px;align-items:flex-end">
+          <span class="omp2-tab" style="height:19px;padding:0 8px;font-size:12px;color:#7a7a7a;background:#f9f9f9;border:1px solid #f0f0f0;border-bottom:0;border-radius:3px 3px 0 0">首页</span>
+          <span class="omp2-tab" style="height:19px;padding:0 8px;font-size:12px;color:#5f5f5f;background:#f9f9f9;border:1px solid #f0f0f0;border-bottom:0;border-radius:3px 3px 0 0">合作机构管理</span>
+          <span class="omp2-tab active" style="height:20px;padding:0 7px;font-size:12px;background:#fff;color:#1c92ea;font-weight:400;border:1px solid #f1f1f1;border-bottom:0;border-radius:3px 3px 0 0;gap:2px">机构签约管理<i class="omp2-tab-x" style="color:#379dec;font-size:12px">×</i></span>
+        </div>
+        <div class="omp2-body">
+          <aside class="omp2-side" style="width:130px;border-right:1px solid #f3f3f3;padding:2px 0 0">
+            <div class="omp2-side-label" style="display:none">常用菜单</div>
+            <div class="omp2-side-group" style="font-size:12px;font-weight:400;color:#626262;padding:0 0 0 22px;height:25px;line-height:25px">合作机构管理</div>
+            <div class="omp2-side-item" style="padding:0 0 0 22px;height:25px;line-height:25px;font-size:12px;color:#5b5b5b">机构账号管理</div>
+            <div class="omp2-side-item" style="padding:0 0 0 22px;height:25px;line-height:25px;font-size:12px;color:#5b5b5b">业务人员管理</div>
+            <div class="omp2-side-item" style="padding:0 0 0 22px;height:25px;line-height:25px;font-size:12px;color:#5b5b5b">销售渠道管理</div>
+            <div class="omp2-side-item" style="padding:0 0 0 22px;height:25px;line-height:25px;font-size:12px;color:#5b5b5b">接口联调情况查询</div>
+            <div class="omp2-side-item" style="padding:0 0 0 22px;height:25px;line-height:25px;font-size:12px;color:#5b5b5b">入网鉴权模板管理</div>
+            <div class="omp2-side-item active" style="background:#ecf6fd;color:#1b92ea;font-weight:400;font-size:12px;padding:0 0 0 22px;height:25px;line-height:25px;border-right:2px solid #75bcf0">机构签约管理</div>
+            <div class="omp2-side-item" style="padding:0 0 0 22px;height:25px;line-height:25px;font-size:12px;color:#5b5b5b">机构换签管理</div>
+            <div class="omp2-side-item" style="padding:0 0 0 22px;height:25px;line-height:25px;font-size:12px;color:#5b5b5b">机构可充值账户管理</div>
+          </aside>
+          <main class="omp2-main" style="padding:0 3px 0 2px;gap:11px;background:#fff">
+            <section class="omp2-card" style="border:1px solid #f0f0f0;border-radius:0;box-shadow:none;padding:0">
+              <div class="omp2-card-head" style="height:23px;margin:0;background:#fafafa;padding:0 8px">
+                <div class="omp2-card-title" style="font-size:12px;font-weight:400;color:#363636;gap:5px"><svg style="width:10px;height:10px;color:#555" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 13.6 13.6"/></svg>机构签约管理</div>
+                <span class="omp2-fold" style="font-size:11px;color:#888">⌃</span>
               </div>
-            </div>
-            <div class="omp-tip-bar" id="ompRoleTip"></div>
-            <table class="omp-table">
-              <thead>
-                <tr>
-                  <th>序号</th><th>申请时间</th><th>更新时间</th><th>业务经理</th><th>注册名称</th><th>机构编号</th><th>申请类型</th><th>申请状态</th><th>操作</th>
-                </tr>
-              </thead>
-              <tbody id="ompListBody"></tbody>
-            </table>
-          </div>
+              <div class="omp2-fgrid" style="grid-template-columns:228px 228px 228px 182px;gap:11px 0;padding:10px 0 8px 22px">
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">申请时间：</label><div class="omp2-date" style="height:19px;border:1px solid #ececec;border-radius:1px;gap:4px;padding:0 4px 0 8px"><input type="text" value="2025-12-22" style="font-size:11px;color:#8c8c8c"><span class="omp2-date-sep" style="font-size:11px;color:#999">~</span><input type="text" value="2026-12-22" style="font-size:11px;color:#8c8c8c"><span class="omp2-cal" style="color:#999"><svg style="width:11px;height:11px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="1"/><path d="M2.2 6.4H13.8M5 1.8V4M11 1.8V4"/></svg></span></div></div>
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">注册名称：</label><input class="omp2-in" style="height:19px;border:1px solid #ececec;border-radius:1px;font-size:11px;padding:0 6px 0 8px;color:#8c8c8c;background:#fff" type="text" placeholder="请输入注册名称"></div>
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">业务经理：</label><select class="omp2-sel" style="height:19px;border:1px solid #ececec;border-radius:1px;font-size:11px;padding:0 18px 0 7px;color:#8c8c8c;background-position:right 5px center;background-size:8px 5px"><option>请选择</option></select></div>
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">申请状态：</label><select class="omp2-sel" style="height:19px;border:1px solid #ececec;border-radius:1px;font-size:11px;padding:0 18px 0 7px;color:#8c8c8c;background-position:right 5px center;background-size:8px 5px"><option>请选择</option><option>未提交</option><option>待资质审核</option><option>待风控审核</option><option>已注册</option><option>待负责人审核</option><option>待签约</option><option>已驳回待处理</option><option>已完成</option><option>已关闭</option></select></div>
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">风控抽检：</label><select class="omp2-sel" style="height:19px;border:1px solid #ececec;border-radius:1px;font-size:11px;padding:0 18px 0 7px;color:#8c8c8c;background-position:right 5px center;background-size:8px 5px"><option>请选择</option><option>已抽检</option><option>未抽检</option></select></div>
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">机构编号：</label><input class="omp2-in" style="height:19px;border:1px solid #ececec;border-radius:1px;font-size:11px;padding:0 6px 0 8px;color:#8c8c8c;background:#fff" type="text" placeholder="请输入机构编号"></div>
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">是否申请微信渠道号：</label><select class="omp2-sel" style="height:19px;border:1px solid #ececec;border-radius:1px;font-size:11px;padding:0 18px 0 7px;color:#8c8c8c;background-position:right 5px center;background-size:8px 5px"><option>请选择</option><option>是</option><option>否</option></select></div>
+                <div class="omp2-fi" style="font-size:11.5px;color:#646464;gap:5px"><label style="color:#646464;font-size:11.5px">申请类型：</label><select class="omp2-sel" style="height:19px;border:1px solid #ececec;border-radius:1px;font-size:11px;padding:0 18px 0 7px;color:#8c8c8c;background-position:right 5px center;background-size:8px 5px"><option>全部</option><option>机构入驻</option><option>工商信息变更</option><option>D0结算产品开通</option><option>参与运营中心活动</option><option>参与商业步步高活动</option></select></div>
+              </div>
+              <div class="omp2-btnrow" style="margin-top:9px;padding:0 9px 12px 9px">
+                <div class="omp2-btnrow-l" style="gap:4px">
+                  <button class="omp2-btn omp2-btn-blue" style="height:18px;padding:0 7px;font-size:10.5px;border-radius:2px;line-height:16px;background:#1990ff;border:1px solid #1990ff;color:#fff" onclick="ompListExport('列表导出')">列表导出</button>
+                  <button class="omp2-btn omp2-btn-blue" style="height:18px;padding:0 7px;font-size:10.5px;border-radius:2px;line-height:16px;background:#1990ff;border:1px solid #1990ff;color:#fff" onclick="ompListExport('渠道号申请导出')">渠道号申请导出</button>
+                  <button class="omp2-btn omp2-btn-blue" style="height:18px;padding:0 7px;font-size:10.5px;border-radius:2px;line-height:16px;background:#1990ff;border:1px solid #1990ff;color:#fff" id="ompRuleConfigBtn" onclick="openOmpRuleConfig()">营销活动规则配置</button>
+                </div>
+                <div class="omp2-btnrow-r" style="gap:4px">
+                  <button class="omp2-btn omp2-btn-reset" style="height:18px;padding:0 8px;font-size:10.5px;border-radius:2px;line-height:16px;color:#1fc9c7;border:1px solid #9fe8e8;background:#fff">重置</button>
+                  <button class="omp2-btn omp2-btn-query" style="height:18px;padding:0 8px;font-size:10.5px;border-radius:2px;line-height:16px;background:#00c4c2;border:1px solid #00c4c2;color:#fff">查询</button>
+                </div>
+              </div>
+            </section>
+            <section class="omp2-card omp2-card-table" style="border:1px solid #f0f0f0;border-radius:0;box-shadow:none;padding:0">
+              <div class="omp2-tip" id="ompRoleTip" style="display:none"></div>
+              <table class="omp2-table" style="width:942px;table-layout:fixed;font-size:11px;color:#7a8288">
+                <thead>
+                  <tr><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:36px">序号</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:88px">申请时间</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:88px">更新时间</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:89px">业务经理</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:89px">注册名称</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:88px">机构编号</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:89px">申请类型</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:88px">申请状态</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:89px">风控抽检</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:88px">是否申请微信渠道号</th><th style="height:29px;padding:0 0 0 9px;background:#fafafa;border-bottom:1px solid #e7eef2;font-size:11px;font-weight:400;color:#4a4a4a;text-align:left;white-space:nowrap;box-sizing:border-box;width:110px">操作</th></tr>
+                </thead>
+                <tbody id="ompListBody"></tbody>
+              </table>
+              <div class="omp2-pager" style="gap:3px;padding:6px 9px 0 0;font-size:11px;color:#8a8a8a">
+                <span class="omp2-pg-btn" style="min-width:19px;height:19px;padding:0;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a">‹</span>
+                <span class="omp2-pg active" style="min-width:19px;height:19px;padding:0;border:1px solid #69b4ff;border-radius:3px;font-size:11px;background:#fff;color:#4aa6ff">1</span>
+                <span class="omp2-pg" style="min-width:19px;height:19px;padding:0;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a">2</span>
+                <span class="omp2-pg" style="min-width:19px;height:19px;padding:0;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a">3</span>
+                <span class="omp2-pg" style="min-width:19px;height:19px;padding:0;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a">4</span>
+                <span class="omp2-pg" style="min-width:19px;height:19px;padding:0;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a">5</span>
+                <span class="omp2-pg-ell" style="min-width:16px;color:#8a8a8a;letter-spacing:1px;font-size:11px">···</span>
+                <span class="omp2-pg" style="min-width:19px;height:19px;padding:0;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a">277</span>
+                <span class="omp2-pg-btn" style="min-width:19px;height:19px;padding:0;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a">›</span>
+                <span class="omp2-pagesize" style="height:19px;padding:0 6px;border:1px solid #f0f0f0;border-radius:3px;font-size:11px;color:#8a8a8a;gap:4px;margin-left:4px">10 条/页 <i style="font-size:8px;color:#aaa">▾</i></span>
+                <span class="omp2-jump" style="color:#8a8a8a">跳至 <input type="text" value="" style="width:26px;height:19px;border:1px solid #f0f0f0;border-radius:3px;margin:0 3px;font-size:11px;text-align:center"> 页</span>
+              </div>
+            </section>
+          </main>
         </div>
       </div>
-      <div class="screen-title-note">OMP 机构签约管理列表·运营 / 财务共用同一列表·按角色权限与工单状态展示操作·财务仅见「是否需要缴费=是」工单·「待确认付款结果」工单在操作列展示「收款确认」·「关闭」为蓝色文字链接（原「机构/商户收费工单管理」菜单已取消）</div>
+      <div class="screen-title-note">OMP 机构签约管理列表·按线上「统一门户系统-合作机构管理-机构签约管理」真实页面重绘（顶栏 / 页签 / 左侧菜单 / 筛选区 / 表格 11 列 / 分页）；序号 1–10 为线上样例数据，其后为演示工单（覆盖运营中心标准版 / 尊享版、商业步步高 × 待负责人审核 / 待签约 / 已完成 / 已驳回待处理 / 已关闭）；BD 提交后工单即在 OMP 展示，全状态可见，操作仅保留「详情」与「关闭」：非终态工单（非已完成 / 已关闭 / 已驳回待处理）可人工关闭，关闭无需填写原因、无二次确认，直接置为已关闭并留痕；「营销活动规则配置」为本需求新增按钮，点击弹出规则配置弹窗（查看 / 导入「商业中心活动」规则）；月度台账不设页面，每月 1 日 09:00 由系统按邮件推送（收件 cpc_data@suixingpay.com、抄送 cpc_mm@suixingpay.com）</div>
 
-      <!-- OMP：确认收款弹窗（财务视角·尊享版待确认付款结果工单） -->
-      <div class="modal-mask" id="ompConfirmPayModal" style="display:none; z-index:205">
-        <div class="omp-modal" style="width:520px">
-          <div class="omp-modal-header">
-            <div style="font-weight:500">确认收款</div>
-            <div style="cursor:pointer; color:#999" onclick="closeOmpConfirmPay()">✕</div>
-          </div>
-          <div class="omp-modal-body">
-            <div style="margin-bottom:12px; font-size:13px; color:#666" id="ompConfirmPayHead"></div>
-            <div class="omp-detail-row"><label>收费模式</label><span id="ompConfirmPayMode"></span></div>
-            <div class="omp-detail-row"><label>收费金额</label><span id="ompConfirmPayAmount"></span></div>
-            <div class="omp-detail-row"><label>汇款账号</label><span id="ompConfirmPayAcct"></span></div>
-            <div class="omp-detail-row"><label>户名</label><span id="ompConfirmPayName"></span></div>
-            <div class="omp-detail-row"><label>汇款时间</label><span id="ompConfirmPayTime"></span></div>
-            <div class="omp-detail-row" style="align-items:flex-start"><label>凭证图片</label><div class="omp-proof-thumb" style="cursor:pointer" onclick="cspImgOverlay('汇款凭证截图')">汇款凭证截图</div></div>
-            <div style="margin-top:6px">
-              <div style="font-size:13px; color:var(--text-secondary); margin-bottom:6px">备注（选填）</div>
-              <textarea id="ompConfirmPayRemark" placeholder="填写收款确认备注（将记入工单变更记录）" style="width:100%; height:64px; padding:8px 10px; border:1px solid var(--border); border-radius:4px; font-size:13px; resize:vertical; box-sizing:border-box"></textarea>
-            </div>
-          </div>
-          <div class="omp-modal-footer">
-            <button class="omp-btn" onclick="closeOmpConfirmPay()">取消</button>
-            <button class="omp-btn" id="ompConfirmPayBtn" style="color:#fff; background:#1677ff; border-color:#1677ff" onclick="openOmpPayConfirm2()">确认收款</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- OMP：工单详情弹窗（尊享版：进度条 + 基本信息 + 其他信息 + 协议信息 + 支付凭证信息；其他工单：基本信息 + 机构信息 + 活动信息（发起字段） + 其他信息） -->
+      <!-- OMP：工单详情弹窗（进度条 + 基本信息 + 机构信息 + 活动信息 + 其他信息 + 变更记录） -->
       <div class="modal-mask" id="ompPayDetailModal" style="display:none; z-index:205">
         <div class="omp-modal" style="width:760px; max-height:84vh">
           <div class="omp-modal-header">
@@ -2565,93 +2514,20 @@
           </div>
         </div>
       </div>
-    </div>
 
-    <!--pnid:dVdLMfGryMdwXeJB2OE2uc--><!-- OMP：步步高运营审核 -->
-    <div data-page-node-id="VbZBQQF1bZKdUFGfGE7FKW" class="screen" id="omp-bubugao-audit">
-      <div data-page-node-id="yQ25FZIbarSRctB56z5IFU" class="omp-frame">
-        <div data-page-node-id="BAwxKV1aQwCeaXufjLN9By" class="omp-topbar">
-          <div data-page-node-id="imgnBFgogMq0PiC7KzrrJP" class="omp-topbar-left"><span data-page-node-id="F1nMI6BfNX0NaKF7bRfxJp"><!--pnid:NCzzBdSFI47jaPr7IMIvrl-->☰</span><span data-page-node-id="It1iFF0GTEQidRKH4dG0Rn"><!--pnid:2jIUlKZ4dTTtxw8Gjwbe2Z-->统一门户系统</span></div>
-          <div data-page-node-id="DRxEYhtqkiwr0iq4Q4Cfat"><!--pnid:thZF787e5nuhveYDfxSuY3-->当前用户：运营审核员</div>
-        </div>
-        <div data-page-node-id="m93bfC7HFT3TvyFucF86s0" class="omp-body">
-          <div data-page-node-id="9iyt7RwI0FEV7bG0giSkmh" class="omp-sidebar">
-            <div data-page-node-id="OMwTXJyO16VLVTYwH5jRwt" class="omp-menu-title"><!--pnid:nrQeOSKOX53ZIrAj4n3W73-->机构管理</div>
-            <div data-page-node-id="yNRrWotJ6O8BJ6zpitqSuQ" class="omp-menu-item active"><!--pnid:AbMRWZNZaAS0pEXgqOXuta-->机构签约管理</div>
+      <!-- OMP：营销活动规则配置弹窗（查看 / 导入 营销活动政策校验模版，仅读取第 1 个 sheet「商业中心活动」） -->
+      <div class="modal-mask" id="ompRuleConfigModal" style="display:none; z-index:210">
+        <div class="omp-modal" style="width:1000px; max-height:86vh">
+          <div class="omp-modal-header">
+            <div style="font-weight:500">营销活动规则配置</div>
+            <div style="cursor:pointer; color:#999" onclick="closeOmpRuleConfig()">✕</div>
           </div>
-          <div data-page-node-id="1vT8yfI5wNy61EX9xzgSbW" class="omp-content" style="display:flex; align-items:center; justify-content:center">
-            <div data-page-node-id="xOvAGqpept56OBETe0VPp6" class="omp-modal" style="width:900px; max-height:85vh">
-              <div data-page-node-id="M1x5SrDrjLoB8yJrAAMzWF" class="omp-modal-header">
-                <div data-page-node-id="MgxWvufhJO2YfkuC2Jps6X" style="font-weight:500"><!--pnid:8laM4RmqYnim2zXXOXmuOA-->步步高活动审核 - 湖南省山洲烟花有限责任公司</div>
-                <div data-page-node-id="C45vrx6xazk246R9GVOv9f" style="cursor:pointer; color:#999"><!--pnid:BBv1uQ3Ndhd6kVqkRYBlr0-->✕</div>
-              </div>
-              <div data-page-node-id="K3I1zCoeB0ezAGF7vqPXGq" class="omp-modal-body">
-                <div data-page-node-id="55KA4wQdvzamqv9aXlqM3u" class="step-bar" style="padding:0 0 20px">
-                  <div data-page-node-id="eqbFiyurhZAPDSfSB8Uqoy" class="step done"><div data-page-node-id="iCwWfAgCXQIfF3QEE8c9xj" class="step-dot"><!--pnid:Wo85bQn04z5vVm4EQeClB0-->✓</div><div data-page-node-id="xLZe34QzEgKWMmbHoEKBsI" class="step-name"><!--pnid:QhutoL6Ed6bqwaNYOqcClR-->提交</div></div>
-                  <div data-page-node-id="xMT2WbOCq6FGkBQP2m0xtG" class="step done"><div data-page-node-id="VZE0e0tni5vDcCV3UwgG37" class="step-dot"><!--pnid:8K9ENVHla5hk3Xe0NE1d3c-->✓</div><div data-page-node-id="FKMuCAHBZ1xeiOPqtv1z8F" class="step-name"><!--pnid:Tc6W165eDBBvXGwxluOJ45-->负责人审核</div></div>
-                  <div data-page-node-id="9XmDYuJ7QGTl66galB1sOr" class="step active"><div data-page-node-id="pOkg8a1F6jJGflt2OojoAC" class="step-dot"><!--pnid:5wfaPaX28n7UqCzIRvdt6F-->3</div><div data-page-node-id="BJKbCLR1ngCP2ADpCZMZ3L" class="step-name"><!--pnid:avrTa6ycFJfHKx3VgMf7jS-->运营审核</div></div>
-                  <div data-page-node-id="BV5ycqLlPj4tSaoxpZ9UFp" class="step"><div data-page-node-id="sU24Jr2k2Y6h68NG0akkhV" class="step-dot"><!--pnid:67hFmV8QbUPDzu0qSPnoeA-->4</div><div data-page-node-id="NHtlJVqbOuffnUrBYoh9cZ" class="step-name"><!--pnid:vGO7FwpjAh6MCmf4eVeGzH-->待签约</div></div>
-                  <div data-page-node-id="MRsbPmodSCaiWQTL3F3EjK" class="step"><div data-page-node-id="mHbRUpKY9HTSr4CFy7rdMd" class="step-dot"><!--pnid:pOGAR6HUHbpzreYtTvN6On-->5</div><div data-page-node-id="RZa5etuv2gDu6TYFYa27uv" class="step-name"><!--pnid:PGvq5un7Bzt6Qe5ZnTvJYA-->已完成</div></div>
-                </div>
-                <div data-page-node-id="QI2BBjbmbOkeGQHP8h8JeS" class="omp-section">
-                  <div data-page-node-id="6ZOBelDK9lpNjeq04BwW56" class="omp-section-title"><!--pnid:A0lHbOXumTrmZflZHy3qwg-->机构信息 ▼</div>
-                  <div data-page-node-id="kTmnAAAd4ltIde69nXeWAO" class="omp-section-body">
-                    <div data-page-node-id="9cLzEUMugQroG2z7Sy4V0N" class="omp-info-grid">
-                      <div data-page-node-id="i7lZCM3q9Zr9EX0rwoI9Od" class="omp-info-item"><label data-page-node-id="Gt1MYDqGN3fIfN3oUTvDMl"><!--pnid:6X9KbxpmGYkIsBSM6oiKSL-->机构名称</label><span data-page-node-id="tlVWyH2HSRNA1Apz8ZFsNm"><!--pnid:nfjrgDmiuslMq1bl9IieZH-->湖南省山洲烟花有限责任公司</span></div>
-                      <div data-page-node-id="PN1nOSR7XXWTEsW7KLyyGd" class="omp-info-item"><label data-page-node-id="R4oEcyikBLccQyiWBqzxWi"><!--pnid:dgCKXyt6FEASm2AK1Metjo-->机构编号</label><span data-page-node-id="88WNgBlZrbiNXbtBFA7esP"><!--pnid:NPCYG3fxBqAeeB7neAMM4x-->82355990</span></div>
-                      <div data-page-node-id="NtHCuhDLXJwcvWecgfJt18" class="omp-info-item"><label data-page-node-id="olikW1kCaF0jHbJkClICq3"><!--pnid:Rp4VqVSbjwhfcVRneq7wYP-->签约主体</label><span data-page-node-id="XOJ65yXi8W2iurm2iIDYhC"><!--pnid:XjGzgANVaazcoaXefyjN6O-->天阙</span></div>
-                      <div data-page-node-id="rkkIUeF6KNYp89eMbMe8ZB" class="omp-info-item"><label data-page-node-id="ITYswiCYbkQQSTArcFYLV2"><!--pnid:6a3h57pcUgEVnGOUIoUKJE-->业务经理</label><span data-page-node-id="xqdeIckFrnpGEUREyICYnW"><!--pnid:ej5IXOTE0lgm4g2zt6cxRi-->怼怼</span></div>
-                      <div data-page-node-id="r9KeDKaDjSGEAJGau2Dc23" class="omp-info-item"><label data-page-node-id="xqyjCSspQOptfWs9HbyGK8"><!--pnid:O8JpelyBhaPLaxlFbhn3bf-->联系人</label><span data-page-node-id="4zJEiyDuV5rnSwS9pXwEFw"><!--pnid:nyvyIAeKfMUEuuXqJTDbqV-->张三</span></div>
-                      <div data-page-node-id="3Yil6XptAEz5uMiuQvtLDD" class="omp-info-item"><label data-page-node-id="RGM7x73qaGlNVsQslw3DJJ"><!--pnid:egZNdYnZYUK86WZH77BaVh-->联系电话</label><span data-page-node-id="pRKccYQy011gNFtyK9KE5j"><!--pnid:SWZqsN20RjmjbF0E14N2YG-->17600010001</span></div>
-                      <div data-page-node-id="O9Kb4ybZMJmEENBGMVPlt0" class="omp-info-item"><label data-page-node-id="EWBvWw3PC5BXopISOSfH1V"><!--pnid:WkAlqEX5prBdcaULFoEmpb-->活动开始日期</label><span data-page-node-id="915GwOm3Va099wbwwI3r8n"><!--pnid:IxOQUEJnPvfV0Z1we6Doks-->2026-08-01</span></div>
-                    </div>
-                  </div>
-                </div>
-                <div data-page-node-id="grgNhAbVBwnXm7B9xAxtCm" class="omp-section">
-                  <div data-page-node-id="0UgxXYc7PkP4owT7I7aTY5" class="omp-section-title"><!--pnid:OqrhpaQc6jkQ74QzDreLTV-->活动组合与参数 ▼</div>
-                  <div data-page-node-id="JHUVx0XmkeqGMOhYE41EHY" class="omp-section-body">
-                    <div data-page-node-id="DU1XNvF5FggveHrJ6pItgp" class="omp-info-grid">
-                      <div data-page-node-id="SqigNHNs9ToIsSwgegO6Ig" class="omp-info-item"><label data-page-node-id="EWdoTIgRJJ6IH9wxTCNIMb"><!--pnid:FsPA1en63tAmz76rTt1hWP-->政策组合</label><span data-page-node-id="4ONWloTRYcUiqZoJ1DDe9Y"><!--pnid:gHaqd0seoEu4vNw9INTD1N-->组合一：新增达标商户奖励 + 笔数独家Ⅰ</span></div>
-                      <div data-page-node-id="kJAKeKQf5B4kilWpOjc2HR" class="omp-info-item"><label data-page-node-id="B128Nr2Es95pLh5TjCHfTM"><!--pnid:5SuxIFWLrDBwVAFzRORpgU-->新增达标商户奖励</label><span data-page-node-id="qJOoxcsHSL3F3F5hJw3mTE"><!--pnid:pQ0G67ejqC1TKEN5kzD4Dk-->50 元/户</span></div>
-                      <div data-page-node-id="UjSfrgpkDuBaEUIr6ksylg" class="omp-info-item"><label data-page-node-id="WeI465Hb1VGTMZCYA68Gmu"><!--pnid:2LQtXwNJ6tBu42z01sQqge-->月日均笔数门槛</label><span data-page-node-id="Nt3EVWbPFXVeTGiPXQ9HMX"><!--pnid:ZGTx4pgzjrA6mqF3LvnFSZ-->5 万笔</span></div>
-                      <div data-page-node-id="BBIcGmFrk48jKWWfTVrTZN" class="omp-info-item"><label data-page-node-id="KAxzfXlDc90NNZfIvWgPoX"><!--pnid:hobZMnskhRfZV7ltC0Om5z-->返利比例</label><span data-page-node-id="8hImNLGWDabY5D78SzCcqY"><!--pnid:fqQLxexmTyHjLkvc9ndVFd-->0.02%</span></div>
-                    </div>
-                  </div>
-                </div>
-                <div data-page-node-id="O1P10hVltsJZEuLFKC1iCT" class="omp-section">
-                  <div data-page-node-id="GK5rPNp8Yck3SyATylfARX" class="omp-section-title"><!--pnid:QH0Xgf45GHTZzHzTlvDU83-->报备名单核对 ▼</div>
-                  <div data-page-node-id="8bEC4XaraZOQJNboK7YbCM" class="omp-section-body" style="color:#d48806; font-size:13px"><!--pnid:kYRgrrrnUZinM25GkYCY7s-->
-                    报备名单为线下人工台账，请运营人员依据线下台账核对机构与政策一致性。
-                  </div>
-                </div>
-              </div>
-              <div data-page-node-id="959Wi37pvCoCLnMt4TTDSY" class="omp-modal-footer">
-                <button data-page-node-id="lz8rzJP6fLl4ZlAdDH5FPL" class="omp-btn"><!--pnid:3UPWvLT3ljU10lL73Edqmj-->取消</button>
-                <button data-page-node-id="aIevZiI4pDrByjZV9rlC16" class="omp-btn" style="color:#f5222d; border-color:#f5222d"><!--pnid:cNQquqyiRqIrNCUfn9DQ0Y-->驳回</button>
-                <button data-page-node-id="MylBsLuhgPHykHvFqcfG1U" class="omp-btn omp-btn-primary"><!--pnid:zQEl56WIbDKxdgOQxsa0QN-->审核通过</button>
-              </div>
-            </div>
+          <div class="omp-modal-body" id="ompRuleConfigBody"></div>
+          <div class="omp-modal-footer">
+            <button class="omp-btn" onclick="closeOmpRuleConfig()">关闭</button>
           </div>
         </div>
       </div>
-      <!--pnid:jitqb3h36bNVXgC0CH1XSn--><!-- 运营审核驳回原因弹窗（驳回必填） -->
-      <div data-page-node-id="gBYp7IeHWz7wncQNrYiK90" class="modal-mask" id="ompRejectModal" style="display:none">
-        <div data-page-node-id="JxkEzyRZP1gR54eLi1MADw" class="omp-modal" style="width:520px">
-          <div data-page-node-id="3CCEKK2buHx4syjl9QC4ow" class="omp-modal-header">
-            <div data-page-node-id="hsTo7ndS0dJQ9ECAm9Qd6H" style="font-weight:500"><!--pnid:LIiLTUYq4FKaNWQAH9M1ky-->驳回步步高活动申请</div>
-            <div data-page-node-id="NScQpFCHT5L9A9DlpocNcg" id="ompRejectCloseTop" style="cursor:pointer; color:#999"><!--pnid:zBIiWGb1Yu9MdgtRnv0jQD-->✕</div>
-          </div>
-          <div data-page-node-id="LHZqzS01MVUELttAJEe0Vr" class="omp-modal-body">
-            <div data-page-node-id="1BUl0ZA5pg539aodkrlpMN" style="font-size:13px; color:#666; margin-bottom:10px"><!--pnid:z8Qn923sENrvxgxSc4I1K7-->请填写驳回原因（必填），工单将回退至 BD 端「已驳回待处理」，BD 可查看原因并重新编辑提交。</div>
-            <textarea data-page-node-id="wLbdE3F1qgcvB4WRsAEbZG" id="ompRejectReason" maxlength="200" placeholder="200字以内" rows="4" style="width:100%; box-sizing:border-box; border:1px solid #d9d9d9; border-radius:4px; padding:10px; font-size:13px; line-height:1.6; resize:vertical"></textarea>
-          </div>
-          <div data-page-node-id="nSlfljSM3RBAcMI0EIuSb5" class="omp-modal-footer">
-            <button data-page-node-id="1toduKrHHsaBAmpGCAVK6u" class="omp-btn" id="ompRejectCancel"><!--pnid:YLc1SGNqmKIMSGUdPw0Z4H-->取消</button>
-            <button data-page-node-id="xr6US8j3Yv3rOpIvWJzN8E" class="omp-btn" id="ompRejectConfirm" style="color:#f5222d; border-color:#f5222d"><!--pnid:5djciPLRsyUfw1BIf8UYqq-->确认驳回</button>
-          </div>
-        </div>
-      </div>
-      <div data-page-node-id="1eBfSNJsogS1VVEorCMI19" class="screen-title-note"><!--pnid:5lPjSqP8eWM0MeG7gE4kRr-->OMP·步步高运营审核·展示组合与参数·线下台账人工核对·驳回须填原因</div>
     </div>
 
     <!--pnid:BYB0VnSBCMoFlywVCFgDdS--><!-- ========== CSP：合作机构平台 ========== -->
@@ -2783,9 +2659,7 @@
               <div class="csp-notice-list">
                 <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">营销政策线上化签约功能上线通知</span><span class="csp-ntag">公告</span><span class="csp-ntag new">NEW</span><span class="csp-notice-date">01-08</span></div>
                 <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">26年运营中心营销活动报名通知</span><span class="csp-ntag act">活动</span><span class="csp-ntag new">NEW</span><span class="csp-notice-date">01-08</span></div>
-                <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">关于营销活动保证金缴纳方式调整及常见问题说明</span><span class="csp-ntag">公告</span><span class="csp-ntag new">NEW</span><span class="csp-notice-date">01-08</span></div>
                 <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">商业步步高活动协议签署通知</span><span class="csp-ntag act">活动</span><span class="csp-notice-date">01-08</span></div>
-                <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">机构管理平台服务费收取规则公告</span><span class="csp-ntag">公告</span><span class="csp-notice-date">01-08</span></div>
                 <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">营销活动协议到期续签提醒</span><span class="csp-ntag act">活动</span><span class="csp-notice-date">01-08</span></div>
                 <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">平台系统升级维护公告</span><span class="csp-ntag">公告</span><span class="csp-notice-date">01-07</span></div>
                 <div class="csp-notice-row" onclick="cspHomeTip('平台公告')"><span class="csp-notice-title">商户费率调整通知</span><span class="csp-ntag">公告</span><span class="csp-notice-date">01-06</span></div>
@@ -2877,103 +2751,12 @@
           </div>
         </div>
       </div>
-      <div data-page-node-id="WCYg4aAfy4cXNvhFH3Fjp5" class="screen-title-note"><!--pnid:6ZxLsW0yxV4Cbdz4BGGA1e-->CSP 首页·按最新机构管理平台首页优化布局：顶栏 + 标签栏 + 常用功能/风险工单/证照更新/近 15 日交易与进件数统计 + 平台公告与宣传卡；右侧「我的待办」浮窗（3 条待办平铺不分组，右侧贴边工具条可收起/展开）</div>
+      <div data-page-node-id="WCYg4aAfy4cXNvhFH3Fjp5" class="screen-title-note"><!--pnid:6ZxLsW0yxV4Cbdz4BGGA1e-->CSP 首页·按最新机构管理平台首页优化布局：顶栏 + 标签栏 + 常用功能/风险工单/证照更新/近 15 日交易与进件数统计 + 平台公告与宣传卡；右侧「我的待办」浮窗（仅「营销活动签约待处理」3 条待办，平铺不分组，右侧贴边工具条可收起/展开）</div>
     </div>
 
     <!--pnid:ZjMqbJaUO8nrL1bxLLN32X--><!-- CSP：我的待办已并入 CSP 首页浮窗，无独立页面；点击浮窗待办项直接跳转工单详情页 -->
 
     
-
-    <!--pnid:Qc3Ny3JV95oWMgWAMdNCgR--><!-- CSP：工单详情 - 尊享版 - 待付款 -->
-    <div data-page-node-id="tzoZD2AgV94BtoC8VArCqM" class="screen" id="csp-detail-vip-pay">
-      <div data-page-node-id="lkd46lxQxIuO9t5JX9Wx1d" class="csp-frame">
-        <div data-page-node-id="ZGDvDOtlwUIBE8HVDCBzmy" class="csp-topbar">
-          <div data-page-node-id="WNaE9h7ODKWNlh8yVoyJ8A" class="csp-topbar-left">
-            <div data-page-node-id="pJOLHYd1bWexvzUweZoXBs" class="csp-logo"><!--pnid:4hGNppbIpJUsBHUPfTkvYc-->机构管理平台</div>
-            <div data-page-node-id="ZIaimGiNV784GujUVoQd6b" class="csp-nav-menu"><div data-page-node-id="GS2TvJLdwtZfYGHlbcrpjT" class="csp-nav-link active"><!--pnid:8XH1WljH9EN6Qg6oaeYx2I-->首页</div><div data-page-node-id="Gr6Vne8WR7TOCylA082WLW" class="csp-nav-link"><!--pnid:Ctl6DQ2B8TQY1sONSQJPpO-->商户管理</div><div data-page-node-id="CyXMuKmNuB9jlWCxWnAi8a" class="csp-nav-link"><!--pnid:PIYJkaUWJSUOqpxOhcoipx-->交易数据</div><div data-page-node-id="FGHpMrQHC9m4Q9y5e8XRfK" class="csp-nav-link"><!--pnid:lcEc0LcCGWby9Ho2rvhaUI-->分润管理</div><div data-page-node-id="WqPtz45A761Kpop6hE0sMx" class="csp-nav-link"><!--pnid:zFvGmDHSuOsXdcRdR6U2L8-->风险管理</div><div data-page-node-id="GGPF0EmLOYHltUD7LxjBz6" class="csp-nav-link"><!--pnid:wAsSr4Tcx9x9OjYKpO64yx-->产品中心</div><div data-page-node-id="m2aRRdOmZaeTIemPvRTZO4" class="csp-nav-link"><!--pnid:I5bVNPVBIZfeYpJdpj6hBV-->账号管理</div><div data-page-node-id="5aXXWQIBjq224xbJfpxMIa" class="csp-nav-link"><!--pnid:pt7mzPSdQwIFGjKH53dIfY-->营销平台</div></div>
-          </div>
-          <div data-page-node-id="hffXAuYVWYbp3fzsCRTBM0" class="csp-topbar-right"><div data-page-node-id="SpZqQEStwTpAVeg2EZ2KRD" class="csp-icon-btn"><!--pnid:DrAcgOfqnRZtYh2x94e2IA-->✉</div><div data-page-node-id="LOSVGZ1YugDS7eiadUH5Cz" class="csp-icon-btn"><!--pnid:YhfhhnHjsRC6LC0BHJntnH-->⬇</div><div data-page-node-id="XDht4jBLrAjJ8LiUQp5eEy" class="csp-icon-btn"><!--pnid:sk50pwLypjzPu3YoNC9YfZ-->?</div><div data-page-node-id="2KfA0MRWhyNOTuPoHOU5GR" class="csp-user"><div data-page-node-id="3El6al6hECrEjZOQMFJNiM" class="csp-avatar"><!--pnid:K60pRm9BSS6j33g5xDsL5k-->测</div><span data-page-node-id="AjQd44EMQmShYyJFVqZ4rO"><!--pnid:eiUNa26ehmw3IhxGyASjY5-->生产测试代理商...</span></div></div>
-        </div>
-        <div data-page-node-id="9MgKe3oV5OJm1hqMn2KerC" class="csp-page-title"><!--pnid:bxDhPZRVb9ojvcLx2ilJim-->服务费收取</div>
-        <div data-page-node-id="C5lCG7NGdlkjfzsTyKJEYv" class="csp-breadcrumb"><span data-page-node-id="7TI0WqzH1iu7MoYneN6a85" class="csp-subbar-back" onclick="goTo('csp-home')"><!--pnid:SPjcZVlcbS6pnOtgCKdEoq-->首页</span><span data-page-node-id="eYozdzqvXR8Bm0lsPiLkcS" class="sep"><!--pnid:K2IS0sZ5OJgQgkhyPPc1WL-->›</span><span data-page-node-id="3BfbFoZvHoAJ7HwA9qwfyd"><!--pnid:oOICv3rHbwf9waEDtdBafc-->消息中心</span><span data-page-node-id="UzGXYCVKnF7RmIMs60nkF0" class="sep"><!--pnid:XqSt7DsfEqC6a6EgoOwoXD-->›</span><span data-page-node-id="OsDUAnCmLhbAvxTH2XEtr3" class="now"><!--pnid:XahpLqnV7hugxbsA6qPjFM-->收取当前机构服务费</span></div>
-        <div data-page-node-id="giRbKNh4JJrdc1wRH3GiTm" class="csp-body">
-          <div data-page-node-id="55U0cS2Oiiv3PjUNSvRaVk" class="csp-center">
-            <div data-page-node-id="DzwFtkJvhAEGGoOyXx63Yr" class="csp-content">
-              <div data-page-node-id="nb4TeuwwixgUvkacnfX2oz" class="csp-sign-card">
-                <div data-page-node-id="rHLVOU4iI4vW1rmp4CuTQ9" class="top-text"><!--pnid:HBoiDiNFMYIDXxzWVy5pYI-->签署协议——线上电子签约，完成后可下载电子协议，快速方便</div>
-                <div data-page-node-id="POfKgTX8BbCLyCXsPHqbBk" class="csp-status-tip"><!--pnid:NL2HkPVTcsJAFhlmjHjSn8-->您已完成签约，请确认收费事项并完成付款</div>
-                <hr data-page-node-id="X90zc0oSRABHpzORPxvCYw" class="divider">
-                <div data-page-node-id="rLHV8fHzqGbjJcBtlA0w9a" class="sub-text"><!--pnid:i4cGSUKz8lPQyQ2gHEUPAh-->请确认以下收费信息并完成付款</div>
-                <table data-page-node-id="Lmz6alAe5utygiirrcjVx5" class="csp-fee-table">
-                  <thead data-page-node-id="ML7gLQvTZ4tOTh0m12WQF4">
-                    <tr data-page-node-id="VuqUGyhCoEZhzPMjb57Iic"><th data-page-node-id="bUbKvLevcIGLzP8qG9xSEV"><!--pnid:TwYloU7QBgvUiQipuJbOzR-->收费项目</th><th data-page-node-id="qTBSx7MRViSupAMEiLnE4t"><!--pnid:3znHnNuKGB1viBeAr8SoGK-->收费金额</th></tr>
-                  </thead>
-                  <tbody data-page-node-id="sGHOceg4EBwdiTHYwSK4IW">
-                    <tr data-page-node-id="6B7ykgO6EjCVg0Ta613t83"><td data-page-node-id="DqmfgChvkVt5D7kHGi3NkY"><!--pnid:Ape3wLvASkttFY3vS1xo04-->营销活动保证金</td><td data-page-node-id="cEsloCIgbMzONiDcjHQJOO" class="amount"><!--pnid:h10bT3FBPPhli8xxG6Bhlq-->¥100,000.00</td></tr>
-                  </tbody>
-                </table>
-                <div data-page-node-id="XWbiegnDNMdndFVrdQJohB" class="csp-account-box">
-                  <div data-page-node-id="pi2hQCwrsAchn2mWF1rSTm" class="csp-account-box-title"><!--pnid:l2ZfLCLFNHwWzfJCiMU2qD-->保证金收款账户信息</div>
-                  <div data-page-node-id="4OtBb9aFhrTp22nP19Qv7Q" class="csp-account-grid">
-                    <div data-page-node-id="S5J3PbfpjhfMeFfol6fr2t"><label data-page-node-id="KpCmT4A9O1qrAess5JrAQq"><!--pnid:jEyTEt2AM94q90s65na1dA-->户名：</label><!--pnid:vj38drsvrvKmLSJJHo7Bfn-->随行付支付有限公司</div>
-                    <div data-page-node-id="w3uvDX4ruzBb7kHbH8tcMn"><label data-page-node-id="SahIAMBQBP0hrzd2TZRyZ0"><!--pnid:2xxToWIsWfjudURshwgJF1-->开户行：</label><!--pnid:35eWDwbRTpT0zPuSwPRVp2-->广发银行北京石景山支行</div>
-                    <div data-page-node-id="DDWVajxBAka6duva8sXKs8"><label data-page-node-id="InyPCJvAd7Sf4G4VNpr8UP"><!--pnid:pAsOxYn7uaFSCs4PJTstP0-->账号：</label><!--pnid:n2D2eP4pANKEkv68LoSyPx-->137441516010000865</div>
-                  </div>
-                  <div data-page-node-id="UmNsmorAJDREGZrFMShjWH" class="csp-account-notice"><!--pnid:7ev5AanEYX0nLGA3TiQQrj-->请在签订营销协议后 15 个自然日内，通过银行转账方式一次性将足额保证金转入指定收款账户，转账备注需注明：「商业支付-保证金」。未按时足额缴纳保证金的，营销协议自动失效</div>
-                </div>
-                <button data-page-node-id="T8z03wtIvCQD6MsENr7UtA" class="csp-btn csp-btn-primary" onclick="openCspPayProof()"><!--pnid:tqKImh5Su6x1OE9tRefJIc-->提交汇款凭证</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!--pnid:KcQ6tHJbuVWbl5KlVppVhR--><!-- 提交汇款凭证弹窗 -->
-      <div data-page-node-id="q3EhsZf4XsW7hU5jGd2LJE" class="csp-modal-mask" id="cspPayProofModal" style="display:none">
-        <div data-page-node-id="ym4GoJzLES6vh9opounKzI" class="csp-modal" style="width:460px">
-          <div data-page-node-id="eBY92Llx0IERRKBYDH0Qmx" class="csp-modal-head"><span data-page-node-id="OQSAJJCiNkxNhG1pKTNdZ0"><!--pnid:hY5cue4ahXM9X717I9G7i4-->提交汇款凭证</span><span data-page-node-id="qsivolixDjMpJlg1Lnxm9R" class="csp-modal-close" onclick="closeCspPayProof()"><!--pnid:hcayqcu0d9Kp6hkOY4QBeF-->×</span></div>
-          <div data-page-node-id="f2aGlxlB7lFYSIZ0iNmkxg" class="csp-modal-body">
-            <div data-page-node-id="aUdgMWBd41CHqvKeOgfaSc" class="csp-modal-field"><label data-page-node-id="z4QujyxotMH4cFjRWqMgaM"><!--pnid:zL1IWRuwHG4PYfIbETnZJT-->汇款账号：</label><input data-page-node-id="uUGDhYneaPGJrln6OHY2ue" maxlength="30" placeholder="请输入" type="text"></div>
-            <div data-page-node-id="qfAkOfzMeMNi9XvWt6FMgv" class="csp-modal-field"><label data-page-node-id="70XYATfd6gCcilkOqu7MAI"><!--pnid:siLnXGkHV3oFt0ZBH1ckAQ-->户名：</label><input data-page-node-id="aCncdfYJjdUSN37b7ZEZDp" maxlength="128" placeholder="请输入" type="text"></div>
-            <div data-page-node-id="bLNtdXDiZCtOtTiIAeGUvs" class="csp-modal-field"><label data-page-node-id="OHz1C3BRpXTkJdAkazZgF7"><!--pnid:wbpYg1vtipkuVhykZkbYw4-->汇款时间：</label><input data-page-node-id="QwohiUTDi3zD3WAhgy5hvT" placeholder="年-月-日 --:--" type="datetime-local"></div>
-            <div data-page-node-id="3FIh3ZhVhFbGPCkziIjWgb" class="csp-modal-field"><label data-page-node-id="C7S5bb3d6zOutlaA7tJYji"><!--pnid:O5UDJKEuq5Tx7Wy2pfKLC8-->凭证图片：</label><button data-page-node-id="vJo7hGEWGwIjHAG9PDo171" class="csp-btn" style="font-size:13px; padding:5px 12px"><!--pnid:D19cP34JTACYb5JImcO4RJ-->上传图片</button></div>
-          </div>
-          <div data-page-node-id="KzA16nomX6DZmFVFkKZosK" class="csp-modal-foot"><button data-page-node-id="DJA1WEkt9aC2VOmzsa0aSk" class="csp-btn" onclick="closeCspPayProof()"><!--pnid:24UHxJSi9RIYjSAtE5y0Bo-->取消</button><button data-page-node-id="K4DX7mZL1kumMa79IbJ2Lx" class="csp-btn csp-btn-primary" onclick="submitCspPayProof()"><!--pnid:LVnx485CHYtCQb7UGQdwrj-->提交</button></div>
-        </div>
-      </div>
-      <div data-page-node-id="PXztNCFFFH24tQKccIK0bA" class="screen-title-note"><!--pnid:8rTXTxvX4mYdyIo0Z4BbC3-->详情·尊享版·待付款·汇款账户信息 + 提交凭证弹窗</div>
-    </div>
-
-    <!--pnid:RsKY0mEs54djNfTfHPLFxF--><!-- CSP：工单详情 - 尊享版 - 待确认付款结果 -->
-    <div data-page-node-id="OlOdjdNMrAN6kWsmofeywz" class="screen" id="csp-detail-vip-confirm">
-      <div data-page-node-id="6VJAGjeyolUZi21vUpiNVd" class="csp-frame">
-        <div data-page-node-id="hy79pk74Zse4dXZNRRBXXX" class="csp-topbar">
-          <div data-page-node-id="CeBuODpByDAId75dgzXHNS" class="csp-topbar-left">
-            <div data-page-node-id="cCYlyAAKn2oBg5v3ZvlyOX" class="csp-logo"><!--pnid:e5qJzL75p9vNVhHRotyyJy-->机构管理平台</div>
-            <div data-page-node-id="D4iYLBzP071o4hE5r15BRv" class="csp-nav-menu"><div data-page-node-id="BheQbTGC69IZJiLsbukgcb" class="csp-nav-link active"><!--pnid:qkFF51VttLTK5RnNizGwu3-->首页</div><div data-page-node-id="kNm134PmPTQG7XwQTLiRrm" class="csp-nav-link"><!--pnid:SaIG4dNNaUoDruR3oZ5fir-->商户管理</div><div data-page-node-id="NpwbenQwZx9CpiE8fVmA0L" class="csp-nav-link"><!--pnid:HHoLm4gwi1otCszgZFbPPf-->交易数据</div><div data-page-node-id="ag7cipI2Le5W9UzhikDWgQ" class="csp-nav-link"><!--pnid:5fdE63vj0Ohl1EPwC8XCAP-->分润管理</div><div data-page-node-id="s99Yzj6M55nflPIHe0sSta" class="csp-nav-link"><!--pnid:QclROLL3ApPgpSWfhFBE33-->风险管理</div><div data-page-node-id="7YeOWgza6ZwidapMuBednF" class="csp-nav-link"><!--pnid:GYzXtpGOli3ktuYwSrl4di-->产品中心</div><div data-page-node-id="Ps6eMokaH0vn9VFEeoJkAF" class="csp-nav-link"><!--pnid:G3neWkIfgl5rBAc8D84zcW-->账号管理</div><div data-page-node-id="3Lzp72skrOyzL2jlki0bQ8" class="csp-nav-link"><!--pnid:bbY13E7gmdr0i0tUyVnj0I-->营销平台</div></div>
-          </div>
-          <div data-page-node-id="WFIRSS0CoSjaiT2Ajg5ydW" class="csp-topbar-right"><div data-page-node-id="1iCVpEBK7rmghrf952GLa4" class="csp-icon-btn"><!--pnid:H7TrznkcMbCTCaPrt1KP7S-->✉</div><div data-page-node-id="72Hhfs54qxu8zF7vgCPqVY" class="csp-icon-btn"><!--pnid:JuQ2YaEgmlFr5sYGIA8BRA-->⬇</div><div data-page-node-id="oBLBAADDSDLsRIj3GCofej" class="csp-icon-btn"><!--pnid:icmotrfTeHKDyWJHXofYqm-->?</div><div data-page-node-id="7YbcVxNt6nXyDlPzaSARR0" class="csp-user"><div data-page-node-id="JoNJscH0KWSpQpKL8b9OGU" class="csp-avatar"><!--pnid:uWveqUIwKFK1DnErAOHkmW-->测</div><span data-page-node-id="01WUo6QRRNaCLyWoelRJQp"><!--pnid:M66FoHtpz606D7NFqoZ3PT-->生产测试代理商...</span></div></div>
-        </div>
-        <div data-page-node-id="sAXMgP0ByjSa7y9yKUf7Q5" class="csp-page-title"><!--pnid:534FHcU4ZEsKZlOydLr7FC-->服务费收取</div>
-        <div data-page-node-id="dsyj6UnMMgRIIypbitXl7C" class="csp-breadcrumb"><span data-page-node-id="q0H54Ir45mcw2bbSErrG3P" class="csp-subbar-back" onclick="goTo('csp-home')"><!--pnid:Enb15Uda0AgTYDTLwRwwnT-->首页</span><span data-page-node-id="81naHz8ceQuflzrlWqDiA2" class="sep"><!--pnid:w79rmHBMN2xIDM4u1MgnHg-->›</span><span data-page-node-id="iV8jpd6vaYP7PEDNEz54Du"><!--pnid:4abV0hw7tAKp8FvALf6JRY-->消息中心</span><span data-page-node-id="PebESH6q8bR9rgyvHnDXZO" class="sep"><!--pnid:JAn0a4X5ECKU9TDRTb3R8K-->›</span><span data-page-node-id="xmu6dOEpJg5UVNOpAyILWx" class="now"><!--pnid:EtNXT6rl2Ch7HQfleMOySC-->收取当前机构服务费</span></div>
-        <div data-page-node-id="kXsOz4E4wwwrWszapKHmqx" class="csp-body">
-          <div data-page-node-id="Fpiooyiml2hxqUV5rEB9GH" class="csp-center">
-            <div data-page-node-id="RnVExb5yxd70PB5m4i91As" class="csp-content">
-              <div data-page-node-id="CTXUBeCtRr7YPI8sP2npRy" class="csp-sign-card">
-                <div data-page-node-id="pw9T13s63gfX3pgHvKFdnZ" class="success-tip"><!--pnid:ET0KpGjXAXf4yp2VeuKkyP-->✓ 汇款凭证已提交，等待确认付款结果</div>
-                <hr data-page-node-id="z0VFwosHWab2ROWhcvYzTE" class="divider">
-                <table data-page-node-id="BVte7JOjRJybCLI8TjLCsm" class="csp-sign-table">
-                  <thead data-page-node-id="hLgwfisS2Rfz5smSHhTSw6"><tr data-page-node-id="KAQ09ThLezALZOcZ7R6Hwj"><th data-page-node-id="wSNOzZHsofwIOfgi5ZQHx0"><!--pnid:ZC9yvamD2U6FJEMRNELLTY-->收费项目</th><th data-page-node-id="N3Fr4C3uAeR9r8OFd985pw"><!--pnid:SrXkxJsSb5kH4sdjhhcS5n-->收费金额</th></tr></thead>
-                  <tbody data-page-node-id="D5x3DzhUj5rU0tLmeHOUBJ">
-                    <tr data-page-node-id="n7gIsdCWJFziat2eq4HwqQ"><td data-page-node-id="DEVPLebtXMHq8k6GbyL48C"><!--pnid:2EdBwef6HN6YqGBi8HrKPG-->营销活动保证金</td><td data-page-node-id="vppZEZYvv2Bg9FnFoJtIYP" class="amount" style="color:#52c41a"><!--pnid:GXArkuWhGVmCmRLkQfoNbm-->¥50,000.00</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div data-page-node-id="RGYyjgZxFBAdmfolMwte89" class="screen-title-note"><!--pnid:3SOqsRpkC7HyJ3YzRtmWw4-->详情·尊享版·待确认付款结果·复刻截图样式·绿色提示条</div>
-    </div>
 
     <!--pnid:2v7fvUHMElzEDAtHKeC6OM--><!-- CSP：工单详情 - 尊享版 - 已完成 -->
     <div data-page-node-id="iUjWp5J4M5YEckbwwTnBZm" class="screen" id="csp-detail-vip-done">
@@ -2985,7 +2768,7 @@
           </div>
           <div data-page-node-id="MpbVwOvCy8xWx9HVlLAaqN" class="csp-topbar-right"><div data-page-node-id="XnzRmPg6PjUcytK1nGLpiR" class="csp-icon-btn"><!--pnid:fmTNcpQiPTV5mpyyUILne7-->✉</div><div data-page-node-id="WyV2uPsKUYF9RkOwHCySLD" class="csp-icon-btn"><!--pnid:VOddI8SRAjUDrYUTZUNFJV-->⬇</div><div data-page-node-id="y0fYZuGFe9Yjt203HStlTc" class="csp-icon-btn"><!--pnid:iIeQsCdSmau0mSHBtMiYrY-->?</div><div data-page-node-id="4jGCvUKgX8PhPfR9Uwbop1" class="csp-user"><div data-page-node-id="PT3spkrFsmfHfuAo6TaQ3V" class="csp-avatar"><!--pnid:oOpqPfX0O1rFg7HQkFFnec-->测</div><span data-page-node-id="Aqr2p9SoqP91cOeHbIfj0z"><!--pnid:str2Nh3G2UwwfcylDy5rnL-->生产测试代理商...</span></div></div>
         </div>
-        <div data-page-node-id="H4EfYW0Ox4ASp19uiF4rCi" class="csp-detail-head"><!--pnid:EfmaeHqSz83NJlPbgbjtd1-->营销活动保证金缴纳待处理</div>
+        <div data-page-node-id="H4EfYW0Ox4ASp19uiF4rCi" class="csp-detail-head"><!--pnid:EfmaeHqSz83NJlPbgbjtd1-->营销活动签约已完成</div>
         <div data-page-node-id="RIvM1oKD7JTNHJot5BziwB" class="csp-breadcrumb"><span data-page-node-id="fxIqbPISSQmKBkNy9kAjoF" class="csp-subbar-back" onclick="goTo('csp-home')"><!--pnid:usJPbHm62j5mZUKtKRNZGQ-->首页</span><span data-page-node-id="lDn58V9PcUgdJTblmo1udE" class="sep"><!--pnid:Nn9YDlNRMAUxbofSQoM2Ts-->›</span><span data-page-node-id="zbOOfUVC7EqeAiggEcoROD"><!--pnid:Yrr3EWus67C71Rz1hnrQf0-->我的待办</span><span data-page-node-id="FpieyFZmuj1eVpMVNrzbEF" class="sep"><!--pnid:O8IpxRRPpc0Gi05t7d1sQ2-->›</span><span data-page-node-id="JrniMOO1LPjqUBX7tGxcGe" class="now"><!--pnid:DQBcYRGGQxGvkegQLjsBLd-->详情</span></div>
         <div data-page-node-id="aZUUoTUX7xStAjbonGxRcw" class="csp-body">
           <div data-page-node-id="DNGzjwOEc0p1MDfvTHmOga" class="csp-center">
@@ -2993,12 +2776,13 @@
               <div data-page-node-id="HR2wVKGCTZ0ASlDrEW0ZKZ" class="csp-done-state">
                 <div data-page-node-id="O1Y4jJxbuiVsKjUzNvQKpU" class="csp-done-icon"><!--pnid:H970Ybn9YdsvqIW9hPyVEP-->✓</div>
                 <div data-page-node-id="S9uGU1mmXvD3YP8qwYRhui" class="csp-done-text"><!--pnid:9jsEtCRKhIVUHE9To5hsMm-->已完成</div>
+                <div class="csp-done-text" style="font-size:13px; color:#8c8c8c; font-weight:400; margin-top:10px">协议已自动归档（归档人 SYSTEM），已纳入月度台账</div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div data-page-node-id="60GG8sHQza3iBJVsqqllbh" class="screen-title-note"><!--pnid:WCTCloTwRl2Hze4IWhgiMn-->详情·尊享版·已完成·统一复刻截图样式</div>
+      <div data-page-node-id="60GG8sHQza3iBJVsqqllbh" class="screen-title-note"><!--pnid:WCTCloTwRl2Hze4IWhgiMn-->详情·尊享版·已完成·签署即完成·协议自动归档（归档人 SYSTEM）·纳入月度台账</div>
     </div>
 
     <!--pnid:8tu9BOJz8zPveB0qmzHfn3--><!-- CSP：工单详情 - 运营中心·标准版 - 已完成 -->
@@ -3019,12 +2803,13 @@
               <div data-page-node-id="l7hWPzbwXbDB92WeoKEyO8" class="csp-done-state">
                 <div data-page-node-id="6EASwZ4TTq9BGeRFyfUA5e" class="csp-done-icon"><!--pnid:XsfURTg8ySMWhUXix56y0n-->✓</div>
                 <div data-page-node-id="glfCG7m28nogDD8gqDoOaL" class="csp-done-text"><!--pnid:XPxbsh6IfpzFw7A9l3tsGn-->已完成</div>
+                <div class="csp-done-text" style="font-size:13px; color:#8c8c8c; font-weight:400; margin-top:10px">协议已自动归档（归档人 SYSTEM），已纳入月度台账</div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div data-page-node-id="w8hhlxtjvijo7pEj2cLjvC" class="screen-title-note"><!--pnid:klYuiQjvuqJqTOyE4QpR3A-->详情·运营中心·标准版·已完成·统一复刻截图样式</div>
+      <div data-page-node-id="w8hhlxtjvijo7pEj2cLjvC" class="screen-title-note"><!--pnid:klYuiQjvuqJqTOyE4QpR3A-->详情·运营中心·标准版·已完成·签署即完成·协议自动归档（归档人 SYSTEM）·纳入月度台账</div>
     </div>
 
     
@@ -3047,17 +2832,18 @@
               <div data-page-node-id="HMF1TLUoMu2Qjt0TX6zVxP" class="csp-done-state">
                 <div data-page-node-id="u6yv1UYBR9VrCJPA2ts8Ba" class="csp-done-icon"><!--pnid:AV63LbbAvPgcqeE9u8BEnh-->✓</div>
                 <div data-page-node-id="Ob8P9ko0FYgqpSagKh3RPu" class="csp-done-text"><!--pnid:x0HIKbx4too8jsVB92aEjI-->已完成</div>
+                <div class="csp-done-text" style="font-size:13px; color:#8c8c8c; font-weight:400; margin-top:10px">协议已自动归档（归档人 SYSTEM），已纳入月度台账</div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div data-page-node-id="NTMvCOd89b1oBjGyZnRiKF" class="screen-title-note"><!--pnid:LXI4mFruXyQIlGxkyV687S-->详情·步步高·标准政策·已完成·统一复刻截图样式</div>
+      <div data-page-node-id="NTMvCOd89b1oBjGyZnRiKF" class="screen-title-note"><!--pnid:LXI4mFruXyQIlGxkyV687S-->详情·步步高·标准政策·已完成·签署即完成·协议自动归档（归档人 SYSTEM）·纳入月度台账</div>
     </div>
 
     
 
-    <!--pnid:NXCVSR6UhcG9IY4mjyH6uH--><!-- CSP：工单详情 - 尊享版 - 待签约（收费信息 + 协议签署入口） -->
+    <!--pnid:NXCVSR6UhcG9IY4mjyH6uH--><!-- CSP：工单详情 - 尊享版 - 待签约（协议签署入口，签署即完成） -->
     <div data-page-node-id="xAX7Yu3vuoEHtcRiMZLKlg" class="screen" id="csp-detail-vip-sign">
       <div data-page-node-id="arYYJVZbwjHSpmHMJqbWjY" class="csp-frame">
         <div data-page-node-id="u1gGP4e2AiO3kJCjLdsmVy" class="csp-topbar">
@@ -3075,23 +2861,13 @@
               <div data-page-node-id="NAPIFKNFgj05Cumzo0VpA1" class="csp-sign-card">
                 <div data-page-node-id="EUDpreTskpsftCg7H4BK4K" class="top-text"><!--pnid:TPzBHHRJugpqmQqUhYhByK-->签署协议——线上电子签约，完成后可下载电子协议，快速方便</div>
                 <div data-page-node-id="SL98EgqeghrHMh3HIJKOxo" class="csp-sign-intro"><!--pnid:mZKvR1mdp8ruxmA4muuNuF-->由于贵司参与营销活动，<a data-page-node-id="Fu78qfpeEPSOJhYRhFYZsZ" class="csp-protocol-link" onclick="cspProtocol('2026营销活动协议')"><!--pnid:hiWfL8UQ2u6IA30cIBwG9d-->《2026营销活动协议》</a><!--pnid:DGkRSHOGyVN51C7XK0neQG-->需签署。</div>
-                <div data-page-node-id="hacuwcogR2MEV2MA6ATJtr" class="warn-text"><!--pnid:3sg2IrK2IvkNFq1yCNIknP-->请确认收费事项并完成协议签署及付款</div>
-                <div data-page-node-id="VvGGxdtglWgW3HdrfgsjTk" class="sub-text"><!--pnid:DCsMYCqFwlr129XN0A2cRn-->请确认以下收费信息并完成签约</div>
-                <table data-page-node-id="atXHMLgpyr2hR83vKBLhEW" class="csp-fee-table">
-                  <thead data-page-node-id="3h2T0PK2J8DqCNDmK6aAs1">
-                    <tr data-page-node-id="EK2MLYHgYwed3qz08RZNqv"><th data-page-node-id="xYQTYnEVnr3KjUGnso07CS"><!--pnid:Mla5eREy1Guv5v6tmkglMU-->收费项目</th><th data-page-node-id="wziUG839FiyonPVSwQgFn2"><!--pnid:38673JVneneJX3BNR7scWi-->收费金额</th></tr>
-                  </thead>
-                  <tbody data-page-node-id="E8c9n7G8z0voCYMsT5tAzN">
-                    <tr data-page-node-id="NYovESTxFmjoBNokDqCeBs"><td data-page-node-id="PoA9xP3hvIZxuQJuE8cY4G"><!--pnid:1N4PjnVq0MBxZpHYyxOVq5-->营销活动保证金</td><td data-page-node-id="192fTpfmFy4FxUZvwYePEu" class="amount"><!--pnid:DNdMM3juqMSpK4K60iBLyC-->¥100,000.00</td></tr>
-                  </tbody>
-                </table>
-                <button data-page-node-id="6rTK5rSK7xY65uQBuyWBmM" class="csp-btn csp-btn-primary" onclick="cspSign('csp-detail-vip-pay')" style="margin-top:8px"><!--pnid:NR7JPTvh2uCPWGQC5Ar0aH-->立即签约</button>
+                <button data-page-node-id="6rTK5rSK7xY65uQBuyWBmM" class="csp-btn csp-btn-primary" onclick="cspSign('csp-detail-vip-done')" style="margin-top:18px"><!--pnid:NR7JPTvh2uCPWGQC5Ar0aH-->立即签约</button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div data-page-node-id="1tfKzBD2A0mT0yGzmDEpWV" class="screen-title-note"><!--pnid:iIaoSt6T6y5bW3XHWO7GAd-->详情·尊享版·待签约·收费信息(保证金/档位)+协议签署入口·协议名蓝字可点下载·立即签约调接口+确认窗·签署后进入待付款</div>
+      <div data-page-node-id="1tfKzBD2A0mT0yGzmDEpWV" class="screen-title-note"><!--pnid:iIaoSt6T6y5bW3XHWO7GAd-->详情·尊享版·待签约·协议签署入口·协议名蓝字可点下载·立即签约调接口+确认窗·签署即完成</div>
     </div>
 
     <!--pnid:vsvq3RooiJUTkcZKbeRBqm--><!-- CSP：工单详情 - 标准版 - 待签约（不含活动开始日期条款，去签约跳转第三方签约页） -->
@@ -3109,17 +2885,17 @@
         <div data-page-node-id="BdLLS78dYnA4qniDL1Kgyl" class="csp-body">
           <div data-page-node-id="DfTBDwSvmBHEAwTAq7oYAM" class="csp-center">
             <div data-page-node-id="rUYuP2yIZphUqyBM3A7zBA" class="csp-content">
-              <div data-page-node-id="8wlwEkvMFBKV0HSPg0ZGCH" class="csp-page-title"><!--pnid:DcPa4l78HEjYPcAbj2p68Q-->服务费收取</div>
+              <div data-page-node-id="8wlwEkvMFBKV0HSPg0ZGCH" class="csp-page-title"><!--pnid:DcPa4l78HEjYPcAbj2p68Q-->营销活动签约</div>
               <div data-page-node-id="iuhNOlHLd1cEIKIcp6Bx7M" class="csp-sign-card">
                 <div data-page-node-id="xQkx8B2eSRpx0IacdjIRxC" class="top-text"><!--pnid:Q2gPFMQkFzVtFOvP21oaqI-->签署协议——线上电子签约，完成后可下载电子协议，快速方便</div>
                 <div data-page-node-id="ean3oQX9RVjztcDRHp5GZS" class="csp-sign-intro"><!--pnid:NIoDx0djIGwwZ9kFQFF5XQ-->由于贵司参与营销活动，<a data-page-node-id="qV7PYuuc3hCQ1A8fEs21Le" class="csp-protocol-link" onclick="cspProtocol('2026营销活动协议')"><!--pnid:vx30hEzhBpzQBZbOri8fsK-->《2026营销活动协议》</a><!--pnid:CXStjF9AdfXFX2ZMgFizI2-->需签署。</div>
-                <button data-page-node-id="kTDc5dsTKFoGs8sIEgBNkD" class="csp-btn csp-btn-primary" onclick="cspSign()" style="margin-top:18px"><!--pnid:uK9euVp0lgTAlM4IWQqrtx-->立即签约</button>
+                <button data-page-node-id="kTDc5dsTKFoGs8sIEgBNkD" class="csp-btn csp-btn-primary" onclick="cspSign('csp-detail-std-done')" style="margin-top:18px"><!--pnid:uK9euVp0lgTAlM4IWQqrtx-->立即签约</button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div data-page-node-id="vrKFdEaWyWPdkqNMKIE5uF" class="screen-title-note"><!--pnid:vf9Uv8fTgwcib0s6b9MS1k-->详情·标准版·待签约·服务费收取·协议名蓝字可点下载·立即签约跳转第三方签约页</div>
+      <div data-page-node-id="vrKFdEaWyWPdkqNMKIE5uF" class="screen-title-note"><!--pnid:vf9Uv8fTgwcib0s6b9MS1k-->详情·标准版·待签约·协议名蓝字可点下载·立即签约跳转第三方签约页·签署后进入已完成</div>
     </div>
 
     <!--pnid:mqdKV5RNd5qL1jmMGVILMJ--><!-- CSP：工单详情 - 步步高·标准政策 - 待签约（不含活动开始日期条款，去签约跳转第三方签约页） -->
@@ -3137,17 +2913,17 @@
         <div data-page-node-id="nnzNwxL2FIxUoqLLJTbDmB" class="csp-body">
           <div data-page-node-id="JLRej9zAspLC2F79iERidh" class="csp-center">
             <div data-page-node-id="663gfPaeVpxgKFwkj7w3Du" class="csp-content">
-              <div data-page-node-id="8sG5MZ5CDNAhWHI7WaGxy3" class="csp-page-title"><!--pnid:VL6ttgFYsRhnh1HVuXFqyE-->服务费收取</div>
+              <div data-page-node-id="8sG5MZ5CDNAhWHI7WaGxy3" class="csp-page-title"><!--pnid:VL6ttgFYsRhnh1HVuXFqyE-->营销活动签约</div>
               <div data-page-node-id="BgrRhGCyHpx2mvklWXHdwL" class="csp-sign-card">
                 <div data-page-node-id="gZReZmmcit43uK6nRqmaUN" class="top-text"><!--pnid:Y37Yy2EEqo4UEhD0VC3glf-->签署协议——线上电子签约，完成后可下载电子协议，快速方便</div>
                 <div data-page-node-id="Pk4vz6kD5S24IyCnbZU0xu" class="csp-sign-intro"><!--pnid:GEqPahqAyfHGCzhpyp7Xmv-->由于贵司参与营销活动，<a data-page-node-id="v5kRcQ21m047VPx9HPsrfq" class="csp-protocol-link" onclick="cspProtocol('2026营销活动协议')"><!--pnid:4HzvXqbOfzepqCYzzHw8Ju-->《2026营销活动协议》</a><!--pnid:C1hcQ2wOgvEKtk9Wlky8CF-->需签署。</div>
-                <button data-page-node-id="R5xOJr49zf2ZPjwCRMYTpb" class="csp-btn csp-btn-primary" onclick="cspSign()" style="margin-top:18px"><!--pnid:0oWbHjlCdA8hYwnv1ZeOOD-->立即签约</button>
+                <button data-page-node-id="R5xOJr49zf2ZPjwCRMYTpb" class="csp-btn csp-btn-primary" onclick="cspSign('csp-detail-bgstd-done')" style="margin-top:18px"><!--pnid:0oWbHjlCdA8hYwnv1ZeOOD-->立即签约</button>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div data-page-node-id="h5dVcpOXQ3IQuSQQQKOU6j" class="screen-title-note"><!--pnid:Al2lnyuWr2YVycpjaiujPa-->详情·步步高·标准政策·待签约·服务费收取·协议名蓝字可点下载·立即签约跳转第三方签约页</div>
+      <div data-page-node-id="h5dVcpOXQ3IQuSQQQKOU6j" class="screen-title-note"><!--pnid:Al2lnyuWr2YVycpjaiujPa-->详情·步步高·标准政策·待签约·协议名蓝字可点下载·立即签约跳转第三方签约页·签署后进入已完成</div>
     </div>
 
     <!--pnid:TV7mt4NskYUlx1r1VEXtSf--><!-- CSP：站内信消息列表 -->
@@ -3251,6 +3027,22 @@
     toastTimer = setTimeout(function(){ t.style.opacity = '0'; }, 2400);
   }
   function bind(el, fn) { if (el) { el.style.cursor = 'pointer'; el.addEventListener('click', fn); } }
+  /* 提示弹窗：复用既有 app-modal 样式（内联定位），确认后执行回调 */
+  function appNotice(title, text, onOk) {
+    var m = document.createElement('div');
+    m.className = 'app-modal';
+    m.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;display:flex;align-items:center;justify-content:center;';
+    m.innerHTML = '<div class="app-modal-mask"></div>' +
+      '<div class="app-modal-box">' +
+        '<div class="app-modal-title">' + title + '</div>' +
+        '<div class="app-modal-body" style="font-size:14px;line-height:1.65;color:#4e5969">' + text + '</div>' +
+        '<div class="app-modal-footer"><button class="app-modal-btn primary" type="button">我知道了</button></div>' +
+      '</div>';
+    document.body.appendChild(m);
+    function close() { if (m.parentNode) m.parentNode.removeChild(m); if (onOk) onOk(); }
+    m.querySelector('.app-modal-btn').addEventListener('click', close);
+    m.querySelector('.app-modal-mask').addEventListener('click', close);
+  }
 
   /* ========== 活动开始日期：日期筛选组件 ========== */
   /* 可选范围 = 所属营销活动的有效期（OMP 配置下发，原型取演示值） */
@@ -3358,25 +3150,40 @@
   var demoHasPendingOrder = false;   // 存在在途营销政策工单
   var demoOrgStatusAbnormal = false; // 一级机构状态非「正常」
   var demoApiFail = false;           // 入口校验接口调用失败
+  var demoNotArchive = false;        // 机构不是归档机构
+  var demoNotInPolicyTpl = false;    // 商业步步高机构不在政策校验模板中
+
+  /* 商业步步高：按政策校验模板（OMP 规则配置「商业中心活动」）判断机构是否具备活动权限 */
+  function bubugaoTplRow() {
+    for (var i = 0; i < OMP_RULE_SRC.length; i++) if (OMP_RULE_SRC[i][0] === '30896144') return OMP_RULE_SRC[i];
+    return null;
+  }
+  function bubugaoInPolicyTpl() { return !!bubugaoTplRow(); }
+
+  /* 入口校验顺序：接口失败 → 机构状态非正常 → 非归档机构 → 已签营销协议 → 在途工单 → 步步高政策校验模板（无活动权限） */
+  function runEntryChecks(dept) {
+    if (demoApiFail) return { ok: false, msg: '校验失败，请稍后重试' };
+    if (demoOrgStatusAbnormal) return { ok: false, msg: '当前机构状态非正常，不允许发起营销活动工单' };
+    if (demoNotArchive) return { ok: false, msg: '该机构不是归档机构，无法发起活动' };
+    if (demoOrgHasAgreement) return { ok: false, msg: '当前机构已签营销协议，若重新签约，请走线下签约流程' };
+    if (demoHasPendingOrder) return { ok: false, msg: '当前机构已有进行中的营销活动工单' };
+    if (dept === 'sy' && (demoNotInPolicyTpl || !bubugaoInPolicyTpl())) return { ok: false, msg: '该机构无活动权限' };
+    return { ok: true };
+  }
 
   document.querySelectorAll('#actionSheet .action-item').forEach(function(item) {
     bind(item, function() {
       var t = item.textContent.trim();
       setActionSheet(false);
       if (t === '参与营销活动') {
-        /* 点击立即校验：接口异常 / 机构状态 / 已签营销协议 / 在途工单，全部通过才按 BD 所属部门进入表单 */
-        toast('正在校验：机构状态 + OMP 档案营销协议 + 在途营销政策工单…');
+        /* 点击立即校验：接口 / 机构状态 / 归档机构 / 已签营销协议 / 在途工单 / 步步高政策校验模板，全部通过才按 BD 所属部门进入表单 */
+        toast('正在校验机构状态、归档机构、营销协议、在途工单与活动权限…');
         setTimeout(function() {
-          if (demoApiFail) {
-            toast('校验失败，请稍后重试');
-          } else if (demoOrgStatusAbnormal) {
-            toast('当前机构状态非「正常」，不允许发起营销活动工单');
-          } else if (demoOrgHasAgreement) {
-            toast('当前机构已签营销协议，若重新签约，请走线下签约流程');
-          } else if (demoHasPendingOrder) {
-            toast('当前机构已有进行中的营销活动工单，请等待该工单完成或关闭后再发起');
-          } else if (curDept === 'sy') { goTo('app-bubugao'); }
-          else { goTo('app-yc-standard-new'); }
+          var dept = curDept;
+          var r = runEntryChecks(dept);
+          if (!r.ok) { toast(r.msg); return; }
+          if (dept === 'sy') { goTo('app-bubugao'); }
+          else { goTo('app-yc-standard-signed'); }
         }, 1200);
       }
       else { toast('跳转现有功能页面（本原型未覆盖）'); }
@@ -3424,7 +3231,7 @@
   bindDemoToggle('demoPendingBtn', '有在途营销工单',
     function(){ return demoHasPendingOrder; },
     function(v){ demoHasPendingOrder = v; },
-    '已模拟：当前机构存在在途的营销政策工单（待负责人审核/待运营审核/待签约/待付款/待确认付款结果/已驳回待处理），点击「参与营销活动」将被拦截',
+    '已模拟：当前机构存在在途的营销政策工单（待负责人审核/待签约/已驳回待处理），点击「参与营销活动」将被拦截',
     '已恢复：当前机构无在途的营销政策工单');
   bindDemoToggle('demoAbnormalBtn', '机构状态异常',
     function(){ return demoOrgStatusAbnormal; },
@@ -3436,15 +3243,24 @@
     function(v){ demoApiFail = v; },
     '已模拟：入口校验接口调用失败，点击「参与营销活动」将提示「校验失败，请稍后重试」',
     '已恢复：入口校验接口调用正常');
+  bindDemoToggle('demoNotArchiveBtn', '机构非归档机构',
+    function(){ return demoNotArchive; },
+    function(v){ demoNotArchive = v; },
+    '已模拟：当前机构不是归档机构，点击「参与营销活动」将被拦截',
+    '已恢复：当前机构为归档机构');
+  bindDemoToggle('demoNotInPolicyTplBtn', '步步高不在政策校验模板',
+    function(){ return demoNotInPolicyTpl; },
+    function(v){ demoNotInPolicyTpl = v; },
+    '已模拟：当前机构不在商业步步高政策校验模板中，点击「参与营销活动」将提示「该机构无活动权限」',
+    '已恢复：当前机构在商业步步高政策校验模板中');
 
   /* ========== 四个发起表单页：返回 / 提交 ========== */
   var submitMsgs = {
-    'app-yc-standard-new': '采购金额不达标已拦截：请上传特批邮件后重新发起并上传附件（演示：提交成功，进入待负责人审核）',
     'app-yc-standard-signed': '提交成功：工单已进入「待负责人审核」',
-    'app-yc-vip': '提交成功：工单已进入「待负责人审核」，签署后将生成保证金待缴费流程',
-    'app-bubugao': '提交成功：工单已进入「待负责人审核」，通过后将转 OMP 运营审核'
+    'app-yc-vip': '提交成功：工单已进入「待负责人审核」',
+    'app-bubugao': '提交成功：工单已进入「待负责人审核」'
   };
-  ['app-yc-standard-new','app-yc-standard-signed','app-yc-vip','app-bubugao'].forEach(function(id) {
+  ['app-yc-standard-signed','app-yc-vip','app-bubugao'].forEach(function(id) {
     var scr = document.getElementById(id);
     if (!scr) return;
     bind(scr.querySelector('.app-header .back'), function(){ goTo('app-org-detail'); });
@@ -3454,7 +3270,18 @@
           var field = scr.querySelector('[data-act-date]');
           if (field && !field.dataset.value) { toast('请填写「活动开始日期」（必填）'); return; }
           if (field && field.dataset.value) bdActivityStartDate = field.dataset.value;
+          var dept = (id === 'app-bubugao') ? 'sy' : 'yy';
+          var chk = runEntryChecks(dept);
+          if (!chk.ok) { toast(chk.msg); return; }
           var msg = submitMsgs[id] || '提交成功';
+          if (id === 'app-yc-vip') {
+            var _g = scr.querySelector('input[name="vipgear"]:checked');
+            var _gb = _g && _g.closest('.gear-option');
+            if (_gb && _gb.textContent.indexOf('需缴保证金') >= 0) {
+              appNotice('提交成功', '工单已进入「待负责人审核」。机构需在签约完成后15天内缴纳保证金，未缴纳协议将做失效处理', function(){ toast('提交成功：工单已进入「待负责人审核」'); goTo('app-order-list'); });
+              return;
+            }
+          }
           toast(msg); goTo('app-order-list');
         });
       } else {
@@ -3463,9 +3290,21 @@
     });
   });
 
-  /* 活动类型单选：运营中心标准版（未签/已签）↔ 尊享版 表单页互跳 */
-  var lastYcStdScreen = 'app-yc-standard-new';
-  [['app-yc-standard-new','type'], ['app-yc-standard-signed','type2'], ['app-yc-vip','type3']].forEach(function(cfg) {
+  /* 尊享档位：整行点击即选中 */
+  (function(){ var vscr = document.getElementById('app-yc-vip'); if (!vscr) return;
+    vscr.querySelectorAll('.gear-option').forEach(function(opt) {
+      var inp = opt.querySelector('input[type="radio"]');
+      bind(opt, function() {
+        vscr.querySelectorAll('.gear-option').forEach(function(o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        if (inp) inp.checked = true;
+      });
+    });
+  })();
+
+  /* 活动类型单选：运营中心标准版 ↔ 尊享版 表单页互跳 */
+  var lastYcStdScreen = 'app-yc-standard-signed';
+  [['app-yc-standard-signed','type2'], ['app-yc-vip','type3']].forEach(function(cfg) {
     var scr = document.getElementById(cfg[0]);
     if (!scr) return;
     scr.querySelectorAll('input[name="' + cfg[1] + '"]').forEach(function(r) {
@@ -3478,7 +3317,7 @@
           goTo('app-yc-vip');
           var first = scr.querySelector('input[name="' + cfg[1] + '"]');
           if (first) first.checked = true; // 返回标准版页时单选恢复为「标准版」
-          toast('活动类型已切换为「尊享版」：选择尊享档位并缴纳保证金');
+          toast('活动类型已切换为「尊享版」：请选择尊享档位（五千万档需缴保证金，不缴保证金档无需缴纳保证金）');
         } else if (cfg[0] === 'app-yc-vip' && t === '标准版') {
           goTo(lastYcStdScreen);
           var radios = scr.querySelectorAll('input[name="' + cfg[1] + '"]');
@@ -3494,38 +3333,50 @@
   bind(listScr.querySelector('.app-header .back'), function(){ goTo('app-org-detail'); });
 
   var ORDER_DATA = [
+    /* 测试数据矩阵：运营中心·标准版 / 运营中心·尊享版 / 商业步步高 × 待负责人审核 / 待签约 / 已完成 / 已驳回待处理 / 已关闭（15 条，方便演示各状态） */
+    /* —— 运营中心·标准版 —— */
+    { org: '杭州云栖网络科技有限公司', orgNo: '33450012', type: '运营中心活动', tag: '活动', activity: '标准版', bdName: '王小明', time: '2026-08-24 10:12', status: '待负责人审核', cls: 'blue',
+      sub: '随行付', tier: 'A 档', tierReq: '≥ 15,000 元（A 档）', shipAmt: '23,800 元' },
     { org: '北京天阙科技有限公司', orgNo: '82355990', type: '运营中心活动', tag: '活动', activity: '标准版', bdName: '怼怼', time: '2026-08-23 14:32', status: '待签约', cls: 'orange',
-      sub: '随行付', tier: 'B 档', tierReq: '≥ 15,000 元', shipAmt: '18,600 元' },
-    { org: '湖南省山洲烟花有限责任公司', orgNo: '66120987', type: '步步高活动', tag: '活动', activity: '组合一', bdName: '怼怼', time: '2026-08-23 11:20', status: '待负责人审核', cls: 'blue',
-      sub: '随行付', comboDesc: '新增达标商户奖励 + 笔数独家Ⅰ', comboParams: '每户奖励金额 50 元/户；达标门槛：月日均笔数 5 万笔，返利比例 0.02%' },
-    { org: '曹县億柯凯瑞箱包店', orgNo: '59012345', type: '运营中心活动', tag: '活动', activity: '尊享版·五千万档', bdName: '王小明', time: '2026-08-22 16:05', status: '已驳回待处理', cls: '',
-      sub: '天阙', deposit: '50,000 元', reject: '机构当月采购金额不达标，请补充斌哥特批邮件后重新提交', rejectTime: '2026-08-22 18:30' },
-    { org: '长沙星辰商贸有限公司', orgNo: '47120088', type: '步步高活动', tag: '活动', activity: '组合二', bdName: '李想', time: '2026-08-22 10:15', status: '待运营审核', cls: 'blue',
-      sub: '重庆鑫联', comboDesc: '笔数增量奖励 + 交易额独家Ⅰ', comboParams: '增量达标门槛 3,000 笔，每笔奖励 0.01 元；达标门槛：月交易金额 300 万元，返利比例 0.03%' },
-    { org: '北京市政交通一卡通支付有限公司', orgNo: '71100022', type: '运营中心活动', tag: '活动', activity: '尊享版·一亿档', bdName: '怼怼', time: '2026-08-20 09:28', status: '待付款', cls: 'orange',
-      sub: '随行付', deposit: '100,000 元', payDeadline: '2026-09-04' },
+      sub: '随行付', tier: 'B 档', tierReq: '≥ 10,000 元（B 档）', shipAmt: '18,600 元' },
     { org: '武汉云网信息技术有限公司', orgNo: '90560033', type: '运营中心活动', tag: '活动', activity: '标准版', bdName: '王小明', time: '2026-08-18 15:40', status: '已完成', cls: 'green',
-      sub: '随行付', tier: 'C 档', tierReq: '≥ 10,000 元', shipAmt: '12,300 元' },
-    { org: '成都锦程供应链管理有限公司', orgNo: '64410055', type: '步步高活动', tag: '活动', activity: '组合三', bdName: '怼怼', time: '2026-08-12 09:46', status: '已完成', cls: 'green',
-      sub: '随行付', comboDesc: '交易额独家Ⅰ + Ⅱ + Ⅲ', comboParams: '月交易金额门槛分别为 300/500/800 万元，返利比例 0.03%/0.05%/0.08%' },
+      sub: '随行付', tier: 'C 档', tierReq: '≥ 10,000 元（C 档）', shipAmt: '12,300 元' },
+    { org: '苏州工业园区云帆电子科技有限公司', orgNo: '41560078', type: '运营中心活动', tag: '活动', activity: '标准版', bdName: '李想', time: '2026-08-21 11:05', status: '已驳回待处理', cls: '',
+      sub: '随行付', tier: 'B 档', tierReq: '≥ 10,000 元（B 档）', shipAmt: '8,600 元', reject: '已发货采购金额低于所选档位首采金额，请核对后重新提交', rejectTime: '2026-08-21 15:20' },
     { org: '西安盛达电商服务有限公司', orgNo: '29330066', type: '运营中心活动', tag: '活动', activity: '标准版', bdName: '王小明', time: '2026-08-10 14:11', status: '已关闭', cls: '',
-      sub: '随行付', close: '机构撤回合作意向，OMP 运营人工关闭', closeTime: '2026-08-11 10:00' },
-    { org: '上海公共交通卡股份有限公司', orgNo: '60210045', type: '运营中心活动', tag: '活动', activity: '尊享版·一亿档', bdName: '王小明', time: '2026-08-22 09:12', status: '待确认付款结果', cls: 'blue',
-      sub: '随行付', deposit: '100,000 元', remitAcct: '3100 6688 1234 5678 901', remitTime: '2026-08-22 09:12' },
-    { org: '深圳市前海云链科技有限公司', orgNo: '31220077', type: '运营中心活动', tag: '活动', activity: '尊享版·五千万档', bdName: '李想', time: '2026-08-21 10:40', status: '待签约', cls: 'orange',
-      sub: '随行付', deposit: '50,000 元' },
-    { org: '南京金陵商贸集团有限公司', orgNo: '55440099', type: '运营中心活动', tag: '活动', activity: '尊享版·五千万档', bdName: '怼怼', time: '2026-08-15 13:20', status: '已完成', cls: 'green',
-      sub: '随行付', deposit: '50,000 元' }
+      sub: '随行付', tier: 'D 档', tierReq: '≥ 5,000 元（D 档）', shipAmt: '6,200 元', closeBy: 'OMP 运营', closeFrom: '待负责人审核', closeTime: '2026-08-11 10:00' },
+    /* —— 运营中心·尊享版 —— */
+    { org: '上海公共交通卡股份有限公司', orgNo: '60210045', type: '运营中心活动', tag: '活动', activity: '尊享版', bdName: '王小明', time: '2026-08-22 09:12', status: '待负责人审核', cls: 'blue',
+      sub: '随行付' },
+    { org: '深圳市前海云链科技有限公司', orgNo: '31220077', type: '运营中心活动', tag: '活动', activity: '尊享版', bdName: '李想', time: '2026-08-21 10:40', status: '待签约', cls: 'orange',
+      sub: '随行付' },
+    { org: '北京市政交通一卡通支付有限公司', orgNo: '71100022', type: '运营中心活动', tag: '活动', activity: '尊享版', bdName: '怼怼', time: '2026-08-20 09:28', status: '已完成', cls: 'green',
+      sub: '随行付' },
+    { org: '曹县億柯凯瑞箱包店', orgNo: '59012345', type: '运营中心活动', tag: '活动', activity: '尊享版', bdName: '王小明', time: '2026-08-22 16:05', status: '已驳回待处理', cls: '',
+      sub: '天阙', reject: '活动开始日期早于机构归档日期，请核对后重新提交', rejectTime: '2026-08-22 18:30' },
+    { org: '天津滨海商贸物流有限公司', orgNo: '52630091', type: '运营中心活动', tag: '活动', activity: '尊享版', bdName: '李想', time: '2026-08-09 16:20', status: '已关闭', cls: '',
+      sub: '随行付', closeBy: 'OMP 运营', closeFrom: '待负责人审核', closeTime: '2026-08-10 09:30' },
+    /* —— 商业步步高 —— */
+    { org: '湖南省山洲烟花有限责任公司', orgNo: '66120987', type: '步步高活动', tag: '活动', activity: '新增达标商户奖励+笔数增量奖励', bdName: '怼怼', time: '2026-08-23 11:20', status: '待负责人审核', cls: 'blue',
+      sub: '随行付', comboDesc: '新增达标商户奖励 + 笔数增量奖励', comboParams: '每户奖励金额 100 元/户；增量达标门槛 3,000 笔，每笔奖励金额 1 元' },
+    { org: '长沙星辰商贸有限公司', orgNo: '47120088', type: '步步高活动', tag: '活动', activity: '笔数增量奖励+交易额独家奖励政策Ⅰ（全量返利）', bdName: '李想', time: '2026-08-22 10:15', status: '待签约', cls: 'orange',
+      sub: '重庆鑫联', comboDesc: '笔数增量奖励 + 交易额独家奖励政策Ⅰ（全量返利）', comboParams: '增量达标门槛 3,000 笔，每笔奖励金额 1 元；达标门槛：月交易金额 10,600,000 万元，返利比例 0.005%' },
+    { org: '成都锦程供应链管理有限公司', orgNo: '64410055', type: '步步高活动', tag: '活动', activity: '交易额独家Ⅰ+Ⅱ+Ⅲ', bdName: '怼怼', time: '2026-08-12 09:46', status: '已完成', cls: 'green',
+      sub: '随行付', comboDesc: '交易额独家奖励政策Ⅰ + Ⅱ + Ⅲ', comboParams: '月交易金额门槛分别为 10,600,000 万元，返利比例 0.005%/0.005%/0.005%' },
+    { org: '郑州中原物流服务有限公司', orgNo: '48820067', type: '步步高活动', tag: '活动', activity: '新增达标商户奖励+笔数增量奖励', bdName: '王小明', time: '2026-08-19 14:40', status: '已驳回待处理', cls: '',
+      sub: '随行付', comboDesc: '新增达标商户奖励 + 笔数增量奖励', comboParams: '每户奖励金额 100 元/户；增量达标门槛 3,000 笔，每笔奖励金额 1 元', reject: '政策参数与政策校验模板不一致，请核对后重新提交', rejectTime: '2026-08-19 17:10' },
+    { org: '重庆两江新区供应链管理有限公司', orgNo: '50930044', type: '步步高活动', tag: '活动', activity: '交易额独家Ⅰ+Ⅱ+Ⅲ', bdName: '李想', time: '2026-08-08 10:05', status: '已关闭', cls: '',
+      sub: '随行付', comboDesc: '交易额独家奖励政策Ⅰ + Ⅱ + Ⅲ', comboParams: '月交易金额门槛分别为 10,600,000 万元，返利比例 0.005%/0.005%/0.005%', closeBy: 'OMP 运营', closeFrom: '待负责人审核', closeTime: '2026-08-09 11:00' }
   ];
   /* 回填工单数据：活动开始日期（BD 表单必填字段，原型统一演示值） */
-  ORDER_DATA.forEach(function(o){ if (!o.actStart) o.actStart = '2026-08-01'; });
+  ORDER_DATA.forEach(function(o, i){ if (!o.actStart) o.actStart = '2026-08-01'; if (!o.orderNo) o.orderNo = 'GD' + o.time.slice(0, 10).replace(/-/g, '') + ('00' + (i + 1)).slice(-3); });
   /* Tab 归类规则：待审核=轮到该角色操作；进行中=流转中等他人；已完成=终态；未提交本期无草稿 */
   var TAB_RULES = {
-    bd:      { pending: ['已驳回待处理'],
-               doing: ['待负责人审核', '待运营审核', '待签约', '待付款', '待确认付款结果'],
+    bd:      { pending: ['待负责人审核', '已驳回待处理'],
+               doing: ['待签约'],
                done: ['已完成', '已关闭'] },
     leader:  { pending: ['待负责人审核'],
-               doing: ['已驳回待处理', '待运营审核', '待签约', '待付款', '待确认付款结果'],
+               doing: ['已驳回待处理', '待签约'],
                done: ['已完成', '已关闭'] }
   };
   var curRole = 'bd';
@@ -3550,7 +3401,7 @@
     }
     if (!items.length) {
       body.innerHTML = '<div style="padding:40px 16px;text-align:center;color:var(--text-secondary);font-size:13px;">' +
-        (curTab === 'draft' ? '暂无数据（本期两类工单不支持草稿）' : '暂无数据') + '</div>';
+        (curTab === 'draft' ? '暂无数据（本期工单不支持草稿）' : '暂无数据') + '</div>';
       return;
     }
     body.innerHTML = items.map(function(o) {
@@ -3615,14 +3466,19 @@
   function dAlert(type, text) { return '<div class="detail-alert ' + type + '">' + text + '</div>'; }
 
   function detailSteps(o) {
-    if (o.type === '步步高活动') {
-      return ['发起', '负责人审核', '运营审核', '签约', '完成'];
-    }
-    if (o.activity && o.activity.indexOf('尊享版') > -1) {
-      /* 尊享版签约后还有缴费流：待付款 → 提交汇款凭证 → 待确认付款结果 → 收款确认 → 完成 */
-      return ['发起', '负责人审核', '签约', '提交凭证', '确认收款', '完成'];
-    }
+    /* 三类活动统一流程：发起 → 负责人审核 → 签约 → 完成（尊享版不再有缴费进度） */
     return ['发起', '负责人审核', '签约', '完成'];
+  }
+
+  function detailAmount(s) { return parseInt(String(s || '').replace(/[^0-9]/g, ''), 10) || 0; }
+  function detailProcPass(o) {
+    if (!o.tierReq || !o.shipAmt) return true;
+    return detailAmount(o.shipAmt) >= detailAmount(o.tierReq);
+  }
+  function detailNow() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
   function renderDetail() {
@@ -3633,11 +3489,9 @@
     if (o.status === '已完成') allDone = true;
     else if (o.status === '已驳回待处理') errIdx = 1;
     else if (o.status === '待负责人审核') activeIdx = 1;
-    else if (o.status === '待运营审核') activeIdx = flow.indexOf('运营审核');
     else if (o.status === '待签约') activeIdx = flow.indexOf('签约');
-    else if (o.status === '待付款') activeIdx = flow.indexOf('提交凭证');
-    else if (o.status === '待确认付款结果') activeIdx = flow.indexOf('确认收款');
-    var html = '<div class="step-bar' + (flow.length >= 6 ? ' steps-6' : '') + '">';
+    else if (o.status === '已关闭') errIdx = (o.closeFrom === '待签约') ? flow.indexOf('签约') : 1;
+    var html = '<div class="step-bar">';
     flow.forEach(function(name, i) {
       var cls = '', dot = (i + 1);
       if (allDone || (activeIdx > -1 && i < activeIdx) || (errIdx > -1 && i < errIdx)) { cls = 'done'; dot = '✓'; }
@@ -3647,12 +3501,24 @@
     });
     html += '</div>';
 
-    if (o.status === '已驳回待处理') html += dAlert('danger', '已驳回：' + (o.reject || ''));
-    if (o.status === '已关闭') html += dAlert('danger', '工单已关闭：' + (o.close || ''));
-    var isVip = o.activity && o.activity.indexOf('尊享版') > -1;
-    if (o.status === '待付款') html += dAlert('info', '机构已签署，请于 15 天内线下缴纳保证金并提交汇款凭证');
-    if (o.status === '待确认付款结果') html += dAlert('info', '汇款凭证已提交，等待财务确认付款结果');
-    if (o.status === '已完成' && isVip && o.deposit) html += dAlert('success', '保证金已缴纳，财务已确认收款，纳入每月考核报表');
+    if (o.status === '已驳回待处理') {
+      html += dAlert('danger', '已驳回：' + (o.reject || '') + (o.rejectTime ? '（驳回时间：' + o.rejectTime + '）' : '') + '。原工单号不变，BD 可重新编辑提交');
+    }
+    if (o.status === '已关闭') {
+      html += dAlert('danger', '工单已关闭：' + (o.closeTime || '—') + ' 由 ' + (o.closeBy || 'OMP 运营') + ' 人工关闭（原状态：' + (o.closeFrom || '待负责人审核') + ' → 已关闭），流程终止');
+    }
+    if (o.status === '已完成' && o.type !== '步步高活动') {
+      html += '<div class="detail-alert" style="background:#f6ffed;border:1px solid #b7eb8f;color:#389e0d;">机构已完成电子签署，协议已自动归档（归档人 SYSTEM），已纳入月度台账</div>';
+    }
+    if (o.status === '待负责人审核' && curRole === 'leader') {
+      html += dAlert('info', '待负责人审核：请先核对下方「审核依据」，再选择通过或驳回');
+    }
+    if (o.status === '待负责人审核' && curRole === 'bd') {
+      html += dAlert('info', '待负责人审核：工单已提交，等待 BD 负责人审核');
+    }
+    if (o.status === '待签约' && curRole === 'leader') {
+      html += dAlert('info', '负责人已审核通过，工单进入「待签约」，协议由电子签约服务生成并推送机构签署');
+    }
 
     html += dSec('机构信息',
       dRow('机构编号', o.orgNo || '—') +
@@ -3663,35 +3529,45 @@
     if (o.type === '步步高活动') {
       html += dSec('活动信息',
         dRow('活动类型', '<span class="card-tag">活动</span> 商业步步高') +
-        dRow('所选组合', o.activity + '（' + (o.comboDesc || '') + '）') +
-        dRowLong('政策参数', o.comboParams || '') + dRow('活动开始日期', o.actStart || bdActivityStartDate));
+        dRow('政策组合', o.comboDesc || o.activity) +
+        dRowLong('政策参数', (o.comboParams || '') + '（取自政策校验模板，置灰只读）') +
+        dRow('活动开始日期', o.actStart || bdActivityStartDate));
     } else if (o.activity === '标准版') {
       html += dSec('活动信息',
         dRow('活动类型', '<span class="card-tag">活动</span> 运营中心·标准版') +
-        dRow('归档协议状态', '<span class="status-text green">已签</span>') +
-        dRow('已签档位', o.tier || 'B 档') + dRow('活动开始日期', o.actStart || bdActivityStartDate));
+        dRow('政策版本', '2026 年运营中心') +
+        dRow('已签档位', o.tier || 'B 档') +
+        dRow('活动开始日期', o.actStart || bdActivityStartDate));
+      var pass = detailProcPass(o);
       html += dSec('采购金额校验',
-        dRow('档位要求', o.tierReq || '≥ 15,000 元') +
-        dRow('已发货金额', '<span class="status-text green">' + (o.shipAmt || '18,600 元') + '</span>') +
-        dRow('校验结果', '<span class="status-text green">已达标</span>'));
+        dRow('当前档位首采金额', o.tierReq || '—') +
+        dRow('已发货采购金额', '<span class="status-text ' + (pass ? 'green' : '') + '">' + (o.shipAmt || '—') + '</span>') +
+        dRow('校验结果', pass ? '<span class="status-text green">已达标</span>' : '<span class="status-text">未达标（需上传特批邮件）</span>'));
     } else {
       html += dSec('活动信息',
         dRow('活动类型', '<span class="card-tag">活动</span> 运营中心·尊享版') +
-        dRow('选择档位', o.activity.replace('尊享版·', '')) +
-        dRow('保证金金额', o.deposit || '50,000 元') + dRow('活动开始日期', o.actStart || bdActivityStartDate));
+        dRow('政策版本', '2026 年运营中心') +
+        dRow('活动开始日期', o.actStart || bdActivityStartDate));
     }
 
-    if (isVip && o.deposit && ['待付款', '待确认付款结果', '已完成'].indexOf(o.status) > -1) {
-      var payRows = dRow('保证金金额', o.deposit) + dRow('缴费方式', '线下对公转账');
-      payRows += dRow('收款户名', '随行付支付有限公司') + dRow('收款账号', '1101 0820 1900 1234 567') + dRow('开户行', '招商银行北京分行营业部');
-      if (o.status === '已完成') payRows += dRow('缴费状态', '<span class="status-text green">财务已确认收款</span>');
-      html += dSec('缴费信息', payRows);
-    }
-    if (isVip && o.deposit && o.status === '待确认付款结果') {
-      html += dSec('汇款凭证', dRow('汇款账号', o.remitAcct || '6225 8801 2345 6789') + dRow('户名', o.org) + dRow('汇款时间', o.remitTime || '2026-08-21 14:30') + dRowLong('凭证图片', '<span style="color:#999;">汇款凭证截图（已提交，待财务确认）</span>'));
-    }
-    if (isVip && o.deposit && o.status === '待签约') {
-      html += dSec('协议签署', '<p style="font-size:13px;line-height:1.8;margin:0;">由于贵司 参与运营中心活动（' + o.activity + '），（<span style="color:#1677ff;cursor:pointer;text-decoration:underline;" id="dDlProto">补充协议-尊享版保证金</span>）需签署</p><p style="font-size:12px;color:#999;margin:6px 0 0;">点击蓝色协议名可下载已填充好的协议 PDF；点击「立即签约」发起电子签约</p><div style="margin-top:10px;"><button class="btn btn-primary" id="dSignBtn">立即签约</button></div>');
+
+    if (curRole === 'leader' && o.status === '待负责人审核') {
+      var basis = '';
+      if (o.type === '步步高活动') {
+        basis += dRow('政策依据', '商业中心政策校验模板（政策组合与政策参数只读，不可修改）') +
+                 dRow('特批邮件附件', '无');
+      } else if (o.activity === '标准版') {
+        var pass2 = detailProcPass(o);
+        basis += dRow('当前档位首采金额', o.tierReq || '—') +
+                 dRow('已发货采购金额', '<span class="status-text ' + (pass2 ? 'green' : '') + '">' + (o.shipAmt || '—') + '</span>') +
+                 dRow('校验结果', pass2 ? '<span class="status-text green">已达标</span>' : '<span class="status-text">未达标</span>') +
+                 dRow('特批邮件附件', pass2 ? '无（采购金额已达标，无需特批）' : '已上传（特批邮件截图）');
+      } else {
+        basis += dRow('采购金额校验', '不适用（尊享版不校验采购金额）') +
+                 dRow('活动开始日期', o.actStart || bdActivityStartDate) +
+                 dRow('特批邮件附件', '无');
+      }
+      html += dSec('审核依据', basis);
     }
 
     var btns = '';
@@ -3706,13 +3582,8 @@
 
     var passBtn = document.getElementById('dPassBtn');
     if (passBtn) bind(passBtn, function() {
-      if (o.type === '步步高活动') {
-        o.status = '待运营审核'; o.cls = 'blue';
-        toast('审核通过：工单进入「待运营审核」，待 OMP 运营核对报备名单');
-      } else {
-        o.status = '待签约'; o.cls = 'orange';
-        toast('审核通过：工单进入「待签约」，协议已推送机构电子签');
-      }
+      o.status = '待签约'; o.cls = 'orange';
+      toast('审核通过：工单进入「待签约」，已推送机构电子签约');
       renderOrderList();
       goTo('app-order-list');
     });
@@ -3720,15 +3591,11 @@
     if (rejectBtn) bind(rejectBtn, function(){ openRejectModal(); });
     var editBtn = document.getElementById('dEditBtn');
     if (editBtn) bind(editBtn, function() {
-      toast('已带回原填写内容，可修改后重新提交');
+      toast('已带回原填写内容（原工单号不变），可修改后重新提交');
       if (o.type === '步步高活动') goTo('app-bubugao');
-      else if (o.activity === '标准版') goTo('app-yc-standard-new');
+      else if (o.activity === '标准版') goTo('app-yc-standard-signed');
       else goTo('app-yc-vip');
     });
-    var dlProto = document.getElementById('dDlProto');
-    if (dlProto) bind(dlProto, function(){ toast('已下载已填充好的协议 PDF（新标签页）'); });
-    var signBtn = document.getElementById('dSignBtn');
-    if (signBtn) bind(signBtn, function(){ toast('签约接口已调用，请在新打开的页面完成签约，并确认签约结果'); });
   }
 
   /* 驳回弹窗 */
@@ -3739,15 +3606,15 @@
     if (!reason) { toast('请填写驳回原因'); return; }
     if (curOrder) {
       curOrder.status = '已驳回待处理'; curOrder.cls = '';
-      curOrder.reject = reason; curOrder.rejectTime = '刚刚';
+      curOrder.reject = reason; curOrder.rejectTime = detailNow();
       renderOrderList();
     }
     closeRejectModal();
-    toast('已驳回：工单回退至 BD 端「已驳回待处理」');
+    toast('已驳回：原工单号不变，BD 可重新编辑提交');
     goTo('app-order-list');
   });
 
-  /* ========== OMP 机构签约管理列表：运营 / 财务共用列表（按角色过滤 + 按工单状态展示操作） ========== */
+  /* ========== OMP 机构签约管理列表（BD 提交后即展示工单，全状态可见；仅保留详情 + 关闭非终态工单） ========== */
   function ompNow() {
     var d = new Date();
     function p(n) { return (n < 10 ? '0' : '') + n; }
@@ -3755,77 +3622,128 @@
   }
   function ompEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   var OMP_ROWS = [
-    { id: 'r1', applyTime: '2026-08-23 14:32:18', updateTime: '2026-08-23 15:10:05', manager: '怼怼', custName: '北京天阙科技有限公司', orgNo: '78227337', applyType: '参与运营中心活动', status: '待签约', needPay: false, remark: '—',
+    /* 线上真实页面样例数据（高保真复刻，1–10 行） */
+    { id: 's1', real: true, applyTime: '2026-12-22 17:33:56', updateTime: '2026-12-22 17:43:33', manager: '郭庆席（北京）', custName: '', orgNo: '85661973', applyType: '机构入驻', status: '已注册', wxCh: '', needPay: false, realActs: ['risk', 'detail'] },
+    { id: 's2', real: true, applyTime: '2026-12-22 16:02:14', updateTime: '2026-12-22 17:53:48', manager: '梁健宁', custName: '深圳市工联银新科技有限公司', orgNo: '90765857', applyType: '机构入驻', status: '待资质审核', wxCh: '否', needPay: false, realActs: ['risk', 'detail', 'close'] },
+    { id: 's3', real: true, applyTime: '2026-12-22 16:01:38', updateTime: '2026-12-22 16:01:38', manager: '梁健宁', custName: '--', orgNo: '--', applyType: '机构入驻', status: '未提交', wxCh: '', needPay: false, realActs: ['risk', 'detail'] },
+    { id: 's4', real: true, applyTime: '2026-12-22 15:09:30', updateTime: '2026-12-22 15:09:30', manager: '张也', custName: '无锡么么科技有限公司1', orgNo: '30472809', applyType: '工商信息变更', status: '未提交', wxCh: '', needPay: false, realActs: ['detail', 'close'] },
+    { id: 's5', real: true, applyTime: '2026-12-22 14:58:52', updateTime: '2026-12-22 15:09:19', manager: '林宏伟', custName: '', orgNo: '77404773', applyType: '机构入驻', status: '已注册', wxCh: '', needPay: false, realActs: ['risk', 'detail'] },
+    { id: 's6', real: true, applyTime: '2026-12-22 14:29:47', updateTime: '2026-12-22 14:29:47', manager: '张也', custName: '--', orgNo: '--', applyType: '机构入驻', status: '未提交', wxCh: '', needPay: false, realActs: ['risk', 'detail'] },
+    { id: 's7', real: true, applyTime: '2026-12-22 11:59:17', updateTime: '2026-12-22 11:59:17', manager: '刘毅', custName: '--', orgNo: '--', applyType: '机构入驻', status: '未提交', wxCh: '', needPay: false, realActs: ['risk', 'detail'] },
+    { id: 's8', real: true, applyTime: '2026-12-22 10:13:50', updateTime: '2026-12-22 11:09:34', manager: '林宏伟', custName: '太原硬核文化传媒有限公司', orgNo: '15495813', applyType: 'D0结算产品开通', status: '待风控审核', wxCh: '', needPay: false, realActs: ['detail', 'close'] },
+    { id: 's9', real: true, applyTime: '2026-12-22 10:12:50', updateTime: '2026-12-22 10:12:50', manager: '闫光', custName: '--', orgNo: '--', applyType: '机构入驻', status: '未提交', wxCh: '', needPay: false, realActs: ['risk', 'detail'] },
+    { id: 's10', real: true, applyTime: '2026-12-22 08:29:39', updateTime: '2026-12-22 08:32:38', manager: '张小钢-江西', custName: '', orgNo: '91950703', applyType: '机构入驻', status: '已注册', wxCh: '', needPay: false, realActs: ['risk', 'detail'] },
+    { id: 'r1', applyTime: '2026-08-24 10:12:18', updateTime: '2026-08-24 10:12:18', manager: '王小明', custName: '杭州云栖网络科技有限公司', orgNo: '33450012', applyType: '参与运营中心活动', status: '待负责人审核', remark: '—',
+      sub: '随行付', contact: '张三', phone: '13800020001', startDate: '2026-08-01',
+      activity: '标准版', policyVersion: '2026 年运营中心', archiveStatus: '未签', tier: 'A 档', tierReq: '≥ 20,000 元', shipAmt: '23,800 元' },
+    { id: 'r2', applyTime: '2026-08-23 14:32:18', updateTime: '2026-08-23 14:32:18', manager: '怼怼', custName: '北京天阙科技有限公司', orgNo: '82355990', applyType: '参与运营中心活动', status: '待签约', remark: '—',
       sub: '随行付', contact: '李四', phone: '13800010001', startDate: '2026-08-01',
-      activity: '标准版', policyVersion: '2026 年运营中心', archiveStatus: '未签（标准模式）', tier: 'B 档', tierReq: '≥ 15,000 元（B 档）', shipAmt: '18,600 元', checkResult: '已达标', specialEmail: '不适用（采购金额已达标）' },
-    { id: 'r2', applyTime: '2026-08-22 10:15:42', updateTime: '2026-08-22 11:20:33', manager: '怼怼', custName: '湖南省山洲烟花有限责任公司', orgNo: '82355990', applyType: '参与商业步步高活动', status: '待运营审核', needPay: false, remark: '—',
-      sub: '天阙', contact: '张三', phone: '17600010001', startDate: '2026-08-01',
-      comboName: '组合一：新增达标商户奖励 + 笔数独家Ⅰ',
-      comboParams: [
-        { k: '新增达标商户奖励', v: '50 元/户' },
-        { k: '月日均笔数门槛', v: '5 万笔' },
-        { k: '返利比例', v: '0.02%' }
-      ] },
-    { id: 'r3', applyTime: '2026-08-21 16:05:30', updateTime: '2026-08-21 17:00:12', manager: '怼怼', custName: '曹县億柯凯瑞箱包店', orgNo: '46409711', applyType: '参与运营中心活动', status: '已驳回待处理', needPay: false, remark: '运营驳回：报备名单与政策组合不一致，请修改后重新提交',
+      activity: '标准版', policyVersion: '2026 年运营中心', archiveStatus: '未签', tier: 'B 档', tierReq: '≥ 15,000 元', shipAmt: '18,600 元' },
+    { id: 'r3', applyTime: '2026-08-18 15:40:00', updateTime: '2026-08-18 16:10:00', manager: '王小明', custName: '武汉云网信息技术有限公司', orgNo: '90560033', applyType: '参与运营中心活动', status: '已完成', remark: '—',
+      sub: '随行付', contact: '赵六', phone: '13800020002', startDate: '2026-08-01',
+      activity: '标准版', policyVersion: '2026 年运营中心', archiveStatus: '已签', tier: 'C 档', tierReq: '≥ 10,000 元', shipAmt: '12,300 元' },
+    { id: 'r4', applyTime: '2026-08-21 11:05:00', updateTime: '2026-08-21 15:20:00', manager: '李想', custName: '苏州工业园区云帆电子科技有限公司', orgNo: '41560078', applyType: '参与运营中心活动', status: '已驳回待处理', remark: '驳回：已发货金额低于所选档位要求，请核对后重新提交',
+      sub: '随行付', contact: '钱七', phone: '13800020003', startDate: '2026-08-01',
+      activity: '标准版', policyVersion: '2026 年运营中心', archiveStatus: '未签', tier: 'B 档', tierReq: '≥ 15,000 元', shipAmt: '13,200 元',
+      reject: '已发货金额低于所选档位要求，请核对后重新提交' },
+    { id: 'r5', applyTime: '2026-08-10 14:11:00', updateTime: '2026-08-11 10:00:00', manager: '王小明', custName: '西安盛达电商服务有限公司', orgNo: '29330066', applyType: '参与运营中心活动', status: '已关闭', remark: '—',
+      sub: '随行付', contact: '孙八', phone: '13800020004', startDate: '2026-08-01',
+      activity: '标准版', policyVersion: '2026 年运营中心', archiveStatus: '未签', tier: 'A 档', tierReq: '≥ 20,000 元', shipAmt: '21,000 元',
+      close: '机构撤回合作意向，OMP 运营人工关闭', lastLog: { operator: '运营 P102623', time: '2026-08-11 10:00:00', from: '待负责人审核', to: '已关闭', remark: '—' } },
+    { id: 'r6', applyTime: '2026-08-22 09:12:30', updateTime: '2026-08-22 09:12:30', manager: '王小明', custName: '上海公共交通卡股份有限公司', orgNo: '60210045', applyType: '参与运营中心活动', status: '待负责人审核', remark: '—',
+      sub: '随行付', contact: '周九', phone: '13800020005', startDate: '2026-08-01',
+      activity: '尊享版', vipTier: '不缴保证金档' },
+    { id: 'r7', applyTime: '2026-08-21 10:40:00', updateTime: '2026-08-21 10:40:00', manager: '李想', custName: '深圳市前海云链科技有限公司', orgNo: '31220077', applyType: '参与运营中心活动', status: '待签约', remark: '—',
+      sub: '随行付', contact: '吴十', phone: '13800020006', startDate: '2026-08-01',
+      activity: '尊享版', vipTier: '五千万档（需缴保证金）' },
+    { id: 'r8', applyTime: '2026-08-20 09:28:11', updateTime: '2026-08-20 10:05:44', manager: '怼怼', custName: '北京市政交通一卡通支付有限公司', orgNo: '71100022', applyType: '参与运营中心活动', status: '已完成', remark: '—',
+      sub: '随行付', contact: '郑一', phone: '13800020007', startDate: '2026-08-01',
+      activity: '尊享版', vipTier: '五千万档（需缴保证金）' },
+    { id: 'r9', applyTime: '2026-08-22 16:05:00', updateTime: '2026-08-22 18:30:00', manager: '王小明', custName: '曹县億柯凯瑞箱包店', orgNo: '59012345', applyType: '参与运营中心活动', status: '已驳回待处理', remark: '驳回：活动开始日期早于机构归档日期，请核对后重新提交',
       sub: '天阙', contact: '王五', phone: '13900010002', startDate: '2026-08-01',
-      activity: '尊享版', vipTier: '五千万档', deposit: '50,000 元' },
-    { id: 'r4', applyTime: '2026-08-20 09:28:11', updateTime: '2026-08-20 10:05:44', manager: '怼怼', custName: '北京市政交通一卡通支付有限公司', orgNo: '71100022', applyType: '参与运营中心活动', status: '待付款', needPay: true, mode: '运营中心尊享版保证金', orderNo: 'YC20260820001', amount: '100,000 元', startDate: '2026-08-01', remark: '—', signStatus: '已签署', signTime: '2026-08-20 10:20', proof: null },
-    { id: 'r5', applyTime: '2026-08-21 14:30:00', updateTime: '2026-08-21 14:35:00', manager: '怼怼', custName: '北京市政交通一卡通支付有限公司', orgNo: '71100022', applyType: '参与运营中心活动', status: '待确认付款结果', needPay: true, mode: '运营中心尊享版保证金', orderNo: 'YC20260821002', amount: '100,000 元', startDate: '2026-08-01', remark: '—', signStatus: '已签署', signTime: '2026-08-21 10:05', proof: { acct: '6225 8801 2345 6789', name: '北京市政交通一卡通支付有限公司', time: '2026-08-21 14:30', submitTime: '2026-08-21 14:35' } },
-    { id: 'r6', applyTime: '2026-08-18 15:40:00', updateTime: '2026-08-18 17:20:00', manager: '王小明', custName: '武汉云网信息技术有限公司', orgNo: '90560033', applyType: '参与运营中心活动', status: '已完成', needPay: true, mode: '运营中心尊享版保证金', orderNo: 'YC20260818003', amount: '50,000 元', startDate: '2026-08-01', remark: '—', signStatus: '已签署', signTime: '2026-08-18 16:10', proof: { acct: '4205 0188 0000 1234 567', name: '武汉云网信息技术有限公司', time: '2026-08-18 16:40', submitTime: '2026-08-18 16:45' } },
-    { id: 'r7', applyTime: '2026-08-22 09:12:30', updateTime: '2026-08-22 09:18:05', manager: '王小明', custName: '上海公共交通卡股份有限公司', orgNo: '60210045', applyType: '参与运营中心活动', status: '待确认付款结果', needPay: true, mode: '运营中心尊享版保证金', orderNo: 'YC20260822004', amount: '100,000 元', startDate: '2026-08-01', remark: '—', signStatus: '已签署', signTime: '2026-08-22 09:40', proof: { acct: '3100 6688 1234 5678 901', name: '上海公共交通卡股份有限公司', time: '2026-08-22 09:12', submitTime: '2026-08-22 09:18' } }
+      activity: '尊享版', vipTier: '五千万档（需缴保证金）', reject: '活动开始日期早于机构归档日期，请核对后重新提交' },
+    { id: 'r10', applyTime: '2026-08-09 16:20:00', updateTime: '2026-08-10 09:30:00', manager: '李想', custName: '天津滨海商贸物流有限公司', orgNo: '52630091', applyType: '参与运营中心活动', status: '已关闭', remark: '—',
+      sub: '随行付', contact: '冯二', phone: '13800020008', startDate: '2026-08-01',
+      activity: '尊享版', vipTier: '不缴保证金档',
+      close: '机构主动撤回，OMP 运营人工关闭', lastLog: { operator: '运营 P102623', time: '2026-08-10 09:30:00', from: '待负责人审核', to: '已关闭', remark: '—' } },
+    { id: 'r11', applyTime: '2026-08-23 11:20:00', updateTime: '2026-08-23 11:20:00', manager: '怼怼', custName: '湖南省山洲烟花有限责任公司', orgNo: '66120987', applyType: '参与商业步步高活动', status: '待负责人审核', remark: '—',
+      sub: '随行付', contact: '陈一', phone: '13800030001', startDate: '2026-08-01',
+      comboName: '新增达标商户奖励 + 笔数增量奖励',
+      comboParams: '每户奖励金额 100 元/户；增量达标门槛 3,000 笔，每笔奖励金额 1 元' },
+    { id: 'r12', applyTime: '2026-08-22 10:15:42', updateTime: '2026-08-22 10:15:42', manager: '李想', custName: '长沙星辰商贸有限公司', orgNo: '47120088', applyType: '参与商业步步高活动', status: '待签约', remark: '—',
+      sub: '重庆鑫联', contact: '褚二', phone: '13800030002', startDate: '2026-08-01',
+      comboName: '笔数增量奖励 + 交易额独家奖励政策Ⅰ（全量返利）',
+      comboParams: '增量达标门槛 3,000 笔，每笔奖励金额 1 元；达标门槛：月交易金额 10,600,000 万元，返利比例 0.005%' },
+    { id: 'r13', applyTime: '2026-08-12 09:46:00', updateTime: '2026-08-12 09:46:00', manager: '怼怼', custName: '成都锦程供应链管理有限公司', orgNo: '64410055', applyType: '参与商业步步高活动', status: '已完成', remark: '—',
+      sub: '随行付', contact: '卫三', phone: '13800030003', startDate: '2026-08-01',
+      comboName: '交易额独家奖励政策Ⅰ + Ⅱ + Ⅲ',
+      comboParams: '月交易金额门槛分别为 10,600,000 万元，返利比例 0.005%/0.005%/0.005%' },
+    { id: 'r14', applyTime: '2026-08-19 14:40:00', updateTime: '2026-08-19 17:10:00', manager: '王小明', custName: '郑州中原物流服务有限公司', orgNo: '48820067', applyType: '参与商业步步高活动', status: '已驳回待处理', remark: '驳回：政策参数与政策校验模板不一致，请核对后重新提交',
+      sub: '随行付', contact: '蒋四', phone: '13800030004', startDate: '2026-08-01',
+      comboName: '新增达标商户奖励 + 笔数增量奖励',
+      comboParams: '每户奖励金额 100 元/户；增量达标门槛 3,000 笔，每笔奖励金额 1 元',
+      reject: '政策参数与政策校验模板不一致，请核对后重新提交' },
+    { id: 'r15', applyTime: '2026-08-08 10:05:00', updateTime: '2026-08-09 11:00:00', manager: '李想', custName: '重庆两江新区供应链管理有限公司', orgNo: '50930044', applyType: '参与商业步步高活动', status: '已关闭', remark: '—',
+      sub: '随行付', contact: '沈五', phone: '13800030005', startDate: '2026-08-01',
+      comboName: '交易额独家奖励政策Ⅰ + Ⅱ + Ⅲ',
+      comboParams: '月交易金额门槛分别为 10,600,000 万元，返利比例 0.005%/0.005%/0.005%',
+      close: '机构合作意向变更，OMP 运营人工关闭', lastLog: { operator: '运营 P102623', time: '2026-08-09 11:00:00', from: '待负责人审核', to: '已关闭', remark: '—' } }
   ];
-  var OMP_ROLE = 'ops';
-  var OMP_CONFIRM_ID = null;
   function ompRowById(id) {
     for (var i = 0; i < OMP_ROWS.length; i++) if (OMP_ROWS[i].id === id) return OMP_ROWS[i];
     return null;
   }
   function ompTagClass(status) {
-    if (status === '待签约' || status === '待付款' || status === '待确认付款结果') return 'omp-tag-orange';
-    if (status === '待运营审核') return 'omp-tag-blue';
+    if (status === '待签约') return 'omp-tag-orange';
+    if (status === '待负责人审核') return 'omp-tag-blue';
     if (status === '已驳回待处理') return 'omp-tag-red';
     if (status === '已完成') return 'omp-tag-green';
     return 'omp-tag-gray';
   }
+  function ompIsFinal(status) {
+    return status === '已完成' || status === '已关闭' || status === '已驳回待处理';
+  }
   function ompRowActions(r) {
-    var acts = [];
-    if (OMP_ROLE === 'fin') {
-      /* 财务：仅见「是否需要缴费 = 是」工单；操作仅为尊享版「待确认付款结果」工单的「收款确认」（人工关闭仍归运营） */
-      acts.push({ key: 'detail', label: '详情' });
-      if (r.status === '待确认付款结果') acts.push({ key: 'confirm', label: '收款确认' });
-      return acts;
+    /* 真实样例行按线上截图的操作组合输出（风控抽检 / 详情 / 关闭）；演示行沿用详情 + 非终态关闭 */
+    if (r.real) {
+      return (r.realActs || ['detail']).map(function(k) {
+        return { key: k, label: k === 'risk' ? '风控抽检' : (k === 'detail' ? '详情' : '关闭') };
+      });
     }
-    /* 运营：全部工单可见；按状态展示 审核 / 详情 / 收款确认 / 关闭（「关闭」与线上一致：蓝色文字链接，位于操作列最后） */
-    if (r.status === '待运营审核' && r.applyType === '参与商业步步高活动') {
-      acts.push({ key: 'audit', label: '审核' });
-      acts.push({ key: 'detail', label: '详情' });
-      acts.push({ key: 'close', label: '关闭' });
-      return acts;
-    }
-    acts.push({ key: 'detail', label: '详情' });
-    if (r.status === '待确认付款结果' && r.proof) acts.push({ key: 'confirm', label: '收款确认' });
-    if (r.status !== '已完成' && r.status !== '已关闭' && r.status !== '已驳回待处理') acts.push({ key: 'close', label: '关闭' });
+    var acts = [{ key: 'detail', label: '详情' }];
+    if (!ompIsFinal(r.status)) acts.push({ key: 'close', label: '关闭' });
     return acts;
+  }
+
+  function ompActivityLabel(r) {
+    if (r.applyType === '参与商业步步高活动') return r.comboName || '—';
+    if (r.activity === '尊享版') return '运营中心·尊享版';
+    if (r.activity === '标准版') return '运营中心·标准版';
+    return '—';
   }
   function renderOmpList() {
     var tbody = document.getElementById('ompListBody');
     if (!tbody) return;
-    var rows = OMP_ROWS.filter(function(r) { return OMP_ROLE === 'ops' ? true : r.needPay === true; });
     var html = '';
-    rows.forEach(function(r, i) {
-      var actHtml = ompRowActions(r).map(function(a) {
-        return '<span class="omp-link" data-omp-act="' + a.key + '" data-omp-id="' + r.id + '">' + a.label + '</span>';
+    var tdS = 'padding:0 0 0 9px;border-bottom:1px solid #f5f5f5;color:#7a8288;font-weight:400;font-size:11px;height:35.5px;vertical-align:middle;';
+    OMP_ROWS.forEach(function(r, i) {
+      var actHtml = ompRowActions(r).map(function(a, idx) {
+        return (idx > 0 ? '<span class="omp2-sep" style="color:#e5e7e9;margin:0 3px">|</span>' : '') +
+          '<span class="omp2-a" style="color:#3fa0ff;font-size:11px" data-omp-act="' + a.key + '" data-omp-id="' + r.id + '">' + a.label + '</span>';
       }).join('');
-      html += '<tr>' +
-        '<td>' + (i + 1) + '</td>' +
-        '<td>' + ompEsc(r.applyTime) + '</td>' +
-        '<td>' + ompEsc(r.updateTime) + '</td>' +
-        '<td>' + ompEsc(r.manager) + '</td>' +
-        '<td>' + ompEsc(r.custName) + '</td>' +
-        '<td>' + ompEsc(r.orgNo) + '</td>' +
-        '<td>' + ompEsc(r.applyType) + '</td>' +
-        '<td><span class="omp-tag ' + ompTagClass(r.status) + '"' + (r.id === 'r2' ? ' id="ompRow2Status"' : '') + '>' + ompEsc(r.status) + '</span></td>' +
-        '<td>' + actHtml + '</td>' +
+      function twoLine(t) { var p = String(t).split(' '); return ompEsc(p[0]) + '<br>' + ompEsc(p[1] || ''); }
+      html += '<tr' + (r.id === 's1' ? ' class="omp2-hl" style="background:#e6f7ff"' : '') + '>' +
+        '<td style="' + tdS + '">' + (i + 1) + '</td>' +
+        '<td style="' + tdS + 'line-height:1.3">' + twoLine(r.applyTime) + '</td>' +
+        '<td style="' + tdS + 'line-height:1.3">' + twoLine(r.updateTime) + '</td>' +
+        '<td style="' + tdS + '">' + ompEsc(r.manager) + '</td>' +
+        '<td class="omp2-td-wrap" style="' + tdS + 'white-space:normal;word-break:break-all;min-width:0;max-width:none;padding-right:16px">' + ompEsc(r.custName) + '</td>' +
+        '<td style="' + tdS + '">' + ompEsc(r.orgNo) + '</td>' +
+        '<td style="' + tdS + '">' + ompEsc(r.applyType) + '</td>' +
+        '<td style="' + tdS + '">' + ompEsc(r.status) + '</td>' +
+        '<td style="' + tdS + '">--</td>' +
+        '<td style="' + tdS + '">' + (r.real ? (r.wxCh === '' ? '--' : ompEsc(r.wxCh)) : '--') + '</td>' +
+        '<td style="' + tdS + 'white-space:nowrap">' + actHtml + '</td>' +
       '</tr>';
     });
     tbody.innerHTML = html;
@@ -3834,27 +3752,19 @@
         e.stopPropagation();
         var act = el.getAttribute('data-omp-act');
         var id = el.getAttribute('data-omp-id');
-        if (act === 'audit') { goTo('omp-bubugao-audit'); }
-        else if (act === 'detail') { openOmpPayDetail(id); }
-        else if (act === 'confirm') { openOmpConfirmPay(id); }
+        var row = ompRowById(id);
+        if (act === 'risk') { toast('风控抽检：线上由风控人员抽检（本原型未覆盖）'); }
+        else if (act === 'detail') {
+          if (row && row.real) { toast('详情：线上为机构签约申请详情页（本原型未覆盖）'); }
+          else { openOmpPayDetail(id); }
+        }
         else if (act === 'close') { ompManualClose(id); }
       });
     });
     var tip = document.getElementById('ompRoleTip');
-    if (tip) {
-      tip.textContent = OMP_ROLE === 'ops'
-        ? '运营视角：可见全部工单。操作按工单状态展示：待运营审核（商业步步高活动）→「审核」；尊享版「待确认付款结果」→「收款确认」（点击进入确认收款，二次确认后工单流转为已完成）；非终态（非已完成/已关闭/已驳回待处理）→「关闭」（无需填写原因、无二次确认，直接置为已关闭并留痕）；其余 →「详情」。'
-        : '财务视角：仅展示「是否需要缴费 = 是」的工单（尊享版保证金工单），「是否需要缴费 = 否」的工单（运营中心标准版、商业步步高活动）不展示；操作仅为尊享版「待确认付款结果」工单的「收款确认」。关闭由运营操作。';
-    }
+    if (tip) { tip.textContent = ''; }
     var user = document.getElementById('ompUserLabel');
-    if (user) user.textContent = OMP_ROLE === 'ops' ? '当前用户：P102623（运营）' : '当前用户：财务（财务角色）';
-    document.querySelectorAll('#omp-list .omp-role-btn').forEach(function(b) {
-      b.classList.toggle('active', b.getAttribute('data-omp-role') === OMP_ROLE);
-    });
-  }
-  function setOmpRole(role) {
-    OMP_ROLE = (role === 'fin') ? 'fin' : 'ops';
-    renderOmpList();
+    if (user) user.textContent = 'P500009';
   }
   function ompManualClose(id) {
     var r = ompRowById(id);
@@ -3862,71 +3772,25 @@
     var prev = r.status;
     r.status = '已关闭';
     r.updateTime = ompNow();
+    r.close = 'OMP 运营人工关闭';
     r.lastLog = { operator: '运营 P102623', time: r.updateTime, from: prev, to: '已关闭', remark: '—' };
     toast('工单已关闭：状态由「' + prev + '」更新为「已关闭」，变更记录已留痕（无需填写关闭原因、无二次确认）');
     renderOmpList();
   }
-  function openOmpConfirmPay(id) {
-    var r = ompRowById(id);
-    if (!r || !r.proof) return;
-    OMP_CONFIRM_ID = id;
-    var head = document.getElementById('ompConfirmPayHead');
-    if (head) head.textContent = '工单号：' + r.orderNo + ' | ' + r.custName;
-    var modeEl = document.getElementById('ompConfirmPayMode');
-    if (modeEl) modeEl.textContent = r.mode || '—';
-    var amountEl = document.getElementById('ompConfirmPayAmount');
-    if (amountEl) amountEl.textContent = r.amount || '—';
-    var acct = document.getElementById('ompConfirmPayAcct');
-    if (acct) acct.textContent = r.proof.acct;
-    var name = document.getElementById('ompConfirmPayName');
-    if (name) name.textContent = r.proof.name;
-    var time = document.getElementById('ompConfirmPayTime');
-    if (time) time.textContent = r.proof.time;
-    var remark = document.getElementById('ompConfirmPayRemark');
-    if (remark) remark.value = '';
-    var m = document.getElementById('ompConfirmPayModal');
-    if (m) m.style.display = 'flex';
-  }
-  function closeOmpConfirmPay() {
-    var m = document.getElementById('ompConfirmPayModal');
-    if (m) m.style.display = 'none';
-  }
-  function openOmpPayConfirm2() {
-    var m = document.getElementById('ompPayConfirm2Modal');
-    if (m) m.style.display = 'flex';
-  }
-  /* 二次确认收款弹窗：确认后工单 → 已完成（变更留痕 + 纳入每月考核报表） */
-  function closeOmpPayConfirm2() { var m = document.getElementById('ompPayConfirm2Modal'); if (m) m.style.display = 'none'; }
-  function confirmOmpPay() {
-    closeOmpPayConfirm2();
-    var remarkEl = document.getElementById('ompConfirmPayRemark');
-    var remark = remarkEl ? remarkEl.value.trim() : '';
-    closeOmpConfirmPay();
-    var r = ompRowById(OMP_CONFIRM_ID);
-    if (r && r.status === '待确认付款结果') {
-      var prev = r.status;
-      r.status = '已完成';
-      r.updateTime = ompNow();
-      r.lastLog = { operator: '财务（财务角色）', time: r.updateTime, from: prev, to: '已完成', remark: remark || '—' };
-    }
-    OMP_CONFIRM_ID = null;
-    toast('二次确认通过：工单状态已流转为「已完成」，已纳入每月考核报表（变更留痕）');
-    renderOmpList();
-  }
   function ompInfoSection(title, items) {
     var body = items.map(function(it) {
-      var val = it.tag ? '<span class="omp-tag ' + it.tag + '">' + ompEsc(it.v) + '</span>' : ompEsc(it.v);
+      var val = it.raw ? it.v : (it.tag ? '<span class="omp-tag ' + it.tag + '">' + ompEsc(it.v) + '</span>' : ompEsc(it.v));
       return '<div class="omp-info-item"><label>' + it.k + '</label><span>' + val + '</span></div>';
     }).join('');
     return '<div class="omp-section"><div class="omp-section-title" style="cursor:default">' + title + '</div><div class="omp-section-body"><div class="omp-info-grid">' + body + '</div></div></div>';
   }
   function ompStepHtml(r) {
-    var steps = ['协议签署', '待付款', '待确认付款结果', '已完成'];
+    var steps = ['发起', '负责人审核', '签约', '已完成'];
     var cur = -1;
-    if (r.status === '待签约') cur = 0;
-    else if (r.status === '待付款') cur = 1;
-    else if (r.status === '待确认付款结果') cur = 2;
+    if (r.status === '待负责人审核' || r.status === '已驳回待处理') cur = 1;
+    else if (r.status === '待签约') cur = 2;
     else if (r.status === '已完成') cur = 4;
+    if (cur < 0) return '';
     var html = '<div class="step-bar">';
     steps.forEach(function(name, i) {
       var done = (cur === 4) || (cur >= 0 && i < cur);
@@ -3941,88 +3805,53 @@
     var titleEl = document.getElementById('ompPayDetailTitle');
     var body = document.getElementById('ompPayDetailBody');
     if (!body) return;
+    if (titleEl) titleEl.textContent = '工单详情';
     var html = '';
-    if (r.needPay) {
-      if (titleEl) titleEl.textContent = '收费工单详情';
-      if (r.status === '已关闭') html += '<div class="omp-tip-bar warn">工单已关闭：后续流程已终止，变更记录已留痕。</div>';
-      html += ompStepHtml(r);
-      html += ompInfoSection('基本信息', [
-        { k: '工单号', v: r.orderNo || '—' },
-        { k: '收费模式', v: r.mode || '—' },
-        { k: '客户编号', v: r.orgNo },
-        { k: '客户名称', v: r.custName },
-        { k: '收费金额', v: r.amount || '—' },
-        { k: '工单状态', v: r.status, tag: ompTagClass(r.status) },
-        { k: '是否需要缴费', v: '是' },
+    if (r.status === '已关闭') html += '<div class="omp-tip-bar warn">工单已关闭：后续流程已终止，变更记录已留痕。</div>';
+    html += ompStepHtml(r);
+    html += ompInfoSection('基本信息', [
+      { k: '申请类型', v: r.applyType },
+      { k: '客户编号', v: r.orgNo || '—' },
+      { k: '客户名称', v: r.custName || '—' },
+      { k: '工单状态', v: r.status, tag: ompTagClass(r.status) },
+      { k: '活动类型', v: r.applyType === '参与商业步步高活动' ? '商业步步高' : (r.activity ? '运营中心·' + r.activity : '—') },
+      { k: '活动名称', v: ompActivityLabel(r) }
+    ]);
+    html += ompInfoSection('机构信息', [
+      { k: '机构名称', v: r.custName || '—' },
+      { k: '机构编号', v: r.orgNo || '—' },
+      { k: '签约主体', v: r.sub || '—' },
+      { k: '业务经理', v: r.manager || '—' },
+      { k: '联系人', v: r.contact || '—' },
+      { k: '联系电话', v: r.phone || '—' },
+      { k: '活动开始日期', v: r.startDate || '—' }
+    ]);
+    if (r.applyType === '参与商业步步高活动') {
+      html += ompInfoSection('活动信息', [
+        { k: '活动类型', v: '商业步步高' },
+        { k: '政策组合', v: r.comboName || '—' },
+        { k: '政策参数', v: r.comboParams || '—' }
+      ]);
+    } else if (r.activity === '标准版') {
+      html += ompInfoSection('活动信息', [
+        { k: '活动类型', v: '标准版' },
+        { k: '政策版本', v: r.policyVersion || '—' },
+        { k: '归档协议状态', v: r.archiveStatus === '已签' ? '<span class="status-text green">已签</span>' : '<span class="status-text">未签</span>', raw: true },
+        { k: '已签档位', v: r.tier || '—' },
         { k: '活动开始日期', v: r.startDate || '—' }
       ]);
-      html += ompInfoSection('其他信息', [
-        { k: '业务经理', v: r.manager + '（运营中心一部）' },
-        { k: '备注', v: r.remark || '—' }
-      ]);
-      html += '<div class="omp-section"><div class="omp-section-title" style="cursor:default">协议信息</div><div class="omp-section-body"><div class="omp-info-grid">' +
-        '<div class="omp-info-item"><label>签署状态</label><span><span class="omp-tag omp-tag-green">' + ompEsc(r.signStatus || '已签署') + '</span></span></div>' +
-        '<div class="omp-info-item"><label>签署时间</label><span>' + ompEsc(r.signTime || '—') + '</span></div>' +
-        '<div class="omp-info-item"><label>营销协议</label><span><a onclick="toast(\'下载已签署的营销协议 PDF\')" style="color:#1677ff; cursor:pointer">下载</a></span></div>' +
-        '</div></div></div>';
-      if (r.status === '待付款') {
-        html += '<div class="omp-section"><div class="omp-section-title" style="cursor:default">支付凭证信息</div><div class="omp-section-body" style="font-size:13px; color:var(--text-muted)">机构尚未提交汇款凭证；提交后在此展示汇款账号、户名、汇款时间、提交时间与凭证图片。</div></div>';
-      } else if (r.proof) {
-        html += '<div class="omp-section"><div class="omp-section-title" style="cursor:default">支付凭证信息</div><div class="omp-section-body"><div class="omp-info-grid">' +
-          '<div class="omp-info-item"><label>汇款账号</label><span>' + ompEsc(r.proof.acct) + '</span></div>' +
-          '<div class="omp-info-item"><label>户名</label><span>' + ompEsc(r.proof.name) + '</span></div>' +
-          '<div class="omp-info-item"><label>汇款时间</label><span>' + ompEsc(r.proof.time) + '</span></div>' +
-          '<div class="omp-info-item"><label>提交时间</label><span>' + ompEsc(r.proof.submitTime) + '</span></div>' +
-          '</div><div style="margin-top:10px"><div class="csp-thumb" onclick="cspImgOverlay(\'汇款凭证截图\')">汇款凭证截图</div><div style="font-size:12px; color:var(--text-muted); margin-top:6px">点击缩略图可查看大图。</div></div></div></div>';
-      }
-    } else {
-      if (titleEl) titleEl.textContent = '工单详情';
-      html += ompInfoSection('基本信息', [
-        { k: '申请类型', v: r.applyType },
-        { k: '是否需要缴费', v: '否' },
-        { k: '客户编号', v: r.orgNo },
-        { k: '客户名称', v: r.custName },
-        { k: '工单状态', v: r.status, tag: ompTagClass(r.status) }
-      ]);
-      /* 机构信息：字段与步步高运营审核页的机构信息保持一致；活动开始日期一律展示（工单发起时 BD 填写） */
-      html += ompInfoSection('机构信息', [
-        { k: '机构名称', v: r.custName },
-        { k: '机构编号', v: r.orgNo },
-        { k: '签约主体', v: r.sub || '—' },
-        { k: '业务经理', v: r.manager || '—' },
-        { k: '联系人', v: r.contact || '—' },
-        { k: '联系电话', v: r.phone || '—' },
+    } else if (r.activity === '尊享版') {
+      html += ompInfoSection('活动信息', [
+        { k: '活动类型', v: '尊享版' },
+        { k: '选择档位', v: r.vipTier || '—' },
         { k: '活动开始日期', v: r.startDate || '—' }
-      ]);
-      /* 活动信息：展示工单发起时填写的字段（步步高与运营审核页一致；运营中心按标准版/尊享版区分） */
-      if (r.applyType === '参与商业步步高活动') {
-        var comboItems = [{ k: '政策组合', v: r.comboName || '—' }];
-        if (r.comboParams && r.comboParams.length) comboItems = comboItems.concat(r.comboParams);
-        html += ompInfoSection('活动组合与参数', comboItems);
-      } else if (r.activity === '标准版') {
-        html += ompInfoSection('活动信息', [
-          { k: '活动类型', v: r.activity },
-          { k: '政策版本', v: r.policyVersion || '—' },
-          { k: '归档协议状态', v: r.archiveStatus || '—' },
-          { k: '选择档位', v: r.tier || '—' },
-          { k: '当前档位首采金额', v: r.tierReq || '—' },
-          { k: '已发货采购金额', v: r.shipAmt || '—' },
-          { k: '校验结果', v: r.checkResult || '—', tag: r.checkResult === '已达标' ? 'omp-tag-green' : 'omp-tag-orange' },
-          { k: '特批邮件附件', v: r.specialEmail || '—' }
-        ]);
-      } else if (r.activity === '尊享版') {
-        html += ompInfoSection('活动信息', [
-          { k: '活动类型', v: r.activity },
-          { k: '选择尊享档位', v: r.vipTier || '—' },
-          { k: '保证金金额', v: r.deposit || '—' }
-        ]);
-      }
-      html += ompInfoSection('其他信息', [
-        { k: '申请时间', v: r.applyTime },
-        { k: '更新时间', v: r.updateTime },
-        { k: '备注', v: r.remark || '—' }
       ]);
     }
+    html += ompInfoSection('其他信息', [
+      { k: '申请时间', v: r.applyTime },
+      { k: '更新时间', v: r.updateTime },
+      { k: '备注', v: r.remark || '—' }
+    ]);
     if (r.lastLog) {
       html += ompInfoSection('变更记录', [
         { k: '操作人', v: r.lastLog.operator },
@@ -4041,63 +3870,6 @@
   }
   renderOmpList();
 
-  /* ========== OMP 步步高运营审核：通过 / 驳回（驳回须填原因） ========== */
-  var auditScr = document.getElementById('omp-bubugao-audit');
-  if (auditScr) {
-    auditScr.querySelectorAll('.omp-modal-footer .omp-btn').forEach(function(b) {
-      if (b.closest('#ompRejectModal')) return; /* 跳过驳回原因弹窗内的按钮 */
-      var t = b.textContent.trim();
-      if (t === '取消') { bind(b, function(){ goTo('omp-list'); }); }
-      else if (t === '审核通过') { bind(b, function(){
-        var r2 = ompRowById('r2');
-        if (r2 && r2.status === '待运营审核') {
-          r2.status = '待签约';
-          r2.updateTime = ompNow();
-          r2.lastLog = { operator: '运营 P102623', time: r2.updateTime, from: '待运营审核', to: '待签约', remark: '审核通过：协议参数已填充，推送机构线上签署' };
-        }
-        toast('审核通过：协议参数已填充，推送机构线上签署');
-        renderOmpList();
-        goTo('omp-list');
-      }); }
-      else if (t === '驳回') { bind(b, openOmpRejectModal); }
-    });
-  }
-  function openOmpRejectModal() {
-    document.getElementById('ompRejectModal').style.display = 'flex';
-    document.getElementById('ompRejectReason').focus();
-  }
-  function closeOmpRejectModal() {
-    document.getElementById('ompRejectModal').style.display = 'none';
-    document.getElementById('ompRejectReason').value = '';
-  }
-  bind(document.getElementById('ompRejectCloseTop'), closeOmpRejectModal);
-  bind(document.getElementById('ompRejectCancel'), closeOmpRejectModal);
-  bind(document.getElementById('ompRejectConfirm'), function() {
-    var reason = document.getElementById('ompRejectReason').value.trim();
-    if (!reason) { toast('请填写驳回原因'); return; }
-    /* 同步 BD 端工单数据：运营审核中 → 已驳回待处理（BD 端可见原因） */
-    ORDER_DATA.forEach(function(o) {
-      if (o.type === '步步高活动' && o.status === '待运营审核') {
-        o.status = '已驳回待处理'; o.cls = '';
-        o.reject = '运营驳回：' + reason; o.rejectTime = '刚刚';
-        o.rejectedBy = 'OMP运营';
-      }
-    });
-    /* 同步 OMP 列表行数据：待运营审核 → 已驳回待处理（列表按数据重渲染） */
-    var r2 = ompRowById('r2');
-    if (r2 && r2.status === '待运营审核') {
-      r2.status = '已驳回待处理';
-      r2.updateTime = ompNow();
-      r2.remark = '运营驳回：' + reason;
-      r2.lastLog = { operator: '运营 P102623', time: r2.updateTime, from: '待运营审核', to: '已驳回待处理', remark: '驳回原因：' + reason };
-    }
-    closeOmpRejectModal();
-    toast('已驳回：工单回退至 BD 端「已驳回待处理」（驳回原因：' + reason + '）');
-    renderOrderList();
-    renderOmpList();
-    goTo('omp-list');
-  });
-
   /* ========== 组合选择器交互 ========== */
   /* 8 项政策定义：type 徽标 t1拉新/t2增长/t3笔数返利/t4交易额返利 */
   var POLICIES = {
@@ -4105,7 +3877,7 @@
       name: '新增达标商户奖励', type: 't1', badge: '拉新奖励',
       desc: '拓展的新商户达标后，每成功一户奖励一次，按户数计。',
       fields: [
-        { key: 'a', label: '每户奖励金额', unit: '元/户', def: '', ph: '' }
+        { key: 'a', label: '每户奖励金额', unit: '元/户', def: '100', ph: '' }
       ],
       formula: function(v) { return '每拓展 1 户<b class="fx-hl">达标</b>新商户，奖励 <b class="fx-hl">' + (v.a || '__') + ' 元</b>'; },
       conditions: [
@@ -4119,8 +3891,8 @@
       name: '笔数增量奖励', type: 't2', badge: '增长奖励',
       desc: '当月日均笔数比历史最高月份「多出来的部分」，按笔奖励。',
       fields: [
-        { key: 'b', label: '增量达标门槛', unit: '笔', def: '', ph: '' },
-        { key: 'c', label: '每笔奖励金额', unit: '元/笔', def: '', ph: '' }
+        { key: 'b', label: '增量达标门槛', unit: '笔', def: '3000', ph: '' },
+        { key: 'c', label: '每笔奖励金额', unit: '元/笔', def: '1', ph: '' }
       ],
       formula: function(v) { return '当月日均笔数较历史最高月增量 ≥<b class="fx-hl">' + (v.b || '__') + ' 笔</b>时，超出部分每笔奖励 <b class="fx-hl">' + (v.c || '__') + ' 元</b>'; },
       conditions: [
@@ -4132,8 +3904,8 @@
       name: '笔数独家奖励政策Ⅰ（全量返利）', type: 't3', badge: '笔数返利·全量',
       desc: '月日均笔数达标后，按当月「全部」二维码交易金额 × 返利比例奖励。',
       fields: [
-        { key: 'd', label: '达标门槛：月日均笔数', unit: '万笔', def: '', ph: '' },
-        { key: 'e', label: '达标后返利比例', unit: '%', def: '', ph: '' }
+        { key: 'd', label: '达标门槛：月日均笔数', unit: '万笔', def: '115', ph: '' },
+        { key: 'e', label: '达标后返利比例', unit: '%', def: '0.004', ph: '' }
       ],
       formula: function(v) { return '月日均笔数 ≥<b class="fx-hl">' + (v.d || '__') + ' 万笔</b>的月份起，按当月全部二维码交易金额 × <b class="fx-hl">' + (v.e || '__') + '%</b> 奖励'; },
       conditions: ['月日均笔数 = 月二维码交易金额 ≥5 元的成功总笔数 ÷ 自然月天数']
@@ -4142,8 +3914,8 @@
       name: '笔数独家奖励政策Ⅱ（存量返利）', type: 't3', badge: '笔数返利·存量',
       desc: '月日均笔数达标后，按「历史最高月与当月交易额的孰低值」× 返利比例奖励。',
       fields: [
-        { key: 'd', label: '达标门槛：月日均笔数', unit: '万笔', def: '', ph: '' },
-        { key: 'e', label: '达标后返利比例', unit: '%', def: '', ph: '' }
+        { key: 'd', label: '达标门槛：月日均笔数', unit: '万笔', def: '115', ph: '' },
+        { key: 'e', label: '达标后返利比例', unit: '%', def: '0.004', ph: '' }
       ],
       formula: function(v) { return '月日均笔数 ≥<b class="fx-hl">' + (v.d || '__') + ' 万笔</b>的月份起，按存量交易金额（历史最高月与当月孰低） × <b class="fx-hl">' + (v.e || '__') + '%</b> 奖励'; },
       conditions: ['存量交易金额 = 历史最高月份与当月成功二维码累计交易金额的孰低值']
@@ -4152,8 +3924,8 @@
       name: '笔数独家奖励政策Ⅲ（增量返利）', type: 't3', badge: '笔数返利·增量',
       desc: '月日均笔数达标后，按「当月 − 历史最高月」的增量交易金额 × 返利比例奖励。',
       fields: [
-        { key: 'd', label: '达标门槛：月日均笔数', unit: '万笔', def: '', ph: '' },
-        { key: 'e', label: '达标后返利比例', unit: '%', def: '', ph: '' }
+        { key: 'd', label: '达标门槛：月日均笔数', unit: '万笔', def: '115', ph: '' },
+        { key: 'e', label: '达标后返利比例', unit: '%', def: '0.008', ph: '' }
       ],
       formula: function(v) { return '月日均笔数 ≥<b class="fx-hl">' + (v.d || '__') + ' 万笔</b>的月份起，按增量交易金额（当月 − 历史最高月） × <b class="fx-hl">' + (v.e || '__') + '%</b> 奖励'; },
       conditions: ['增量交易金额 = 当月成功二维码累计交易金额 − 历史最高月份成功二维码累计交易金额']
@@ -4162,8 +3934,8 @@
       name: '交易额独家奖励政策Ⅰ（全量返利）', type: 't4', badge: '交易额返利·全量',
       desc: '月交易金额达标后，按当月「全部」二维码交易金额 × 返利比例奖励。',
       fields: [
-        { key: 'f', label: '达标门槛：月交易金额', unit: '万元', def: '', ph: '' },
-        { key: 'e', label: '达标后返利比例', unit: '%', def: '', ph: '' }
+        { key: 'f', label: '达标门槛：月交易金额', unit: '万元', def: '10600000', ph: '' },
+        { key: 'e', label: '达标后返利比例', unit: '%', def: '0.005', ph: '' }
       ],
       formula: function(v) { return '月交易金额 ≥<b class="fx-hl">' + (v.f || '__') + ' 万元</b>的月份起，按当月全部二维码交易金额 × <b class="fx-hl">' + (v.e || '__') + '%</b> 奖励'; },
       conditions: ['月交易金额指当月成功二维码累计交易金额']
@@ -4172,8 +3944,8 @@
       name: '交易额独家奖励政策Ⅱ（存量返利）', type: 't4', badge: '交易额返利·存量',
       desc: '月交易金额达标后，按「历史最高月与当月交易额的孰低值」× 返利比例奖励。',
       fields: [
-        { key: 'f', label: '达标门槛：月交易金额', unit: '万元', def: '', ph: '' },
-        { key: 'e', label: '达标后返利比例', unit: '%', def: '', ph: '' }
+        { key: 'f', label: '达标门槛：月交易金额', unit: '万元', def: '10600000', ph: '' },
+        { key: 'e', label: '达标后返利比例', unit: '%', def: '0.005', ph: '' }
       ],
       formula: function(v) { return '月交易金额 ≥<b class="fx-hl">' + (v.f || '__') + ' 万元</b>的月份起，按存量交易金额（历史最高月与当月孰低） × <b class="fx-hl">' + (v.e || '__') + '%</b> 奖励'; },
       conditions: ['存量交易金额 = 历史最高月份与当月成功二维码累计交易金额的孰低值']
@@ -4182,37 +3954,24 @@
       name: '交易额独家奖励政策Ⅲ（增量返利）', type: 't4', badge: '交易额返利·增量',
       desc: '月交易金额达标后，按「当月 − 历史最高月」的增量交易金额 × 返利比例奖励。',
       fields: [
-        { key: 'f', label: '达标门槛：月交易金额', unit: '万元', def: '', ph: '' },
-        { key: 'e', label: '达标后返利比例', unit: '%', def: '', ph: '' }
+        { key: 'f', label: '达标门槛：月交易金额', unit: '万元', def: '10600000', ph: '' },
+        { key: 'e', label: '达标后返利比例', unit: '%', def: '0.005', ph: '' }
       ],
       formula: function(v) { return '月交易金额 ≥<b class="fx-hl">' + (v.f || '__') + ' 万元</b>的月份起，按增量交易金额（当月 − 历史最高月） × <b class="fx-hl">' + (v.e || '__') + '%</b> 奖励'; },
       conditions: ['增量交易金额 = 当月成功二维码累计交易金额 − 历史最高月份成功二维码累计交易金额']
     }
   };
 
-  var comboData = [
-    { title: '新增达标商户奖励+笔数增量奖励', tags: ['新增达标商户奖励','笔数增量奖励'], policies: ['p1','p2'] },
-    { title: '交易额独家奖励政策Ⅲ（增量返利）', tags: ['交易额独家奖励政策Ⅲ（增量返利）'], policies: ['p8'] },
-    { title: '笔数独家奖励政策Ⅱ（存量返利）+笔数独家奖励政策Ⅲ（增量返利）', tags: ['笔数独家奖励政策Ⅱ（存量返利）','笔数独家奖励政策Ⅲ（增量返利）'], policies: ['p4','p5'] },
-    { title: '笔数增量奖励', tags: ['笔数增量奖励'], policies: ['p2'] },
-    { title: '新增达标商户奖励', tags: ['新增达标商户奖励'], policies: ['p1'] }
-  ];
-  var currentPolicies = [];
   var selectedPolicies = [];  /* 演示：按用户点选顺序保存政策 pid */
   var paramValues = {};
 
-  function openComboPicker() {
-    document.getElementById('comboPicker').style.display = 'block';
-  }
-  function closeComboPicker() {
-    document.getElementById('comboPicker').style.display = 'none';
-  }
-
+  var DEFAULT_PARAM_HTML = '';
   function renderParams() {
     var area = document.getElementById('paramArea');
     if (!area) return;
+    if (!DEFAULT_PARAM_HTML) DEFAULT_PARAM_HTML = area.innerHTML;  /* 默认展示：政策校验模板的默认政策与默认参数（置灰只读） */
     if (!selectedPolicies.length) {
-      area.innerHTML = '<div class="param-empty">请先在上方点选政策卡片</div>';
+      area.innerHTML = DEFAULT_PARAM_HTML;
       renderPolicyPicker();
       return;
     }
@@ -4228,20 +3987,16 @@
       p.fields.forEach(function(f) {
         var val = paramValues[pid + '_' + f.key] !== undefined ? paramValues[pid + '_' + f.key] : f.def;
         html += '<div class="param-field-row">'
-          + '<div class="param-field-label"><span class="req">*</span>' + f.label + '（' + f.unit + '）</div>'
+          + '<div class="param-field-label">' + f.label + '（' + f.unit + '）</div>'
           + '<div class="param-input">'
-          +   '<input type="text" data-pid="' + pid + '" data-fkey="' + f.key + '" value="' + val + '" placeholder="' + f.ph + '">'
+          +   '<input type="text" readonly disabled value="' + val + '" style="background:#f2f3f5; color:#86909c; -webkit-text-fill-color:#86909c; cursor:not-allowed;">'
           + '</div>'
           + '</div>';
       });
       html += '</div>';
     });
+    html += '<div class="param-note" style="margin:8px 0 0">以上参数取自政策校验模版，置灰只读、不可修改。</div>';
     area.innerHTML = html;
-    area.querySelectorAll('input').forEach(function(inp) {
-      inp.addEventListener('input', function() {
-        paramValues[inp.dataset.pid + '_' + inp.dataset.fkey] = inp.value;
-      });
-    });
     renderPolicyPicker();
   }
 
@@ -4259,7 +4014,7 @@
         +   '<span class="demo-pick-name">' + p.name + '</span>'
         +   '<span class="param-badge ' + p.type + '">' + p.badge + '</span>'
         + '</div>'
-        + '<div class="demo-pick-tip">' + (on ? '已选 · 点击取消' : '点击添加填写卡片') + '</div>'
+        + '<div class="demo-pick-tip">' + (on ? '已选 · 点击取消' : '点击查看参数卡片') + '</div>'
         + '</div>';
     });
     grid.innerHTML = html;
@@ -4272,19 +4027,208 @@
     renderParams();
   }
 
-  function selectCombo(idx) {
-    var opts = document.querySelectorAll('.combo-option');
-    opts.forEach(function(o){ o.classList.remove('selected'); o.querySelector('.combo-option-check').textContent = '◯'; });
-    if (opts[idx]) { opts[idx].classList.add('selected'); opts[idx].querySelector('.combo-option-check').textContent = '✓'; }
-    var d = comboData[idx];
-    document.getElementById('comboSelectedText').textContent = d.title;
-    document.getElementById('comboSelectedText').classList.add('active');
-    currentPolicies = d.policies;
-    selectedPolicies = d.policies.slice();
-    paramValues = {};
-    renderParams();
-    closeComboPicker();
-    toast('已选择：' + d.title + '（已按顺序拼接填写卡片）');
+  /* ========== OMP 机构签约管理：筛选区按钮 + 营销活动规则配置弹窗 ========== */
+  function ompListExport(name) {
+    toast('「' + name + '」：已按当前筛选条件导出（演示）');
+  }
+  var OMP_RULE_DEFAULT_FILE = '商业中心营销政策校验模版.xlsx';
+  var OMP_RULE_SHEET_NAME = '商业中心活动';
+  /* 校验模版第 1 个 sheet「商业中心活动」的规则数据：[机构编号, 机构名称（乙方）, 政策组合, 政策参数摘要] */
+  var OMP_RULE_SRC = [
+    ["31606446", "深圳市思迅软件股份有限公司", "交易额独家奖励政策Ⅰ（全量返利）+交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅰ（全量）：门槛 10600000 万元，返利 0.005%；交易额独家Ⅲ（增量）：门槛 10600000 万元，返利 0.005%"],
+    ["17002543", "深圳市享多多网络技术有限公司", "交易额独家奖励政策Ⅰ（全量返利）+交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅰ（全量）：门槛 0 万元，返利 0.005%；交易额独家Ⅲ（增量）：门槛 0 万元，返利 0%"],
+    ["30832816", "广东省邮政广告有限公司", "-", "（无政策参数）"],
+    ["29274198", "湖南聚来客网络科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["85668370", "杭州乐优客物联网技术有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["22973632", "四川中仑数科科技有限责任公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["11977719", "尚米(上海)软件有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["88081814", "上海商佰通软件科技有限公司", "交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅲ（增量）：门槛 100221.77603 万元，返利 0.005%"],
+    ["23505791", "杭州乐优客科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["07204557", "河北融谷惠商信息技术有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["91874155", "广西联拓天际信息科技有限公司", "交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅲ（增量）：门槛 30969.165285 万元，返利 0.01%"],
+    ["88265431", "菏泽市鑫盾电子科技有限公司", "交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅲ（增量）：门槛 130434.124556 万元，返利 0.005%"],
+    ["30896144", "广东通莞科技股份有限公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 100 元/户；笔数增量奖励：每笔 1 元/笔"],
+    ["30472809", "无锡么么科技有限公司1", "笔数增量奖励+交易额独家奖励政策Ⅲ（增量返利）", "笔数增量奖励：每笔 1 元/笔；交易额独家Ⅲ（增量）：门槛 965579.616214 万元，返利 0.005%"],
+    ["59338026", "深圳市自强商云科技有限公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 100 元/户；笔数增量奖励：每笔 1 元/笔"],
+    ["86387334", "杭州自均科技有限公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 100 元/户；笔数增量奖励：每笔 1 元/笔"],
+    ["97760273", "西安昊海网络科技有限公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 100 元/户；笔数增量奖励：每笔 1 元/笔"],
+    ["98918197", "小哥哥(北京)科技有限责任公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 100 元/户；笔数增量奖励：每笔 1 元/笔"],
+    ["92149848", "上海明献信息科技有限公司", "新增达标商户奖励", "新增达标商户奖励：每户 200 元/户"],
+    ["83158492", "深圳市亿客来电子有限公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 100 元/户；笔数增量奖励：每笔 1 元/笔"],
+    ["99976743", "深圳软小匠科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["01669544", "临沂尚智办公设备有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["69484447", "长沙汇聚云科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["36526203", "深圳市迈科软件开发有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["14854001", "上海万皮思数字科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["38589178", "杭州宝通网络工程有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["63316846", "福建一宁信息科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["48406231", "杭州汉尼科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["51458771", "深圳市赢通商软科技发展有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["50956747", "深圳市帮刻运营服务有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["25659846", "武汉爱客云科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["29188786", "深圳市海德泰格软件技术有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["38218174", "上海海鼎数盟科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["09872965", "深圳市万金通科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["30072295", "北京联拓优选数字科技有限公司", "笔数独家奖励政策Ⅱ（存量返利）+笔数独家奖励政策Ⅲ（增量返利）", "笔数独家Ⅱ（存量）：门槛 115 万笔，返利 0.004%；笔数独家Ⅲ（增量）：门槛 115 万笔，返利 0.008%"],
+    ["28830971", "深圳排队网络技术有限公司", "笔数独家奖励政策Ⅱ（存量返利）+笔数独家奖励政策Ⅲ（增量返利）", "笔数独家Ⅱ（存量）：门槛 60 万笔，返利 0.004%；笔数独家Ⅲ（增量）：门槛 60 万笔，返利 0.008%"],
+    ["53081999", "深圳市智百威科技发展有限公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 200 元/户；笔数增量奖励：每笔 3 元/笔"],
+    ["74885758", "上海跃臣信息科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["04519695", "深圳市博优思创科技发展有限公司", "新增达标商户奖励+笔数增量奖励", "新增达标商户奖励：每户 200 元/户；笔数增量奖励：每笔 2 元/笔"],
+    ["35834811", "银飞数智(广东)科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["91830464", "东莞市丰派软件科技有限公司", "新增达标商户奖励", "新增达标商户奖励：每户 100 元/户"],
+    ["78764587", "浙江乐檬信息技术有限公司", "交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅲ（增量）：门槛 144119.667907 万元，返利 0.03%"],
+    ["44758954", "苏州欧霍营销策划有限公司", "新增达标商户奖励", "新增达标商户奖励：每户 200 元/户"],
+    ["20551131", "深拓(深圳)数码科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["68719308", "佰兴智能(厦门)物联科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["76217531", "广东领创信息科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["57851604", "湖南深普信息技术有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["38519994", "京东汇正（天津）信息科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1.5 元/笔"],
+    ["98591444", "青岛商捷电子有限公司", "笔数增量奖励", "笔数增量奖励：每笔 2 元/笔"],
+    ["75840661", "湖北卡探科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"],
+    ["10015819", "武汉莘科科技有限公司", "笔数增量奖励", "笔数增量奖励：每笔 1 元/笔"]
+  ];
+  var OMP_RULE_STATE = {
+    file: OMP_RULE_DEFAULT_FILE,
+    sheet: OMP_RULE_SHEET_NAME,
+    importedAt: '2026-12-22 16:48:00',
+    view: 'list',
+    pendingFile: '',
+    notice: ''
+  };
+  function ompRuleComboKinds() {
+    var map = {}, list = [];
+    OMP_RULE_SRC.forEach(function(r) {
+      if (r[2] && r[2] !== '-' && !map[r[2]]) { map[r[2]] = true; list.push(r[2]); }
+    });
+    return list;
+  }
+  function ompRuleRowsHtml(rows) {
+    var html = '';
+    rows.forEach(function(r, i) {
+      html += '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td>' + ompEsc(r[0]) + '</td>' +
+        '<td>' + ompEsc(r[1]) + '</td>' +
+        '<td>' + ompEsc(r[2]) + '</td>' +
+        '<td>' + ompEsc(r[3]) + '</td>' +
+      '</tr>';
+    });
+    return html;
+  }
+  function ompRuleListHtml() {
+    var st = OMP_RULE_STATE;
+    var notice = st.notice ? '<div class="omp-tip-bar" style="background:#f6ffed; border-color:#b7eb8f; color:#389e0d">' + ompEsc(st.notice) + '</div>' : '';
+    return notice +
+      '<div class="omp-tip-bar">营销活动的政策组合与参数以商业中心下发的《商业中心营销政策校验模版》为准。点击【查看】预览当前已导入的规则；点击【导入】上传校验模版，系统仅读取第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」（第 1 行为字段模板：机构编号、甲方、机构名称（乙方）、活动名称、政策版本（年度）、政策组合及各项政策参数）。</div>' +
+      '<table class="omp-table">' +
+        '<thead><tr><th>活动名称（Sheet）</th><th>模板文件</th><th>机构规则数</th><th>最近导入时间</th><th>操作</th></tr></thead>' +
+        '<tbody><tr>' +
+          '<td><b>' + OMP_RULE_SHEET_NAME + '</b><span class="omp-rule-badge">第 1 个 sheet</span></td>' +
+          '<td>' + ompEsc(st.file) + '</td>' +
+          '<td>' + OMP_RULE_SRC.length + ' 家机构</td>' +
+          '<td>' + ompEsc(st.importedAt) + '</td>' +
+          '<td style="white-space:nowrap"><span class="omp-link" onclick="ompRuleConfigShow(\'view\')">查看</span><span class="omp-link" style="margin-right:0" onclick="ompRuleConfigShow(\'import\')">导入</span></td>' +
+        '</tr></tbody>' +
+      '</table>' +
+      '<div style="font-size:12px; color:var(--text-muted); margin-top:10px">说明：导入只识别工作簿的第 1 个 sheet，且其名称必须为「' + OMP_RULE_SHEET_NAME + '」；导入成功后覆盖现有规则。</div>';
+  }
+  function ompRuleViewHtml() {
+    var st = OMP_RULE_STATE;
+    return '<div class="omp-rule-subhead">' +
+        '<div class="omp-rule-subhead-left">' +
+          '<span class="omp-link" style="margin-right:0" onclick="ompRuleConfigShow(\'list\')">← 返回</span>' +
+          '<span class="omp-rule-title">' + OMP_RULE_SHEET_NAME + '<span class="omp-rule-badge">第 1 个 sheet</span></span>' +
+        '</div>' +
+        '<button class="omp-btn omp-btn-ghost" onclick="ompRuleConfigShow(\'import\')">导入</button>' +
+      '</div>' +
+      '<div class="omp-rule-summary">' +
+        '<span>模板文件：<b>' + ompEsc(st.file) + '</b></span>' +
+        '<span>工作表：<b>' + OMP_RULE_SHEET_NAME + '（第 1 个 sheet）</b></span>' +
+        '<span>机构规则：<b>' + OMP_RULE_SRC.length + ' 家</b></span>' +
+        '<span>政策组合：<b>' + ompRuleComboKinds().length + ' 种</b></span>' +
+        '<span>最近导入：<b>' + ompEsc(st.importedAt) + '</b></span>' +
+      '</div>' +
+      '<div class="omp-rule-table-wrap">' +
+        '<table class="omp-table">' +
+          '<thead><tr><th style="width:52px">序号</th><th style="width:104px">机构编号</th><th style="width:206px">机构名称（乙方）</th><th style="width:250px">政策组合</th><th>政策参数</th></tr></thead>' +
+          '<tbody>' + ompRuleRowsHtml(OMP_RULE_SRC) + '</tbody>' +
+        '</table>' +
+      '</div>';
+  }
+  function ompRuleImportResultHtml() {
+    var st = OMP_RULE_STATE;
+    if (!st.pendingFile) return '';
+    return '<div class="omp-rule-result">' +
+        '<div class="omp-rule-result-row"><label>文件名称</label><span>' + ompEsc(st.pendingFile) + '</span></div>' +
+        '<div class="omp-rule-result-row"><label>读取工作表</label><span>' + OMP_RULE_SHEET_NAME + '（第 1 个 sheet）</span></div>' +
+        '<div class="omp-rule-result-row"><label>字段模板</label><span>机构编号、甲方、机构名称（乙方）、活动名称、政策版本（年度）、政策组合、各项政策参数（共 A–U 21 列）</span></div>' +
+        '<div class="omp-rule-result-row"><label>识别规则</label><span>' + OMP_RULE_SRC.length + ' 家机构 · ' + ompRuleComboKinds().length + ' 种政策组合</span></div>' +
+        '<div class="omp-rule-result-row"><label>校验结果</label><span class="omp-rule-ok">✓ 校验通过，可导入</span></div>' +
+      '</div>' +
+      '<div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px">' +
+        '<button class="omp-btn" onclick="ompRuleImportCancel()">取消</button>' +
+        '<button class="omp-btn omp-btn-primary" onclick="confirmOmpRuleImport()">确认导入</button>' +
+      '</div>';
+  }
+  function ompRuleImportHtml() {
+    return '<div class="omp-rule-subhead">' +
+        '<div class="omp-rule-subhead-left">' +
+          '<span class="omp-link" style="margin-right:0" onclick="ompRuleConfigShow(\'list\')">← 返回</span>' +
+          '<span class="omp-rule-title">导入营销活动政策校验模版</span>' +
+        '</div>' +
+        '<span class="omp-link" style="margin-right:0" onclick="toast(\'模板下载：商业中心营销政策校验模版.xlsx（第 1 个 sheet：商业中心活动）\')">下载模板</span>' +
+      '</div>' +
+      '<div class="omp-tip-bar">仅读取工作簿的第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」：第 1 行为字段模板，第 2 行起为各机构的规则数据；导入成功后覆盖现有规则。</div>' +
+      '<div class="omp-rule-upload" onclick="document.getElementById(\'ompRuleImportFile\').click()">' +
+        '<div class="omp-rule-upload-title">点击上传《商业中心营销政策校验模版》</div>' +
+        '<div class="omp-rule-upload-sub">支持 .xlsx / .xls，仅读取第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」</div>' +
+      '</div>' +
+      '<input type="file" id="ompRuleImportFile" accept=".xlsx,.xls" style="display:none" onchange="ompRulePickFile(this)">' +
+      '<div id="ompRuleImportResult">' + ompRuleImportResultHtml() + '</div>';
+  }
+  function renderOmpRuleConfig() {
+    var body = document.getElementById('ompRuleConfigBody');
+    if (!body) return;
+    var v = OMP_RULE_STATE.view;
+    body.innerHTML = v === 'view' ? ompRuleViewHtml() : (v === 'import' ? ompRuleImportHtml() : ompRuleListHtml());
+  }
+  function openOmpRuleConfig() {
+    OMP_RULE_STATE.view = 'list';
+    OMP_RULE_STATE.pendingFile = '';
+    OMP_RULE_STATE.notice = '';
+    renderOmpRuleConfig();
+    var m = document.getElementById('ompRuleConfigModal');
+    if (m) m.style.display = 'flex';
+  }
+  function closeOmpRuleConfig() {
+    var m = document.getElementById('ompRuleConfigModal');
+    if (m) m.style.display = 'none';
+  }
+  function ompRuleConfigShow(view) {
+    OMP_RULE_STATE.view = view;
+    OMP_RULE_STATE.pendingFile = '';
+    renderOmpRuleConfig();
+  }
+  function ompRulePickFile(input) {
+    if (!input || !input.files || !input.files.length) return;
+    OMP_RULE_STATE.pendingFile = input.files[0].name || OMP_RULE_DEFAULT_FILE;
+    var box = document.getElementById('ompRuleImportResult');
+    if (box) box.innerHTML = ompRuleImportResultHtml();
+  }
+  function ompRuleImportCancel() {
+    OMP_RULE_STATE.pendingFile = '';
+    renderOmpRuleConfig();
+  }
+  function confirmOmpRuleImport() {
+    var st = OMP_RULE_STATE;
+    if (!st.pendingFile) return;
+    st.file = st.pendingFile;
+    st.importedAt = ompNow();
+    st.notice = '导入成功：已读取第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」，共 ' + OMP_RULE_SRC.length + ' 家机构规则（' + ompRuleComboKinds().length + ' 种政策组合），已覆盖现有规则。';
+    st.pendingFile = '';
+    st.view = 'list';
+    renderOmpRuleConfig();
+    toast('导入成功：已读取第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」，共 ' + OMP_RULE_SRC.length + ' 家机构规则');
   }
 
   /* ========== 左侧导航切换（保留） ========== */
@@ -4306,7 +4250,7 @@
   }
   function confirmCspSign() {
     closeCspSign();
-    toast('签约回调：已签署 → 工单状态已流转，营销协议已归档（归档人 SYSTEM · 协议类型 营销协议 · 文件 oss）');
+    toast('签约回调：已签署 → 工单状态流转为「已完成」，协议自动归档（归档人 SYSTEM），已纳入月度台账');
     setTimeout(function(){ goTo(cspSignNext); }, 1400);
   }
   function closeCspSign() {
@@ -4326,20 +4270,6 @@
     if (!ov) return;
     ov.style.display = 'flex';
     ov.querySelector('div').textContent = label + '（大图）';
-  }
-  function openCspPayProof() {
-    var m = document.getElementById('cspPayProofModal');
-    if (m) m.style.display = 'flex';
-  }
-  function closeCspPayProof() {
-    var m = document.getElementById('cspPayProofModal');
-    if (m) m.style.display = 'none';
-  }
-  function submitCspPayProof() {
-    closeCspPayProof();
-    toast('汇款凭证已提交：工单状态流转为「待确认付款结果」，等待财务确认收款');
-    /* 演示：跳转到待确认付款结果详情页 */
-    setTimeout(function(){ goTo('csp-detail-vip-confirm'); }, 1200);
   }
 
   /* CSP 首页：我的待办浮窗展开/收起（右侧贴边工具条「我的待办」同步高亮） */
