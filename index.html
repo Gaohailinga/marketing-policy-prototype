@@ -5695,7 +5695,6 @@
       html += '&lt;div class=&quot;mf-empty-hint&quot;&gt;请先选择活动名称，选定后展开对应活动表单&lt;/div&gt;';
     } else if (isStd || isVip) {
       if (isStd) {
-        html += mfPkRow('政策版本', '2026 年运营中心');
         html += mfPkRow('机构编号', mfEscHtml(no));
         html += mfPkRow('机构名称', mfEscHtml(o.name));
         html += mfPkRow('签约主体', mfEscHtml(o.sub || '随行付'));
@@ -7224,7 +7223,6 @@
     } else if (o.activity === '标准版') {
       html += dSec('活动信息',
         dRow('活动类型', '<span class="card-tag">活动</span> 运营中心·标准版') +
-        dRow('政策版本', '2026 年运营中心') +
         dRow('已签档位', o.tier || 'B 档') +
         dRowLong('政策参数', o.comboParams ? (o.comboParams + (o.paramsCustom ? '（本机构单独设置）' : '（取自政策校验模板，只读不可修改）')) : '沿用模版默认参数') +
         dRow('活动开始日期', o.actStart || bdActivityStartDate));
@@ -7236,7 +7234,6 @@
     } else {
       html += dSec('活动信息',
         dRow('活动类型', '<span class="card-tag">活动</span> 运营中心·尊享版') +
-        dRow('政策版本', '2026 年运营中心') +
         (o.vipGear ? dRow('尊享档位', o.vipGear) : '') +
         (o.deposit ? dRow('保证金', o.deposit) : '') +
         dRow('活动开始日期', o.actStart || bdActivityStartDate));
@@ -7617,7 +7614,6 @@
     } else if (r.activity === '标准版') {
       html += ompInfoSection('活动信息', [
         { k: '活动类型', v: '标准版' },
-        { k: '政策版本', v: r.policyVersion || '—' },
         { k: '归档协议状态', v: r.archiveStatus === '已签' ? '<span class="status-text green">已签</span>' : '<span class="status-text">未签</span>', raw: true },
         { k: '已签档位', v: r.tier || '—' },
         { k: '活动开始日期', v: r.startDate || '—' }
