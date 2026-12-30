@@ -2168,6 +2168,23 @@
   .mf-pk-cfg .mf-proc-box { margin-bottom: 0; }
   .mf-pk-cfg-t .mf-def-hint { margin: 0 0 0 auto; font-weight: 400; font-size: 11px; }
 
+  /* 确认弹窗精简版：头部摘要卡 + 机构两行紧凑条目 + 折叠详情 */
+  .mf-cf-head { margin: 0 0 4px; padding: 8px 10px 7px; border-radius: 6px; background: #f5fbfa; }
+  .mf-cf-head.bg { background: #f2f5ff; }
+  .mf-cf-head-t { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #2f8578; line-height: 1.5; }
+  .mf-cf-head.bg .mf-cf-head-t { color: #4055c7; }
+  .mf-cf-head-t .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mf-cf-head-s { margin-top: 1px; font-size: 11.5px; color: #8a9099; line-height: 1.55; }
+  .mf-cf-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .mf-cf-chip { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 3px; background: #e8f5f2; color: #2f8578; font-size: 11px; line-height: 1; }
+  .mf-cf-head.bg .mf-cf-chip { background: #e6ebff; color: #4055c7; }
+  .mf-cf-det { margin-top: 3px; font-size: 11.5px; color: #8a9099; }
+  .mf-cf-det summary { cursor: pointer; outline: none; list-style: none; color: #2f8578; line-height: 1.6; }
+  .mf-cf-det summary::-webkit-details-marker { display: none; }
+  .mf-cf-det summary::before { content: '▸ '; }
+  .mf-cf-det[open] summary::before { content: '▾ '; }
+  .mf-cf-det-b { margin-top: 2px; color: #666; line-height: 1.6; word-break: break-all; }
+
   /* ===== 融合：掌中宝·参与营销活动（单页原型）独立容器 ===== */
   #sp-yy-fusion { width: 100%; height: auto; margin: 0; }
   #sp-yy-fusion.active { display: block; }
@@ -5339,10 +5356,6 @@
   var MF_ACT_SHORT = { yy: '运营中心', sy: '商业中心' };
   /* 商业步步高活动有权限的机构（对应 OMP 规则模板中的演示机构；其余运营中心可参与机构在步步高下无活动权限）。长沙星辰有步步高活动权限但签约主体为重庆鑫联，走主体前置拦截演示 */
   var MF_BG_ORGS = ['30896144', '69484447', '78764587', '47120088'];
-  var ACT_WINDOWS = {
-    yc: { name: '26年运营中心营销活动', min: '2026-03-01', max: '2027-03-31' },
-    bg: { name: '26年商业步步高营销活动', min: '2026-01-01', max: '2026-12-31' }
-  };
   var POLICIES = {
     p1: {
       name: '新增达标商户奖励', type: 't1', badge: '拉新奖励',
@@ -5561,14 +5574,12 @@
     return '&lt;div class=&quot;form-row&quot;&gt;&lt;div class=&quot;form-label' + (required ? ' required' : '') + '&quot;&gt;' + label + '&lt;/div&gt;&lt;div class=&quot;form-value&quot;&gt;' + valHtml + '&lt;/div&gt;&lt;/div&gt;';
   }
   function mfPkDateRow(no, c, winKey) {
-    var w = winKey === 'bg' ? ACT_WINDOWS.bg : ACT_WINDOWS.yc;
     var effDate = c.actStart || '';
     return '&lt;div class=&quot;form-row&quot; style=&quot;align-items:flex-start&quot;&gt;&lt;div class=&quot;form-label required&quot; style=&quot;padding-top:9px&quot;&gt;活动开始日期&lt;/div&gt;&lt;div class=&quot;form-value&quot;&gt;' +
       '&lt;div class=&quot;date-field&quot; data-act-date data-org-date=&quot;' + no + '&quot; data-date-win=&quot;' + winKey + '&quot; data-value=&quot;' + mfEscHtml(effDate) + '&quot; onclick=&quot;openActDatePicker(this)&quot;&gt;' +
         '&lt;span class=&quot;date-field-text' + (effDate ? ' filled' : '') + '&quot;&gt;' + mfEscHtml(effDate || '请选择活动开始日期') + '&lt;/span&gt;' +
         '&lt;span class=&quot;combo-arrow&quot;&gt;›&lt;/span&gt;' +
       '&lt;/div&gt;' +
-      '&lt;div class=&quot;param-note&quot; style=&quot;margin-top:4px&quot;&gt;可选范围：' + w.name + '有效期 ' + w.min + ' ~ ' + w.max + '&lt;/div&gt;' +
     '&lt;/div&gt;&lt;/div&gt;';
   }
   /* 步步高活动政策参数：按政策校验模版的默认值置灰展示，BD 不可修改（运营中心标准版无政策参数字段） */
@@ -6400,54 +6411,50 @@
     var role = mfState.role || 'yy';
     var dept = role === 'sy' ? 'sy' : 'yy';
     var actCls = dept === 'sy' ? ' bg' : '';
-    var actSub = dept === 'sy' ? '步步高活动' : '标准版 / 尊享版';
-    var cnt = { standard: 0, vip: 0, bg: 0 }, vipGear0 = 0;
+    var cnt = { standard: 0, vip: 0, bg: 0 };
     var lines = mfState.selected.map(function(no) {
       var o = mfOrgByNo(no);
       var c = mfOrgCfg(no) || {};
       var type = mfOrgActType(no) || 'standard';
       if (cnt[type] !== undefined) cnt[type]++;
-      var html = '&lt;div class=&quot;mf-cf-org&quot;&gt;' +
-        '&lt;div class=&quot;mf-cf-line&quot;&gt;&lt;span class=&quot;nm&quot;&gt;' + (o ? o.name : no) + '&lt;/span&gt;&lt;span class=&quot;tg ' + dept + '&quot;&gt;' + mfEscHtml(mfActLabel(type)) + '&lt;/span&gt;&lt;/div&gt;' +
-        '&lt;div class=&quot;mf-cf-sub&quot;&gt;活动开始日期：&lt;b&gt;' + mfEscHtml(c.actStart || '') + '&lt;/b&gt;&lt;/div&gt;';
+      var metas = ['活动开始日期 ' + mfEscHtml(c.actStart || '')];
+      var extra = '';
       if (type === 'vip') {
-        if (c.gear === 0) vipGear0++;
-        html += '&lt;div class=&quot;mf-cf-sub&quot;&gt;尊享档位：&lt;b&gt;' + (c.gear === 0 ? '五千万档（需缴保证金）' : '五千万档（不缴保证金）') + '&lt;/b&gt;&lt;/div&gt;';
+        metas.push(c.gear === 0 ? '五千万档（需缴保证金）' : '五千万档（不缴保证金）');
       }
-      if (type === 'standard' &amp;&amp; o) {
-        var ypass = mfOrgPass(o);
-        if (o.tier !== undefined) {
-          html += '&lt;div class=&quot;mf-cf-sub&quot;&gt;采购金额校验：' + (ypass ? '已达标（无需特批）' : '未达标（已上传特批附件 ' + mfOrgFiles(no).length + ' 个）') + '，已发货 ' + mfFmtAmt(o.shipAmt) + ' 元 / 首采 ' + mfOrgTierReq(o) + '&lt;/div&gt;';
-        }
+      if (type === 'standard' &amp;&amp; o &amp;&amp; o.tier !== undefined) {
+        metas.push(mfOrgPass(o) ? '采购校验 已达标' : '采购校验 未达标（特批附件 ' + mfOrgFiles(no).length + ' 个）');
       }
       if (type === 'bg') {
         var scombo = mfComboFor(no);
         var spolMod = mfOrgPolicyCustom(no);
-        html += '&lt;div class=&quot;mf-cf-sub&quot;&gt;政策组合：&lt;b&gt;' + mfEscHtml(scombo.names) + '&lt;/b&gt;（' + (spolMod ? '单独设置' : '默认组合') + '）&lt;/div&gt;';
-        html += '&lt;div class=&quot;mf-cf-sub&quot;&gt;活动参数（模版默认）：' + mfEscHtml(scombo.params) + '&lt;/div&gt;';
-        if (c.remark) html += '&lt;div class=&quot;mf-cf-sub&quot;&gt;备注：' + mfEscHtml(c.remark) + '&lt;/div&gt;';
+        metas.push('政策组合 ' + mfEscHtml(scombo.names) + (spolMod ? '（单独设置）' : ''));
+        extra = '&lt;details class=&quot;mf-cf-det&quot;&gt;&lt;summary&gt;活动参数' + (c.remark ? '与备注' : '') + '&lt;/summary&gt;' +
+          '&lt;div class=&quot;mf-cf-det-b&quot;&gt;活动参数（模版默认）：' + mfEscHtml(scombo.params) + '&lt;/div&gt;' +
+          (c.remark ? '&lt;div class=&quot;mf-cf-det-b&quot;&gt;备注：' + mfEscHtml(c.remark) + '&lt;/div&gt;' : '') +
+          '&lt;/details&gt;';
       }
-      return html + '&lt;/div&gt;';
+      return '&lt;div class=&quot;mf-cf-org&quot;&gt;' +
+        '&lt;div class=&quot;mf-cf-line&quot;&gt;&lt;span class=&quot;nm&quot;&gt;' + (o ? o.name : no) + '&lt;/span&gt;&lt;span class=&quot;tg ' + dept + '&quot;&gt;' + mfEscHtml(mfActLabel(type)) + '&lt;/span&gt;&lt;/div&gt;' +
+        '&lt;div class=&quot;mf-cf-sub&quot;&gt;' + metas.join(' · ') + '&lt;/div&gt;' + extra +
+        '&lt;/div&gt;';
     }).join('');
-    var sp = [];
-    if (cnt.standard) sp.push('标准版 ' + cnt.standard + ' 家');
-    if (cnt.vip) sp.push('尊享版 ' + cnt.vip + ' 家' + (vipGear0 ? '（五千万档 ' + vipGear0 + ' 家，需缴保证金）' : ''));
-    var bgSubs = [];
-    mfState.selected.forEach(function(no) {
-      var o0 = mfOrgByNo(no);
-      if (o0 &amp;&amp; mfOrgActType(no) === 'bg') {
-        var sb = o0.sub || '天阙';
-        if (bgSubs.indexOf(sb) &lt; 0) bgSubs.push(sb);
-      }
-    });
-    if (cnt.bg) sp.push('步步高活动 ' + cnt.bg + ' 家' + (bgSubs.length ? '（合作主体：' + bgSubs.join('、') + '）' : ''));
-    var sumHtml = '&lt;div class=&quot;mf-cf-sum&quot;&gt;活动类型：&lt;b&gt;' + sp.join(' · ') + '&lt;/b&gt;&lt;/div&gt;';
+    var chips = [];
+    if (cnt.standard) chips.push('&lt;span class=&quot;mf-cf-chip&quot;&gt;标准版 ' + cnt.standard + '&lt;/span&gt;');
+    if (cnt.vip) chips.push('&lt;span class=&quot;mf-cf-chip&quot;&gt;尊享版 ' + cnt.vip + '&lt;/span&gt;');
+    if (cnt.bg) chips.push('&lt;span class=&quot;mf-cf-chip&quot;&gt;步步高 ' + cnt.bg + '&lt;/span&gt;');
     var editMode = !!mfState.editOrder;
     var selNames = mfState.selected.map(function(no) { var o0 = mfOrgByNo(no); return o0 ? o0.name : no; }).join('、');
     var modalTitle = editMode ? '确认重新提交营销活动工单' : '确认批量发起营销活动';
-    var introHtml = editMode
-      ? '将重新提交机构「&lt;b&gt;' + mfEscHtml(selNames) + '&lt;/b&gt;」的营销活动工单（原工单号 &lt;b&gt;' + mfEscHtml(mfState.editOrder.orderNo || '') + '&lt;/b&gt; 不变），提交后工单进入「待负责人审核」：'
-      : '以下 &lt;b style=&quot;color:var(--primary-dark)&quot;&gt;' + mfState.selected.length + '&lt;/b&gt; 家机构将发起「&lt;b&gt;' + MF_ACT[dept] + '&lt;/b&gt;」，提交后工单进入「待负责人审核」：';
+    var headMain = editMode ? mfEscHtml(selNames) : MF_ACT[dept];
+    var headSub = editMode
+      ? '原工单号 ' + mfEscHtml(mfState.editOrder.orderNo || '') + ' 不变 · 提交后进入「待负责人审核」'
+      : '共 ' + mfState.selected.length + ' 家机构 · 提交后进入「待负责人审核」';
+    var headHtml = '&lt;div class=&quot;mf-cf-head' + actCls + '&quot;&gt;' +
+      '&lt;div class=&quot;mf-cf-head-t&quot;&gt;&lt;span class=&quot;nm&quot;&gt;' + headMain + '&lt;/span&gt;&lt;/div&gt;' +
+      '&lt;div class=&quot;mf-cf-head-s&quot;&gt;' + headSub + '&lt;/div&gt;' +
+      (chips.length ? '&lt;div class=&quot;mf-cf-chips&quot;&gt;' + chips.join('') + '&lt;/div&gt;' : '') +
+    '&lt;/div&gt;';
     var box = document.createElement('div');
     box.className = 'mf-confirm show';
     box.innerHTML =
@@ -6455,9 +6462,7 @@
       '&lt;div class=&quot;mf-confirm-box&quot;&gt;' +
         '&lt;div class=&quot;app-modal-title&quot;&gt;' + modalTitle + '&lt;/div&gt;' +
         '&lt;div class=&quot;app-modal-body&quot;&gt;' +
-          (editMode ? '' : '&lt;div class=&quot;mf-cf-act' + actCls + '&quot;&gt;当前活动：&lt;b&gt;' + MF_ACT[dept] + '&lt;/b&gt; · ' + actSub + '&lt;/div&gt;') +
-          sumHtml +
-          '&lt;div style=&quot;margin:8px 0&quot;&gt;' + introHtml + '&lt;/div&gt;' +
+          headHtml +
           lines +
         '&lt;/div&gt;' +
         '&lt;div class=&quot;app-modal-footer&quot;&gt;&lt;button class=&quot;app-modal-btn&quot; type=&quot;button&quot; data-act=&quot;cancel&quot;&gt;取消&lt;/button&gt;&lt;button class=&quot;app-modal-btn primary&quot; type=&quot;button&quot; data-act=&quot;ok&quot;&gt;提交&lt;/button&gt;&lt;/div&gt;' +
@@ -6590,15 +6595,10 @@
     }
   }
 
-  /* ========== 活动开始日期：日期选择组件（可选范围 = 当前活动有效期） ========== */
+  /* ========== 活动开始日期：日期选择组件（不限可选范围） ========== */
   var actDateTarget = null;
   var ITEM_H = 36;
-  function mfDateWin() {
-    var t = actDateTarget;
-    if (t &amp;&amp; t.getAttribute &amp;&amp; t.getAttribute('data-date-win') === 'bg') return ACT_WINDOWS.bg;
-    if (t &amp;&amp; t.closest &amp;&amp; t.closest('.mf-picker') &amp;&amp; (mfState.role || 'yy') === 'sy') return ACT_WINDOWS.bg;
-    return ACT_WINDOWS.yc;
-  }
+  var ACT_YEAR_FROM = 2020, ACT_YEAR_TO = 2035;
   function openActDatePicker(fieldEl) {
     actDateTarget = fieldEl;
     var ps = document.querySelector('.screen.active .phone-screen');
@@ -6619,15 +6619,13 @@
       panel.style.width = '100%';
       panel.style.bottom = '0px';
     }
-    var w = mfDateWin();
-    var min = new Date(w.min), max = new Date(w.max);
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var def = today &gt; max ? max : (today &lt; min ? min : today);
+    var def = today;
     if (fieldEl &amp;&amp; fieldEl.dataset &amp;&amp; fieldEl.dataset.value) {
       var dv = new Date(fieldEl.dataset.value.replace(/-/g, '/'));
       if (!isNaN(dv.getTime())) def = dv;
     }
-    var y0 = min.getFullYear(), y1 = max.getFullYear();
+    var y0 = ACT_YEAR_FROM, y1 = ACT_YEAR_TO;
     picker.classList.add('show');
     buildDateCol('actYearCol', y0, y1, def.getFullYear(), ' 年');
     buildDateCol('actMonthCol', 1, 12, def.getMonth() + 1, ' 月');
@@ -6664,10 +6662,6 @@
     var y = +selOf('actYearCol'), m = +selOf('actMonthCol'), d = +selOf('actDayCol');
     var dim = new Date(y, m, 0).getDate();
     if (d &gt; dim) { toast(m + ' 月最多 ' + dim + ' 天，请重新选择'); return; }
-    var sel = new Date(y, m - 1, d), w = mfDateWin();
-    var min = new Date(w.min), max = new Date(w.max);
-    if (sel &lt; min) { toast('不能早于' + w.name + '开始日期（' + w.min + '）'); return; }
-    if (sel &gt; max) { toast('不能晚于' + w.name + '结束日期（' + w.max + '）'); return; }
     var val = y + '-' + pad2(m) + '-' + pad2(d);
     var orgNo = actDateTarget.getAttribute('data-org-date');
     var inPk = !!actDateTarget.closest('.mf-picker');
@@ -6851,20 +6845,7 @@
     m.querySelector('.app-modal-mask').addEventListener('click', close);
   }
 
-  /* ========== 活动开始日期：日期筛选组件 ========== */
-  /* 可选范围 = 所属营销活动的有效期（OMP 配置下发，原型取演示值） */
-  var ACT_WINDOWS = {
-    yc: { name: '26年运营中心营销活动', min: '2026-03-01', max: '2027-03-31' }, // 有效期 2026-03-01 ~ 2027-03-31
-    bg: { name: '26年商业步步高营销活动', min: '2026-01-01', max: '2026-12-31' }  // 有效期 2026-01-01 ~ 2026-12-31
-  };
-  function actWindowOf(el) {
-    var mfForm = el && el.closest ? el.closest('.mf-form') : null;
-    if (mfForm) return mfForm.dataset.dept === 'sy' ? ACT_WINDOWS.bg : ACT_WINDOWS.yc;
-    var mfPk = el && el.closest ? el.closest('.mf-picker') : null;
-    if (mfPk) return (typeof mfState !== 'undefined' && mfState.dept === 'sy') ? ACT_WINDOWS.bg : ACT_WINDOWS.yc;
-    var scr = el && el.closest ? el.closest('.screen') : null;
-    return (scr && scr.id === 'app-bubugao') ? ACT_WINDOWS.bg : ACT_WINDOWS.yc;
-  }
+  /* ========== 活动开始日期：日期筛选组件（不限可选范围） ========== */
   var bdActivityStartDate = '2026-08-01'; // 全局：工单填写的活动开始日期（待签约协议填充用）
   var actDateTarget = null;
   var ITEM_H = 36;
@@ -6892,12 +6873,10 @@
       panel.style.width = '100%';
       panel.style.bottom = '0px';
     }
-    var w = actWindowOf(fieldEl);
-    var min = new Date(w.min), max = new Date(w.max); // 范围 = 所属活动有效期
-    /* 默认选中今天（落在范围外则钳制到边界） */
+    /* 默认选中今天 */
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var def = today > max ? max : (today < min ? min : today);
-    var y0 = min.getFullYear(), y1 = max.getFullYear();
+    var def = today;
+    var y0 = ACT_YEAR_FROM, y1 = ACT_YEAR_TO;
     picker.classList.add('show');
     buildDateCol('actYearCol', y0, y1, def.getFullYear(), ' 年');
     buildDateCol('actMonthCol', 1, 12, def.getMonth() + 1, ' 月');
@@ -6934,10 +6913,6 @@
     var y = +selOf('actYearCol'), m = +selOf('actMonthCol'), d = +selOf('actDayCol');
     var dim = new Date(y, m, 0).getDate();
     if (d > dim) { toast(m + ' 月最多 ' + dim + ' 天，请重新选择'); return; }
-    var sel = new Date(y, m - 1, d), w = actWindowOf(actDateTarget);
-    var min = new Date(w.min), max = new Date(w.max);
-    if (sel < min) { toast('不能早于' + w.name + '开始日期（' + w.min + '）'); return; }
-    if (sel > max) { toast('不能晚于' + w.name + '结束日期（' + w.max + '）'); return; }
     var val = y + '-' + pad(m) + '-' + pad(d);
     var inPk = actDateTarget.closest('.mf-picker');
     var inMf = actDateTarget.closest('.mf-form') || inPk;
