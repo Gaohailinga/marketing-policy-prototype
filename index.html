@@ -5118,6 +5118,7 @@
   .mf-cf-sub { font-size: 12px; color: #666; line-height: 1.65; word-break: break-all; }
   .mf-cf-sub b { color: #333; font-weight: 500; }
   .mf-cf-sub .cus { display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 3px; background: #e8f5f2; color: #2f8578; font-size: 10px; line-height: 15px; vertical-align: 1px; }
+  .mf-cf-det-b { margin-top: 2px; font-size: 12px; color: #666; line-height: 1.65; word-break: break-all; }
   /* ===== 运营中心：机构选择页内配置活动开始日期 / 政策参数 / 采购金额校验 / 特批附件 ===== */
   .mf-pk-proc { margin-top: 5px; font-size: 11.5px; color: #8a9099; line-height: 1.55; }
   .mf-pk-proc b { font-weight: 500; }
@@ -6442,10 +6443,7 @@
         var scombo = mfComboFor(no);
         var spolMod = mfOrgPolicyCustom(no);
         metas.push('政策组合 ' + mfEscHtml(scombo.names) + (spolMod ? '（单独设置）' : ''));
-        extra = '&lt;details class=&quot;mf-cf-det&quot;&gt;&lt;summary&gt;活动参数' + (c.remark ? '与备注' : '') + '&lt;/summary&gt;' +
-          '&lt;div class=&quot;mf-cf-det-b&quot;&gt;活动参数（模版默认）：' + mfEscHtml(scombo.params) + '&lt;/div&gt;' +
-          (c.remark ? '&lt;div class=&quot;mf-cf-det-b&quot;&gt;备注：' + mfEscHtml(c.remark) + '&lt;/div&gt;' : '') +
-          '&lt;/details&gt;';
+        if (c.remark) extra = '&lt;div class=&quot;mf-cf-det-b&quot;&gt;备注：' + mfEscHtml(c.remark) + '&lt;/div&gt;';
       }
       return '&lt;div class=&quot;mf-cf-org&quot;&gt;' +
         '&lt;div class=&quot;mf-cf-line&quot;&gt;&lt;span class=&quot;nm&quot;&gt;' + (o ? o.name : no) + '&lt;/span&gt;&lt;span class=&quot;tg ' + dept + '&quot;&gt;' + mfEscHtml(mfActLabel(type)) + '&lt;/span&gt;&lt;/div&gt;' +
