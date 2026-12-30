@@ -7191,7 +7191,7 @@
       html += dSec('活动信息',
         dRow('活动类型', '<span class="card-tag">活动</span> 商业步步高') +
         dRow('政策组合', (o.comboDesc || o.activity) + (o.policiesCustom ? '（本机构单独设置）' : '')) +
-        dRowLong('政策参数', (o.comboParams || '') + (o.paramsCustom ? '（本机构单独设置，只读不可修改）' : '（取自政策校验模板，只读不可修改）')) +
+        dRowLong('政策参数', o.comboParams || '') +
         dRow('活动开始日期', (o.actStart || bdActivityStartDate) + (o.actStartCustom ? '（本机构单独设置）' : '')) +
         (o.remark ? dRow('备注', o.remark) : ''));
     } else if (o.activity === '标准版') {
