@@ -2189,6 +2189,19 @@
   #sp-yy-fusion { width: 100%; height: auto; margin: 0; }
   #sp-yy-fusion.active { display: block; }
   .sp-fusion-frame { display: block; width: 100%; min-height: 860px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+
+  /* ===== 工单详情·标准版政策参数：只读展示 2026 年标准版营销政策协议约定的实际参数 ===== */
+  .std-policy-src { margin-left: auto; font-size: 10px; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
+  .std-policy { border: 1px solid #d9ecea; background: #f8fbfb; border-radius: 6px; padding: 7px 9px 8px; margin: 0 -6px 14px; }
+  .std-policy p { font-size: 10.5px; line-height: 1.5; color: var(--text-secondary); margin-top: 3px; }
+  .std-policy p:first-child { margin-top: 0; }
+  .std-policy p b { font-weight: 600; color: var(--text); }
+  .std-policy .std-policy-sub { margin-top: 6px; font-size: 11.5px; line-height: 1.4; font-weight: 600; color: var(--primary); }
+  .std-policy .std-policy-formula { font-size: 10px; line-height: 1.5; }
+  .std-policy-tb { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 10px; line-height: 1.35; color: var(--text-secondary); }
+  .std-policy-tb th { background: #eaf5f4; color: var(--text); font-weight: 600; }
+  .std-policy-tb th, .std-policy-tb td { border: 1px solid #d9ecea; padding: 2px 4px; text-align: center; }
+  .std-policy-tb th:first-child, .std-policy-tb td:first-child { text-align: left; white-space: nowrap; }
 </style>
 </head>
 <body data-page-node-id="JZyDR7bkGbTYMOjoOyDnB7">
@@ -7143,6 +7156,34 @@
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
+  /* 标准版工单详情「政策参数」：按 2026 年标准版营销政策协议展示实际参数（只读） */
+  function stdPolicyHtml(o) {
+    var start = o.actStart || bdActivityStartDate;
+    var tiers = [
+      ['3万≤X＜5万', 20, 30, 40],
+      ['5万≤X＜10万', 30, 40, 50],
+      ['10万≤X＜15万', 40, 50, 60],
+      ['15万≤X＜30万', 50, 75, 100],
+      ['X≥30万', 80, 120, 160]
+    ];
+    var tb = '<table class="std-policy-tb"><thead><tr><th>月有效交易金额 X</th><th>M+1 月</th><th>M+2 月</th><th>M+3 月</th></tr></thead><tbody>' +
+      tiers.map(function(r) {
+        return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    return '<div class="app-section">' +
+      '<div class="app-section-title">政策参数<span class="std-policy-src">2026 年标准版营销政策协议 · 只读不可修改</span></div>' +
+      '<div class="std-policy">' +
+        '<p><b>活动时间：</b>' + start + ' 至 2027-03-31</p>' +
+        '<div class="std-policy-sub">一、开户奖励政策（奖励标准单位：元/户）</div>' +
+        '<p><b>考核标准（均需达标）：</b>月有效交易金额 X 达下表档位，且月有效交易笔数 ≥ 30 笔（单笔 ≥ 5 元的非封顶刷卡及二维码交易）</p>' + tb +
+        '<p><b>奖励系数：</b>入网商户类型——营业执照 1、小微 0.5；月新增商户数 Y（户）——＜10→0、10–100→1、100–200→1.2、200–500→1.4、500–1000→1.6、≥1000→2</p>' +
+        '<p class="std-policy-formula"><b>开户奖励金 = </b>各月开户奖励金额 × 入网商户类型奖励系数 × 月新增入网商户奖励系数</p>' +
+        '<div class="std-policy-sub">二、设备奖励政策</div>' +
+        '<p><b>采购 200 台云音箱：</b>绑定次月起 3 个月内，任意月云音箱月有效交易笔数 ≥ 100 笔，赠同等设备；一台可赠一次，赠品不再考核</p>' +
+        '<p><b>采购 500 台云音箱：</b>考核标准同 200 台，赠达标数量的同等设备；一台可赠一次，赠品可继续考核，以此类推</p>' +
+      '</div></div>';
+  }
+
   function renderDetail() {
     var o = curOrder || (curOrder = ORDER_DATA[0]);
     var body = document.getElementById('detailBody');
@@ -7199,8 +7240,8 @@
       html += dSec('活动信息',
         dRow('活动类型', '<span class="card-tag">活动</span> 运营中心·标准版') +
         dRow('已签档位', o.tier || 'B 档') +
-        dRowLong('政策参数', o.comboParams ? (o.comboParams + (o.paramsCustom ? '（本机构单独设置）' : '（取自政策校验模板，只读不可修改）')) : '沿用模版默认参数') +
         dRow('活动开始日期', o.actStart || bdActivityStartDate));
+      html += stdPolicyHtml(o);
       var pass = detailProcPass(o);
       html += dSec('采购金额校验',
         dRow('当前档位首采金额', o.tierReq || '—') +
