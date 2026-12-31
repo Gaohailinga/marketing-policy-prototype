@@ -1899,8 +1899,12 @@
   .omp-rule-st { display: inline-block; height: 18px; line-height: 16px; padding: 0 6px; border-radius: 2px; font-size: 10.5px; box-sizing: border-box; border: 1px solid #c2e7b0; background: #f0f9eb; color: #389e0d; }
   .omp-rule-st.off { border-color: #e4e7ed; background: #f5f5f5; color: #909399; }
   .omp-rule-st-sub { font-size: 10px; color: #b5bcc4; line-height: 1.3; margin-top: 2px; }
-  .omp-rule-mgr-foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 10px 14px; font-size: 11px; color: #7a8288; }
-  .omp-rule-mgr-foot b { color: #1f2329; font-weight: 500; }
+  .omp-rule-pager { gap: 3px; padding: 8px 9px 10px 0; font-size: 11px; color: #8a8a8a; }
+  .omp-rule-pager .omp-rule-total { margin-right: 2px; }
+  .omp-rule-pager .omp2-pg, .omp-rule-pager .omp2-pg-btn { min-width: 19px; height: 19px; padding: 0 4px; border: 1px solid #f0f0f0; border-radius: 3px; background: #fff; font-size: 11px; color: #8a8a8a; }
+  .omp-rule-pager .omp2-pg.active { border-color: #69b4ff; background: #fff; color: #4aa6ff; }
+  .omp-rule-pager .omp2-pg-btn.disabled { color: #c8ccd0; cursor: default; }
+  .omp-rule-pager .omp-rule-pagesize { margin-left: 3px; }
   /* 规则新增 / 编辑弹窗表单 */
   .omp-rule-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
   .omp-rule-form .omp-rule-fi { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4e5969; min-width: 0; }
@@ -2445,7 +2449,7 @@
 
     </div>
 
-    <!-- OMP：营销活动规则配置（独立菜单页：已导入规则列表 / 批量导入 / 手动新增 / 编辑生效失效 / 有效期到期自动失效） -->
+    <!-- OMP：营销活动规则配置（独立菜单页：规则列表（分页）/ 批量导入 / 新增 / 编辑生效失效 / 有效期到期自动失效） -->
     <div class="screen" id="omp-rule-mgr">
       <div class="omp2-shell" style="width:1080px;height:auto;min-height:613px;background:#fff;border-radius:0;box-shadow:none">
         <div class="omp2-topbar" style="height:32px;background:#0383cd;gap:0;padding:0 14px 0 18px">
@@ -2501,7 +2505,7 @@
               <div class="omp2-btnrow" style="margin-top:9px;padding:0 9px 12px 9px">
                 <div class="omp2-btnrow-l" style="gap:4px">
                   <button class="omp2-btn omp2-btn-blue" style="height:18px;padding:0 7px;font-size:10.5px;border-radius:2px;line-height:16px;background:#1990ff;border:1px solid #1990ff;color:#fff" onclick="openOmpRuleImport()">批量导入</button>
-                  <button class="omp2-btn omp2-btn-blue" style="height:18px;padding:0 7px;font-size:10.5px;border-radius:2px;line-height:16px;background:#1990ff;border:1px solid #1990ff;color:#fff" onclick="openOmpRuleEdit('')">手动新增</button>
+                  <button class="omp2-btn omp2-btn-blue" style="height:18px;padding:0 7px;font-size:10.5px;border-radius:2px;line-height:16px;background:#1990ff;border:1px solid #1990ff;color:#fff" onclick="openOmpRuleEdit('')">新增</button>
                 </div>
                 <div class="omp2-btnrow-r" style="gap:4px">
                   <button class="omp2-btn omp2-btn-reset" style="height:18px;padding:0 8px;font-size:10.5px;border-radius:2px;line-height:16px;color:#1fc9c7;border:1px solid #9fe8e8;background:#fff" onclick="ompRuleFilterReset()">重置</button>
@@ -2515,22 +2519,22 @@
                 <table class="omp-rule-mgr-table">
                   <colgroup><col style="width:34px"><col style="width:78px"><col style="width:140px"><col style="width:120px"><col style="width:150px"><col><col style="width:108px"><col style="width:64px"><col style="width:86px"></colgroup>
                   <thead>
-                    <tr><th>序号</th><th>机构编号</th><th>机构名称（乙方）</th><th>活动名称</th><th>政策组合</th><th>政策参数</th><th title="开始时间 ~ 结束时间">有效期</th><th>状态</th><th>操作</th></tr>
+                    <tr><th>序号</th><th>机构编号</th><th>机构名称</th><th>活动名称</th><th>政策组合</th><th>政策参数</th><th title="开始时间 ~ 结束时间">有效期</th><th>状态</th><th>操作</th></tr>
                   </thead>
                   <tbody id="ompRuleMgrBody"></tbody>
                 </table>
               </div>
-              <div class="omp-rule-mgr-foot"><span id="ompRuleMgrSummary"></span><span id="ompRuleMgrImportInfo"></span></div>
+              <div class="omp2-pager omp-rule-pager" id="ompRuleMgrPager"></div>
             </section>
           </main>
         </div>
       </div>
 
-      <!-- OMP：规则手动新增 / 编辑弹窗（含状态：生效 / 失效） -->
+      <!-- OMP：规则新增 / 编辑弹窗（含状态：生效 / 失效） -->
       <div class="modal-mask" id="ompRuleEditModal" style="display:none; z-index:210">
         <div class="omp-modal" style="width:660px; max-height:86vh">
           <div class="omp-modal-header">
-            <div style="font-weight:500" id="ompRuleEditTitle">手动新增规则</div>
+            <div style="font-weight:500" id="ompRuleEditTitle">新增规则</div>
             <div style="cursor:pointer; color:#999" onclick="closeOmpRuleEdit()">✕</div>
           </div>
           <div class="omp-modal-body" id="ompRuleEditBody"></div>
@@ -7945,7 +7949,7 @@
   }
   var OMP_RULE_DEFAULT_FILE = '商业中心营销政策校验模版.xlsx';
   var OMP_RULE_SHEET_NAME = '商业中心活动';
-  /* 校验模版第 1 个 sheet「商业中心活动」的规则数据：[机构编号, 机构名称（乙方）, 政策组合, 政策参数摘要] */
+  /* 校验模版第 1 个 sheet「商业中心活动」的规则数据：[机构编号, 机构名称, 政策组合, 政策参数摘要] */
   var OMP_RULE_SRC = [
     ["31606446", "深圳市思迅软件股份有限公司", "交易额独家奖励政策Ⅰ（全量返利）+交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅰ（全量）：门槛 10600000 万元，返利 0.005%；交易额独家Ⅲ（增量）：门槛 10600000 万元，返利 0.005%"],
     ["17002543", "深圳市享多多网络技术有限公司", "交易额独家奖励政策Ⅰ（全量返利）+交易额独家奖励政策Ⅲ（增量返利）", "交易额独家Ⅰ（全量）：门槛 0 万元，返利 0.005%；交易额独家Ⅲ（增量）：门槛 0 万元，返利 0%"],
@@ -8007,6 +8011,8 @@
     notice: '',
     rules: [],
     filter: { act: '', org: '', status: '全部' },
+    page: 1,
+    pageSize: 10,
     editId: ''
   };
   /* 当天日期（本地时区 YYYY-MM-DD），用于有效期到期自动失效判定 */
@@ -8095,19 +8101,54 @@
       return true;
     });
   }
+  /* 规则列表分页：返回当前页与总页数展示的页码序列（总页数 > 7 时首尾固定、中间省略） */
+  function ompRulePageNums(cur, pages) {
+    var arr = [], i, lo, hi;
+    if (pages <= 7) {
+      for (i = 1; i <= pages; i++) arr.push(i);
+      return arr;
+    }
+    arr.push(1);
+    lo = Math.max(2, cur - 1);
+    hi = Math.min(pages - 1, cur + 1);
+    if (lo > 2) arr.push('…');
+    for (i = lo; i <= hi; i++) arr.push(i);
+    if (hi < pages - 1) arr.push('…');
+    arr.push(pages);
+    return arr;
+  }
+  function ompRulePagerHtml(total, pages) {
+    var st = OMP_RULE_STATE, cur = st.page;
+    var h = '<span class="omp-rule-total">共 ' + total + ' 条</span>';
+    h += '<span class="omp2-pg-btn' + (cur <= 1 ? ' disabled' : '') + '"' + (cur <= 1 ? '' : ' onclick="ompRuleGoPage(' + (cur - 1) + ')"') + '>‹</span>';
+    if (total > 0) {
+      ompRulePageNums(cur, pages).forEach(function(n) {
+        if (n === '…') { h += '<span class="omp2-pg-ell">···</span>'; return; }
+        h += '<span class="omp2-pg' + (n === cur ? ' active' : '') + '" onclick="ompRuleGoPage(' + n + ')">' + n + '</span>';
+      });
+    }
+    h += '<span class="omp2-pg-btn' + (cur >= pages ? ' disabled' : '') + '"' + (cur >= pages ? '' : ' onclick="ompRuleGoPage(' + (cur + 1) + ')"') + '>›</span>';
+    h += '<span class="omp-rule-pagesize">' + (st.pageSize || 10) + ' 条/页</span>';
+    return h;
+  }
+  function ompRuleGoPage(n) {
+    OMP_RULE_STATE.page = n;
+    renderOmpRuleMgr();
+  }
   function renderOmpRuleMgr() {
     var body = document.getElementById('ompRuleMgrBody');
     if (!body) return;
-    var st = OMP_RULE_STATE, list = ompRuleFiltered();
-    body.innerHTML = list.length
-      ? list.map(ompRuleRowHtml).join('')
+    var st = OMP_RULE_STATE, list = ompRuleFiltered(), size = st.pageSize || 10;
+    var pages = Math.max(1, Math.ceil(list.length / size));
+    if (st.page > pages) st.page = pages;
+    if (st.page < 1) st.page = 1;
+    var start = (st.page - 1) * size;
+    var rows = list.slice(start, start + size);
+    body.innerHTML = rows.length
+      ? rows.map(function(r, i) { return ompRuleRowHtml(r, start + i); }).join('')
       : '<tr><td colspan="9" style="text-align:center;color:#909399;padding:26px 0">暂无符合条件的规则</td></tr>';
-    var on = 0, off = 0;
-    st.rules.forEach(function(r) { if (r.status === '生效') on++; else off++; });
-    var sm = document.getElementById('ompRuleMgrSummary');
-    if (sm) sm.innerHTML = '共 <b>' + st.rules.length + '</b> 条规则（当前筛选 <b>' + list.length + '</b> 条）　生效 <b>' + on + '</b>　失效 <b>' + off + '</b>';
-    var im = document.getElementById('ompRuleMgrImportInfo');
-    if (im) im.innerHTML = '最近导入：<b>' + ompEsc(st.importedAt) + '</b>　' + ompEsc(st.file);
+    var pg = document.getElementById('ompRuleMgrPager');
+    if (pg) pg.innerHTML = ompRulePagerHtml(list.length, pages);
     var tip = document.getElementById('ompRuleMgrTip');
     if (tip) {
       if (st.notice) { tip.style.display = 'block'; tip.textContent = st.notice; }
@@ -8124,6 +8165,7 @@
     var o = document.getElementById('ompRuleFltOrg');
     var s = document.getElementById('ompRuleFltStatus');
     OMP_RULE_STATE.filter = { act: a ? a.value.trim() : '', org: o ? o.value.trim() : '', status: s ? s.value : '全部' };
+    OMP_RULE_STATE.page = 1;
     renderOmpRuleMgr();
   }
   function ompRuleFilterReset() {
@@ -8134,6 +8176,7 @@
     if (o) o.value = '';
     if (s) s.value = '全部';
     OMP_RULE_STATE.filter = { act: '', org: '', status: '全部' };
+    OMP_RULE_STATE.page = 1;
     renderOmpRuleMgr();
   }
   function ompRuleToggleStatus(id) {
@@ -8163,17 +8206,17 @@
     return '<div class="omp-rule-result">' +
         '<div class="omp-rule-result-row"><label>文件名称</label><span>' + ompEsc(st.pendingFile) + '</span></div>' +
         '<div class="omp-rule-result-row"><label>读取工作表</label><span>' + OMP_RULE_SHEET_NAME + '（第 1 个 sheet）</span></div>' +
-        '<div class="omp-rule-result-row"><label>字段模板</label><span>机构编号、机构名称（乙方）、活动名称、政策组合、各项政策参数等（共 A–U 21 列）</span></div>' +
+        '<div class="omp-rule-result-row"><label>字段模板</label><span>机构编号、机构名称、活动名称、政策组合、各项政策参数等（共 A–U 21 列）</span></div>' +
         '<div class="omp-rule-result-row"><label>识别规则</label><span>' + OMP_RULE_SRC.length + ' 家机构 · ' + ompRuleComboKinds().length + ' 种政策组合</span></div>' +
         '<div class="omp-rule-result-row"><label>校验结果</label><span class="omp-rule-ok">✓ 校验通过，可导入</span></div>' +
       '</div>' +
       '<div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px">' +
         '<button class="omp-btn" onclick="ompRuleImportCancel()">取消</button>' +
-        '<button class="omp-btn omp-btn-primary" onclick="confirmOmpRuleImport()">确认导入</button>' +
+        '<button class="omp-btn omp-btn-primary" onclick="confirmOmpRuleImport()">批量导入</button>' +
       '</div>';
   }
   function ompRuleImportHtml() {
-    return '<div class="omp-tip-bar">仅读取工作簿的第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」：第 1 行为字段模板（机构编号、机构名称（乙方）、活动名称、政策组合及各项政策参数等，共 A–U 21 列），第 2 行起为各机构的规则数据；导入成功后覆盖现有规则。</div>' +
+    return '<div class="omp-tip-bar">仅读取工作簿的第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」：第 1 行为字段模板（机构编号、机构名称、活动名称、政策组合及各项政策参数等，共 A–U 21 列），第 2 行起为各机构的规则数据；导入成功后覆盖现有规则。</div>' +
       '<div style="display:flex; justify-content:space-between; align-items:center; margin:-4px 0 10px">' +
         '<span style="font-size:12px; color:var(--text-muted)">模板文件：' + ompEsc(OMP_RULE_DEFAULT_FILE) + '</span>' +
         '<span class="omp-link" style="margin-right:0" onclick="toast(\'模板下载：商业中心营销政策校验模版.xlsx（第 1 个 sheet：商业中心活动）\')">下载模板</span>' +
@@ -8219,6 +8262,7 @@
     st.notice = '导入成功：已读取第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」，共 ' + st.rules.length + ' 家机构规则（' + ompRuleComboKinds().length + ' 种政策组合），已覆盖现有规则。';
     st.pendingFile = '';
     st.filter = { act: '', org: '', status: '全部' };
+    st.page = 1;
     var a = document.getElementById('ompRuleFltAct');
     var o = document.getElementById('ompRuleFltOrg');
     var s = document.getElementById('ompRuleFltStatus');
@@ -8231,7 +8275,7 @@
     toast('导入成功：已读取第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」，共 ' + st.rules.length + ' 家机构规则');
   }
 
-  /* ===== 规则手动新增 / 编辑弹窗（状态可置生效 / 失效；有效期校验） ===== */
+  /* ===== 规则新增 / 编辑弹窗（状态可置生效 / 失效；有效期校验） ===== */
   function ompRuleFieldVal(id) {
     var el = document.getElementById(id);
     return el ? String(el.value || '').trim() : '';
@@ -8245,7 +8289,7 @@
     }
     return '<div class="omp-rule-form">' +
       '<div class="omp-rule-fi"><label><em>*</em>机构编号</label><div class="omp-rule-ctl"><input id="ompRuleFOrgNo" type="text" maxlength="8" placeholder="请输入 8 位机构编号" value="' + ompEsc(v.orgNo) + '"></div></div>' +
-      '<div class="omp-rule-fi"><label><em>*</em>机构名称</label><div class="omp-rule-ctl"><input id="ompRuleFOrgName" type="text" placeholder="请输入机构名称（乙方）" value="' + ompEsc(v.orgName) + '"></div></div>' +
+      '<div class="omp-rule-fi"><label><em>*</em>机构名称</label><div class="omp-rule-ctl"><input id="ompRuleFOrgName" type="text" placeholder="请输入机构名称" value="' + ompEsc(v.orgName) + '"></div></div>' +
       '<div class="omp-rule-fi"><label><em>*</em>活动名称</label><div class="omp-rule-ctl"><input id="ompRuleFActName" type="text" placeholder="请输入活动名称" value="' + ompEsc(v.actName) + '"></div></div>' +
       '<div class="omp-rule-fi"><label><em>*</em>政策组合</label><div class="omp-rule-ctl"><input id="ompRuleFCombo" type="text" list="ompRuleComboList" placeholder="请选择或输入政策组合" value="' + ompEsc(v.combo) + '"></div></div>' +
       '<div class="omp-rule-fi full"><label>政策参数</label><div class="omp-rule-ctl"><textarea id="ompRuleFParams" placeholder="选填，如：笔数增量奖励：每笔 1 元/笔">' + ompEsc(v.params) + '</textarea></div></div>' +
@@ -8259,7 +8303,7 @@
     if (id && !r) return;
     OMP_RULE_STATE.editId = r ? r.id : '';
     var title = document.getElementById('ompRuleEditTitle');
-    if (title) title.textContent = r ? '编辑规则' : '手动新增规则';
+    if (title) title.textContent = r ? '编辑规则' : '新增规则';
     var body = document.getElementById('ompRuleEditBody');
     if (body) body.innerHTML = ompRuleFormHtml(r);
     var m = document.getElementById('ompRuleEditModal');
@@ -8281,7 +8325,7 @@
     var err = '';
     if (!v.orgNo) err = '请填写机构编号';
     else if (!/^\d+$/.test(v.orgNo)) err = '机构编号只能为数字';
-    else if (!v.orgName) err = '请填写机构名称（乙方）';
+    else if (!v.orgName) err = '请填写机构名称';
     else if (!v.actName) err = '请填写活动名称';
     else if (!v.combo) err = '请填写政策组合';
     else if (!ompRuleIsDate(v.startDate) || !ompRuleIsDate(v.endDate)) err = '有效期格式应为 YYYY-MM-DD，请检查开始时间与结束时间';
@@ -8294,6 +8338,7 @@
     if (isNew) {
       OMP_RULE_SEQ++;
       st.rules.unshift({ id: 'r' + OMP_RULE_SEQ, orgNo: v.orgNo, orgName: v.orgName, actName: v.actName, combo: v.combo, params: v.params, startDate: v.startDate, endDate: v.endDate, status: v.status, autoExpired: false, src: 'manual', updatedAt: ompNow() });
+      st.page = 1;
     } else {
       var r = ompRuleFind(st.editId);
       if (!r) { closeOmpRuleEdit(); return; }
