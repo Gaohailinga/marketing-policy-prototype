@@ -5120,6 +5120,7 @@
   .mf-pk-clear.show { display: block; }
   .mf-pk-count { flex: none; padding: 0 16px 8px; font-size: 12px; color: #98a3ad; line-height: 1.5; }
   .mf-pk-count b { color: #2f8578; font-weight: 600; margin: 0 1px; font-variant-numeric: tabular-nums; }
+  .mf-pk-rule-tip { display: block; margin-top: 2px; font-size: 11px; color: #98a3ad; line-height: 1.5; }
   .mf-pk-list { flex: 1; overflow-y: auto; background: #fff; padding: 0 16px; }
   .mf-pk-item { display: flex; align-items: center; gap: 12px; padding: 15px 0; border-bottom: 1px solid #f0f3f2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .mf-pk-item:last-child { border-bottom: none; }
@@ -6186,6 +6187,24 @@
     mfState.draft = [];
     mfState.pickQ = '';
   }
+  /* 规则有效期校验：商业中心 BD（sy）添加机构时按报名当前日期校验机构营销活动规则有效期——规则状态「生效」且 开始日期 ≤ 当天 ≤ 结束日期 才可添加；规则数据取自父页面「营销活动规则配置」；运营中心 BD 无规则有效期限制 */
+  function mfOrgRuleValid(orgNo, role) {
+    role = role || mfState.role || 'yy';
+    if (role !== 'sy') return true;
+    var rules = [];
+    try {
+      var host = (window.parent &amp;&amp; window.parent !== window) ? window.parent : window;
+      var st = host.OMP_RULE_STATE;
+      if (st &amp;&amp; st.rules) rules = st.rules;
+    } catch (e) {}
+    var d = new Date();
+    function p2(n) { return (n &lt; 10 ? '0' : '') + n; }
+    var today = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+    var act = MF_ACT.sy;
+    return rules.some(function(r) {
+      return r.orgNo === orgNo &amp;&amp; r.actName === act &amp;&amp; r.status === '生效' &amp;&amp; r.startDate &amp;&amp; r.endDate &amp;&amp; r.startDate &lt;= today &amp;&amp; today &lt;= r.endDate;
+    });
+  }
   /* 选择机构页：仅列出本部门可参与活动的机构——前置校验不通过的机构不展示，可参与机构可勾选（右侧 ✓）；点右上角「完成」回到上一页汇总展示已选机构 */
   function mfRenderPicker(keepScroll) {
     var layer = mfState.layer;
@@ -6196,8 +6215,11 @@
     var keepTop = keepScroll ? list.scrollTop : 0;
     var kw = (mfState.pickQ || '').replace(/^\s+|\s+$/g, '').toLowerCase();
     var role = mfState.role || 'yy';
-    var all = MF_ORGS.filter(function(o) {
+    var base = MF_ORGS.filter(function(o) {
       return mfCheckOrg(o, role).ok;
+    });
+    var all = base.filter(function(o) {
+      return mfOrgRuleValid(o.no, role);
     }).map(function(o) {
       return { o: o };
     });
@@ -6211,9 +6233,14 @@
     if (countEl) {
       var baseTxt = !all.length ? '' : (kw ? '找到 &lt;b&gt;' + shown.length + '&lt;/b&gt; 家机构' : '共 &lt;b&gt;' + shown.length + '&lt;/b&gt; 家机构');
       countEl.innerHTML = baseTxt + (all.length &amp;&amp; mfState.draft.length ? ' · 已选 &lt;b&gt;' + mfState.draft.length + '&lt;/b&gt; 家' : '');
+      if (role === 'sy' &amp;&amp; all.length) countEl.innerHTML += '&lt;span class=&quot;mf-pk-rule-tip&quot;&gt;仅展示当前日期在规则有效期内的机构&lt;/span&gt;';
     }
     if (!okCnt) {
-      list.innerHTML = '&lt;div class=&quot;mf-pk-empty&quot;&gt;&lt;div class=&quot;mf-pk-empty-ico&quot;&gt;!&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-t&quot;&gt;暂无符合参与规则的机构&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-s&quot;&gt;当前部门暂无可参与营销活动的机构&lt;/div&gt;&lt;/div&gt;';
+      if (role === 'sy' &amp;&amp; base.length) {
+        list.innerHTML = '&lt;div class=&quot;mf-pk-empty&quot;&gt;&lt;div class=&quot;mf-pk-empty-ico&quot;&gt;!&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-t&quot;&gt;暂无可添加的机构&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-s&quot;&gt;当前日期不在机构营销活动规则有效期内，或规则已失效，请在「营销活动规则配置」维护规则有效期后重试&lt;/div&gt;&lt;/div&gt;';
+      } else {
+        list.innerHTML = '&lt;div class=&quot;mf-pk-empty&quot;&gt;&lt;div class=&quot;mf-pk-empty-ico&quot;&gt;!&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-t&quot;&gt;暂无符合参与规则的机构&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-s&quot;&gt;当前部门暂无可参与营销活动的机构&lt;/div&gt;&lt;/div&gt;';
+      }
     } else if (!shown.length) {
       list.innerHTML = '&lt;div class=&quot;mf-pk-empty&quot;&gt;&lt;div class=&quot;mf-pk-empty-ico&quot;&gt;?&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-t&quot;&gt;未找到匹配的机构&lt;/div&gt;&lt;div class=&quot;mf-pk-empty-s&quot;&gt;请尝试其他机构名称或机构编号关键字&lt;/div&gt;&lt;/div&gt;';
     } else {
@@ -6256,7 +6283,7 @@
     if (!draft.length) { toast('请至少选择一家机构'); return; }
     var next = [];
     MF_ORGS.forEach(function(o) {
-      if (draft.indexOf(o.no) &gt; -1 &amp;&amp; mfCheckOrg(o, role).ok) next.push(o.no);
+      if (draft.indexOf(o.no) &gt; -1 &amp;&amp; mfCheckOrg(o, role).ok &amp;&amp; mfOrgRuleValid(o.no, role)) next.push(o.no);
     });
     if (!next.length) { toast('请至少选择一家符合参与规则的机构'); return; }
     var f = mfState.form;
@@ -6517,6 +6544,7 @@
     var i, no, o, name, c;
     for (i = 0; i &lt; mfState.selected.length; i++) {
       no = mfState.selected[i]; o = mfOrgByNo(no); name = o ? o.name : no;
+      if (!mfOrgRuleValid(no, role)) { toast('「' + name + '」的营销活动规则不在有效期或已失效，请重新选择机构'); return; }
       c = mfRealOrgCfg(no);
       if (!c) continue;
       if (role === 'sy') { c.actType = 'bg'; c.ycType = ''; }
@@ -7994,10 +8022,6 @@
     var dt = new Date(y, mo - 1, da);
     return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === da;
   }
-  /* 甲方：3 家机构归属天阙，其余归属随行付 */
-  function ompRulePartyA(orgNo) {
-    return (orgNo === '30896144' || orgNo === '69484447' || orgNo === '78764587') ? '天阙' : '随行付';
-  }
   var OMP_RULE_SEQ = 0;
   /* 按校验模版「商业中心活动」生成 51 条机构规则（导入/重置共用）；含 2 条演示态：1 条已过期、1 条手动失效 */
   function ompRuleBuildDefault(importedAt) {
@@ -8006,8 +8030,8 @@
       OMP_RULE_SEQ++;
       var rule = {
         id: 'r' + OMP_RULE_SEQ,
-        orgNo: r[0], orgName: r[1], partyA: ompRulePartyA(r[0]),
-        actName: '26年商业步步高营销活动', policyVer: '2026 年',
+        orgNo: r[0], orgName: r[1],
+        actName: '26年商业步步高营销活动',
         combo: r[2], params: r[3],
         startDate: '2026-01-01', endDate: '2026-12-31',
         status: '生效', autoExpired: false, src: 'import', updatedAt: ts
@@ -8139,7 +8163,7 @@
     return '<div class="omp-rule-result">' +
         '<div class="omp-rule-result-row"><label>文件名称</label><span>' + ompEsc(st.pendingFile) + '</span></div>' +
         '<div class="omp-rule-result-row"><label>读取工作表</label><span>' + OMP_RULE_SHEET_NAME + '（第 1 个 sheet）</span></div>' +
-        '<div class="omp-rule-result-row"><label>字段模板</label><span>机构编号、甲方、机构名称（乙方）、活动名称、政策版本（年度）、政策组合、各项政策参数（共 A–U 21 列）</span></div>' +
+        '<div class="omp-rule-result-row"><label>字段模板</label><span>机构编号、机构名称（乙方）、活动名称、政策组合、各项政策参数等（共 A–U 21 列）</span></div>' +
         '<div class="omp-rule-result-row"><label>识别规则</label><span>' + OMP_RULE_SRC.length + ' 家机构 · ' + ompRuleComboKinds().length + ' 种政策组合</span></div>' +
         '<div class="omp-rule-result-row"><label>校验结果</label><span class="omp-rule-ok">✓ 校验通过，可导入</span></div>' +
       '</div>' +
@@ -8149,7 +8173,7 @@
       '</div>';
   }
   function ompRuleImportHtml() {
-    return '<div class="omp-tip-bar">仅读取工作簿的第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」：第 1 行为字段模板（机构编号、甲方、机构名称（乙方）、活动名称、政策版本（年度）、政策组合及各项政策参数，共 A–U 21 列），第 2 行起为各机构的规则数据；导入成功后覆盖现有规则。</div>' +
+    return '<div class="omp-tip-bar">仅读取工作簿的第 1 个 sheet「' + OMP_RULE_SHEET_NAME + '」：第 1 行为字段模板（机构编号、机构名称（乙方）、活动名称、政策组合及各项政策参数等，共 A–U 21 列），第 2 行起为各机构的规则数据；导入成功后覆盖现有规则。</div>' +
       '<div style="display:flex; justify-content:space-between; align-items:center; margin:-4px 0 10px">' +
         '<span style="font-size:12px; color:var(--text-muted)">模板文件：' + ompEsc(OMP_RULE_DEFAULT_FILE) + '</span>' +
         '<span class="omp-link" style="margin-right:0" onclick="toast(\'模板下载：商业中心营销政策校验模版.xlsx（第 1 个 sheet：商业中心活动）\')">下载模板</span>' +
@@ -8213,7 +8237,7 @@
     return el ? String(el.value || '').trim() : '';
   }
   function ompRuleFormHtml(r) {
-    var v = r || { orgNo: '', orgName: '', partyA: '随行付', actName: '26年商业步步高营销活动', policyVer: '2026 年', combo: '', params: '', startDate: '', endDate: '', status: '生效' };
+    var v = r || { orgNo: '', orgName: '', actName: '26年商业步步高营销活动', combo: '', params: '', startDate: '', endDate: '', status: '生效' };
     var combos = ompRuleComboKinds();
     var dl = '<datalist id="ompRuleComboList">' + combos.map(function(c) { return '<option value="' + ompEsc(c) + '"></option>'; }).join('') + '</datalist>';
     function opts(list, cur) {
@@ -8222,9 +8246,7 @@
     return '<div class="omp-rule-form">' +
       '<div class="omp-rule-fi"><label><em>*</em>机构编号</label><div class="omp-rule-ctl"><input id="ompRuleFOrgNo" type="text" maxlength="8" placeholder="请输入 8 位机构编号" value="' + ompEsc(v.orgNo) + '"></div></div>' +
       '<div class="omp-rule-fi"><label><em>*</em>机构名称</label><div class="omp-rule-ctl"><input id="ompRuleFOrgName" type="text" placeholder="请输入机构名称（乙方）" value="' + ompEsc(v.orgName) + '"></div></div>' +
-      '<div class="omp-rule-fi"><label><em>*</em>甲方</label><div class="omp-rule-ctl"><select id="ompRuleFPartyA">' + opts(['随行付', '天阙'], v.partyA) + '</select></div></div>' +
       '<div class="omp-rule-fi"><label><em>*</em>活动名称</label><div class="omp-rule-ctl"><input id="ompRuleFActName" type="text" placeholder="请输入活动名称" value="' + ompEsc(v.actName) + '"></div></div>' +
-      '<div class="omp-rule-fi"><label><em>*</em>政策版本</label><div class="omp-rule-ctl"><input id="ompRuleFPolicyVer" type="text" placeholder="如：2026 年" value="' + ompEsc(v.policyVer) + '"></div></div>' +
       '<div class="omp-rule-fi"><label><em>*</em>政策组合</label><div class="omp-rule-ctl"><input id="ompRuleFCombo" type="text" list="ompRuleComboList" placeholder="请选择或输入政策组合" value="' + ompEsc(v.combo) + '"></div></div>' +
       '<div class="omp-rule-fi full"><label>政策参数</label><div class="omp-rule-ctl"><textarea id="ompRuleFParams" placeholder="选填，如：笔数增量奖励：每笔 1 元/笔">' + ompEsc(v.params) + '</textarea></div></div>' +
       '<div class="omp-rule-fi full"><label><em>*</em>有效期</label><div class="omp-rule-ctl"><div class="omp-rule-date"><input id="ompRuleFStart" type="text" maxlength="10" placeholder="YYYY-MM-DD" value="' + ompEsc(v.startDate) + '"><span>~</span><input id="ompRuleFEnd" type="text" maxlength="10" placeholder="YYYY-MM-DD" value="' + ompEsc(v.endDate) + '"></div><span class="omp-rule-form-hint" style="white-space:nowrap">超过结束时间后自动变为失效</span></div></div>' +
@@ -8251,8 +8273,8 @@
   function saveOmpRuleEdit() {
     var st = OMP_RULE_STATE, isNew = !st.editId;
     var v = {
-      orgNo: ompRuleFieldVal('ompRuleFOrgNo'), orgName: ompRuleFieldVal('ompRuleFOrgName'), partyA: ompRuleFieldVal('ompRuleFPartyA'),
-      actName: ompRuleFieldVal('ompRuleFActName'), policyVer: ompRuleFieldVal('ompRuleFPolicyVer'), combo: ompRuleFieldVal('ompRuleFCombo'),
+      orgNo: ompRuleFieldVal('ompRuleFOrgNo'), orgName: ompRuleFieldVal('ompRuleFOrgName'),
+      actName: ompRuleFieldVal('ompRuleFActName'), combo: ompRuleFieldVal('ompRuleFCombo'),
       params: ompRuleFieldVal('ompRuleFParams'), startDate: ompRuleFieldVal('ompRuleFStart'), endDate: ompRuleFieldVal('ompRuleFEnd'),
       status: ompRuleFieldVal('ompRuleFStatus')
     };
@@ -8260,9 +8282,7 @@
     if (!v.orgNo) err = '请填写机构编号';
     else if (!/^\d+$/.test(v.orgNo)) err = '机构编号只能为数字';
     else if (!v.orgName) err = '请填写机构名称（乙方）';
-    else if (!v.partyA) err = '请选择甲方';
     else if (!v.actName) err = '请填写活动名称';
-    else if (!v.policyVer) err = '请填写政策版本';
     else if (!v.combo) err = '请填写政策组合';
     else if (!ompRuleIsDate(v.startDate) || !ompRuleIsDate(v.endDate)) err = '有效期格式应为 YYYY-MM-DD，请检查开始时间与结束时间';
     else if (v.startDate > v.endDate) err = '开始时间不能晚于结束时间';
@@ -8273,11 +8293,11 @@
     if (err) { if (errEl) errEl.textContent = err; return; }
     if (isNew) {
       OMP_RULE_SEQ++;
-      st.rules.unshift({ id: 'r' + OMP_RULE_SEQ, orgNo: v.orgNo, orgName: v.orgName, partyA: v.partyA, actName: v.actName, policyVer: v.policyVer, combo: v.combo, params: v.params, startDate: v.startDate, endDate: v.endDate, status: v.status, autoExpired: false, src: 'manual', updatedAt: ompNow() });
+      st.rules.unshift({ id: 'r' + OMP_RULE_SEQ, orgNo: v.orgNo, orgName: v.orgName, actName: v.actName, combo: v.combo, params: v.params, startDate: v.startDate, endDate: v.endDate, status: v.status, autoExpired: false, src: 'manual', updatedAt: ompNow() });
     } else {
       var r = ompRuleFind(st.editId);
       if (!r) { closeOmpRuleEdit(); return; }
-      r.orgNo = v.orgNo; r.orgName = v.orgName; r.partyA = v.partyA; r.actName = v.actName; r.policyVer = v.policyVer; r.combo = v.combo; r.params = v.params;
+      r.orgNo = v.orgNo; r.orgName = v.orgName; r.actName = v.actName; r.combo = v.combo; r.params = v.params;
       r.startDate = v.startDate; r.endDate = v.endDate; r.status = v.status; r.autoExpired = false; r.updatedAt = ompNow();
     }
     st.editId = '';
